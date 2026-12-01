@@ -1,0 +1,29 @@
+{
+  "prompt": {
+    "target": "macos-arm64",
+    "archive": "aixand-prompt-manager-0.1.0-beta.1-macos-arm64.tar.gz",
+    "archiveSha256": "e693cc0c9fea750896e1245e26d3d1fd50f7ce2a479d4acda71a65c258f8860a",
+    "manifestSha256": "9aafd05fe92ccc90fedc97951b8e1a8c05ce03b7b884634a621166dc99bcbaeb",
+    "release": "ae0c15c2d5a399c1479694bd0d62ce13f3ec2c8dfdd10057e39474b648b90c25",
+    "version": "0.1.0-beta.1",
+    "selection": "manager-suite/prompt-manager",
+    "sourceRevision": "925d103f6ba1b724ddfdec7a3f5de882cb1bedbc",
+    "size": 25141588
+  },
+  "suite": {
+    "desktop": {
+      "build": "b1eb403f52a2d1dc0cbd6c291bd3ed3beaace3736a9a06858586d1b3b1783066",
+      "asset": "aixand-suite-0.1.0-alpha.7-macos-arm64-update.app.tar.gz",
+      "sha256": "2c4d51ca5489aa0a1c6616946d60bed0c5dcda279989bf22e30801cff484ea4a"
+    },
+    "server": {
+      "build": "422a40742ed9b8c719ffc6e1d56e9f48d59a060b746acf975e26e6e66350e40c",
+      "asset": "Aixand-Server-macos-arm64-setup",
+      "sha256": "66074134317c8bbec58959f7b6ce66ac083adef92ac21687814d0337fa6e5d88"
+    }
+  },
+  "producer": {
+    "run": 46768482625,
+    "artifact": 15550922683
+  }
+}
