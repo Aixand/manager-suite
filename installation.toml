@@ -74,7 +74,7 @@ build = [["{python}", "-B", "{root}/scripts/product_payload.py", "dependencies",
 [products."manager-suite/prompt-manager"]
 release-tag = "aixand-prompt-manager/v{version}"
 adapter = "python"
-version = "0.1.0-beta"
+version = "0.1.0-beta.1"
 components = ["prompt-manager", "prompt-manager-dependencies"]
 dependencies = []
 python = "3.12.14"
