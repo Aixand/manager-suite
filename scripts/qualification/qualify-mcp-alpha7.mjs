@@ -117,7 +117,9 @@ export async function qualifyProductEngine(options) {
   await mkdir(work, { recursive: true, mode: 0o700 }); work = await realpath(work)
   await writeFile(join(work, 'OWNED_BY_PRODUCT_UPDATE_QUALIFICATION'), 'disposable qualification\n')
   const root = join(work, 'application'), base = join(work, 'workspace')
-  const home = join(work, 'home'), temporary = process.platform === 'win32' ? join(work, 'tmp') : await realpath(await mkdtemp('/var/tmp/mcp-qa-'))
+  const home = join(work, 'home')
+  const temporary = process.platform === 'win32' ? join(work, 'tmp')
+    : await realpath(await mkdtemp(process.platform === 'darwin' ? '/tmp/a3p-' : '/var/tmp/mcp-qa-'))
   for (const path of [home, temporary, base]) await mkdir(path, { recursive: true })
   for (const name of Object.keys(process.env)) if (/^(AGENT_MANAGER_|CONVERSATION_MANAGER_|MCP_MANAGER_|PROMPT_MANAGER_|SKILL_MANAGER_|AIXAND_MANAGER_|CARRIER_|UNDERCURRENT_|RUNNER_|ORCHESTRATION_)/.test(name)
     || ['PYTHONHOME', 'PYTHONPATH', 'VIRTUAL_ENV', 'NODE_OPTIONS', 'NODE_PATH', 'GH_TOKEN', 'GITHUB_TOKEN', 'CLOUDFLARE_API_TOKEN', 'UPDATE_SIGNING_KEY'].includes(name)) delete process.env[name]
