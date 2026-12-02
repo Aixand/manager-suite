@@ -13,8 +13,22 @@ concurrency:
   group: prompt-manager-beta1-publication
   cancel-in-progress: false
 jobs:
-  pypi:
+  draft:
+    name: Verify the prepared GitHub draft
     if: github.repository == 'Aixand/manager-suite' && github.ref == 'refs/heads/release/prompt-manager-beta1-draft' && inputs.product == 'prompt-manager'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/qualification/verify-prompt-beta1-publication.py draft
+  pypi:
+    needs: draft
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: pypi-prompt-manager
@@ -26,11 +40,10 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - name: Verify the native draft and download the qualified Python distributions
+      - name: Download the qualified Python distributions
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 -B scripts/qualification/verify-prompt-beta1-publication.py draft
           proof=scripts/qualification/prompt-beta1-release-evidence.json
           run=$(jq -er .producerRun "$proof")
           artifact=$(jq -er .pythonArtifact "$proof")
