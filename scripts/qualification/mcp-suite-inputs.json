@@ -1,0 +1,29 @@
+{
+  "producer": {
+    "run": 46779082798,
+    "artifact": 15556253089
+  },
+  "mcp": {
+    "target": "macos-arm64",
+    "archive": "aixand-mcp-manager-0.1.0-beta.1-macos-arm64.tar.gz",
+    "archiveSha256": "bb42b95d9be4c5d41d4d498698060edaf7a9d120c007ef13c341da5493a6b6e1",
+    "manifestSha256": "cb50c3dc936fda28ca7023437e66b1651d1d0276263be0ad577ffd96db5d6702",
+    "release": "bbd36fd1663f8734c3d2efdfee572c31ef5e371f30fa52e768bd47c671271a88",
+    "version": "0.1.0-beta.1",
+    "selection": "manager-suite/mcp-manager",
+    "sourceRevision": "754478c568e412d22536c9a385e9750146d9cb5b",
+    "size": 25170805
+  },
+  "suite": {
+    "desktop": {
+      "build": "b1eb403f52a2d1dc0cbd6c291bd3ed3beaace3736a9a06858586d1b3b1783066",
+      "asset": "aixand-suite-0.1.0-alpha.7-macos-arm64-update.app.tar.gz",
+      "sha256": "2c4d51ca5489aa0a1c6616946d60bed0c5dcda279989bf22e30801cff484ea4a"
+    },
+    "server": {
+      "build": "422a40742ed9b8c719ffc6e1d56e9f48d59a060b746acf975e26e6e66350e40c",
+      "asset": "Aixand-Server-macos-arm64-setup",
+      "sha256": "66074134317c8bbec58959f7b6ce66ac083adef92ac21687814d0337fa6e5d88"
+    }
+  }
+}
