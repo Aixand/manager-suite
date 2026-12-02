@@ -1,0 +1,123 @@
+{
+  "revision": "925d103f6ba1b724ddfdec7a3f5de882cb1bedbc",
+  "tag": "aixand-prompt-manager/v0.1.0-beta.1",
+  "releaseId": 465626745,
+  "producerRun": 46768482625,
+  "pythonArtifact": 15548984760,
+  "native": {
+    "aixand-prompt-manager-0.1.0-beta.1-linux-arm64-gnu-SHA256SUMS.txt": {
+      "size": 542,
+      "sha256": "e616b7170507b4e64e20c4232eb577e35e8d439f476b1b117b940523d4ddc0e4"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-linux-arm64-gnu-archive-qualification.json": {
+      "size": 399,
+      "sha256": "a2d80f934fb755c9a360df19460d6ad738b7cf2ee1c1cd33c800cd2db4899029"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-linux-arm64-gnu-payload-identities.json": {
+      "size": 285,
+      "sha256": "aeed18b162a7e57c2a37e1743dd054c4d9723618a04edf6de98b11355864df8a"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-linux-arm64-gnu-provenance.json": {
+      "size": 316,
+      "sha256": "6a809f5b193d474b5dab818ee13bff591bea007c7ef8f34009b99c2cc02bf2b8"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-linux-arm64-gnu.tar.gz": {
+      "size": 29289181,
+      "sha256": "14d518d1362013ea86398f6720d4ddbf77899de7328c8e8875be554e9dc81acb"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-linux-x86_64-gnu-SHA256SUMS.txt": {
+      "size": 546,
+      "sha256": "d6a714e52204bba613daed0dec06af9d4211907201a2c06ef4194a79f57199b6"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-linux-x86_64-gnu-archive-qualification.json": {
+      "size": 400,
+      "sha256": "26d49780d122198bb5868b2117a6d47dc7349ff9b9d2eaed478f69f2116bba0a"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-linux-x86_64-gnu-payload-identities.json": {
+      "size": 286,
+      "sha256": "67ad879984d263485b3a95746fec20d46809d470bd242815d7e1c96382b0e157"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-linux-x86_64-gnu-provenance.json": {
+      "size": 317,
+      "sha256": "82ec3cf53e8d21ed87c7543c12d6937e1a280580ea8981d7a02e4cfdd6bc700c"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-linux-x86_64-gnu.tar.gz": {
+      "size": 34149839,
+      "sha256": "07a3af5490575b6303ff89c4eb2af2e2d675526e922d965e6221954a43dd43c8"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-macos-arm64-SHA256SUMS.txt": {
+      "size": 526,
+      "sha256": "4bc5cf5d95b7f73c8d2dd311ce719307d7897b14f8d10b7211898c3bc6578904"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-macos-arm64-archive-qualification.json": {
+      "size": 395,
+      "sha256": "4a8b547b3af6f192195cd1ccca8300059d43d8c559a1c43559ea10786bf6025c"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-macos-arm64-payload-identities.json": {
+      "size": 281,
+      "sha256": "0d18e408f27ea8774564a0c814ee914b2ea1ec8c8c492036abf42124f3125b92"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-macos-arm64-provenance.json": {
+      "size": 312,
+      "sha256": "4e6ebf96af679fd3e7dbe575a96f89afae0640e3f3d170dd8152ca1a21e13364"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-macos-arm64.tar.gz": {
+      "size": 25141588,
+      "sha256": "e693cc0c9fea750896e1245e26d3d1fd50f7ce2a479d4acda71a65c258f8860a"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-macos-x86_64-SHA256SUMS.txt": {
+      "size": 530,
+      "sha256": "3fc42b278ac938b872161740424f88feeefd7a1fff3e82e78fe2e8023afc9e2b"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-macos-x86_64-archive-qualification.json": {
+      "size": 396,
+      "sha256": "57310d9d8b6ef27dd2ba513424da9266daabf0f455cd186937e1823c4a02ac9d"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-macos-x86_64-payload-identities.json": {
+      "size": 282,
+      "sha256": "a0a01c1d3e58d48f34482dbb461c8228338cbb8142cb8fb2f65536aee732e51e"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-macos-x86_64-provenance.json": {
+      "size": 313,
+      "sha256": "a25a625926b3864108709dbe65904aea3df8094fc09bb807c36985d5fcfe1df4"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-macos-x86_64.tar.gz": {
+      "size": 24850449,
+      "sha256": "6423622fa0e47951578ee38d95050adfadd3196085281ccc436920a6dadc4b02"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-windows-x86_64-msvc-SHA256SUMS.txt": {
+      "size": 559,
+      "sha256": "c7f2ec886b2db9fdd35c53e8dc0a2a8b35884f35c21927964b9336c282dd3908"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-windows-x86_64-msvc-archive-qualification.json": {
+      "size": 417,
+      "sha256": "7e5baad62a2226b8278bb4e600e8b0d4817d8d15aa5e34f30a8104de499a322b"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-windows-x86_64-msvc-payload-identities.json": {
+      "size": 302,
+      "sha256": "105729b462b38d1d2b967f7916a773f2e3767083f4a241c2369f09a089c36fe0"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-windows-x86_64-msvc-provenance.json": {
+      "size": 329,
+      "sha256": "73595bcb017ff06248aea7d93a562369328c24083696e7500a4415882fc58595"
+    },
+    "aixand-prompt-manager-0.1.0-beta.1-windows-x86_64-msvc.zip": {
+      "size": 22319880,
+      "sha256": "24a303af99545c5d016f928b4fd4bd8a4e534d0e87b06fec36a1160f90914156"
+    },
+    "suite-compatibility.json": {
+      "size": 1173,
+      "sha256": "a1c1fe28ba056d6148197d2eaeca4b391610ebbe98fbd75b5ab2a19ac19b0546"
+    }
+  },
+  "python": {
+    "aixand_prompt_manager-0.1.0b1-py3-none-any.whl": {
+      "size": 85644,
+      "sha256": "b40eae6c4bddec4cbe3bd6bfb9c1ba64ea43951f06d0a56da94d53b9ec0b6ba9"
+    },
+    "aixand_prompt_manager-0.1.0b1.tar.gz": {
+      "size": 175922,
+      "sha256": "764537411f0fb0b96dad3faf48f14f8680a4940d5f34171265e254235b6f55f5"
+    }
+  }
+}
