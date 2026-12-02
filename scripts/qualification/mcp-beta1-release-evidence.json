@@ -1,0 +1,123 @@
+{
+  "tag": "aixand-mcp-manager/v0.1.0-beta.1",
+  "revision": "754478c568e412d22536c9a385e9750146d9cb5b",
+  "producerRun": 46779082798,
+  "pythonArtifact": 15554409810,
+  "releaseId": 465672959,
+  "native": {
+    "aixand-mcp-manager-0.1.0-beta.1-linux-arm64-gnu-SHA256SUMS.txt": {
+      "size": 530,
+      "sha256": "9826fa8da17e1b22e63521773efff1c7da02800ca18ee033e2c070365e14f217"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-linux-arm64-gnu-archive-qualification.json": {
+      "size": 399,
+      "sha256": "3a59b57c343ef376ddd590e77722810066d37d650d08b1fc241bb57f2e3d130a"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-linux-arm64-gnu-payload-identities.json": {
+      "size": 279,
+      "sha256": "a79ffcd5c6efa2623e94406e734d3b38474baaaff580a0d8664a631266a28411"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-linux-arm64-gnu-provenance.json": {
+      "size": 310,
+      "sha256": "642b4d7f5362b9b7b948739d38f8ee8469fbdef240eda49a009896b7270ad639"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-linux-arm64-gnu.tar.gz": {
+      "size": 29319551,
+      "sha256": "9838126adf03ff2255c0f3cbad65cda1b590b093a9031d214f9cfcdf6b69bb3e"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-linux-x86_64-gnu-SHA256SUMS.txt": {
+      "size": 534,
+      "sha256": "700c25e800b944d9c290636bc7631a0efa403b5b7a2dfc3810a0935ef7ca99d4"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-linux-x86_64-gnu-archive-qualification.json": {
+      "size": 400,
+      "sha256": "b3ae8b7e610d51f155c3a45ec6b46148aad72f9636926e92b24888ba5ba80afa"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-linux-x86_64-gnu-payload-identities.json": {
+      "size": 280,
+      "sha256": "cd82e786f8fee47192ed364f0c55b15cd2b62bde3ee94c3fd24eaf2f737a17ae"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-linux-x86_64-gnu-provenance.json": {
+      "size": 311,
+      "sha256": "e99b3ab0b340e5d8990d7eef6c18818b2edf064c8a991e5741981c250a412222"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-linux-x86_64-gnu.tar.gz": {
+      "size": 34177967,
+      "sha256": "d39e89a1d7e320038008e864eeff80bdb71112afec129c1b2c9fbaaf2b028ba6"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-macos-arm64-SHA256SUMS.txt": {
+      "size": 514,
+      "sha256": "79e8aedff1cc9ce2aec2085e3717d20ec5b19069a1b5e7462d17da1b502ea63c"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-macos-arm64-archive-qualification.json": {
+      "size": 395,
+      "sha256": "bf0019d7b2d42407d4b47a169d5c92a1a6abe5c9f4b029b21e7fc085b889af16"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-macos-arm64-payload-identities.json": {
+      "size": 275,
+      "sha256": "048db6562d3ea76fad19c970f3dc4601c503157877311d57fd97667e88a70c08"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-macos-arm64-provenance.json": {
+      "size": 306,
+      "sha256": "609e39cb30eb93a0d91bfb9109a5766d0e978d1dc14af7e74381518325b0c94b"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-macos-arm64.tar.gz": {
+      "size": 25170805,
+      "sha256": "bb42b95d9be4c5d41d4d498698060edaf7a9d120c007ef13c341da5493a6b6e1"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-macos-x86_64-SHA256SUMS.txt": {
+      "size": 518,
+      "sha256": "f7adc4b4b7402c5aa3eaa9b69b4607b32a755b3ff3fe8a47860eaa39547811df"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-macos-x86_64-archive-qualification.json": {
+      "size": 396,
+      "sha256": "ff71a7ac253b8c8ef876b3b7532dda68303e426ccec57c2b298fe8838d3c5a4b"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-macos-x86_64-payload-identities.json": {
+      "size": 276,
+      "sha256": "48ebdcbfafc2a14fdea0d162cfad1af0fc6f43bb4f00d179391152816ebbdc8a"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-macos-x86_64-provenance.json": {
+      "size": 307,
+      "sha256": "adb33456d8f9ecc83a1c4fdfadbb14e65137909cedded0338b126fc0b8dba170"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-macos-x86_64.tar.gz": {
+      "size": 24885479,
+      "sha256": "a6f5273c501ddf52d9b9400e429f9130cd427c74b52f01f911306afa01790b62"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-windows-x86_64-msvc-SHA256SUMS.txt": {
+      "size": 547,
+      "sha256": "a40ecee7fcbbdf2eb50ae8388d4b6216f1d9dba13d1436578319598488a1f60a"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-windows-x86_64-msvc-archive-qualification.json": {
+      "size": 417,
+      "sha256": "b77f26319640b2a8bb4abf4e4703dad82f3a5bce067339a0e402a35183263cda"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-windows-x86_64-msvc-payload-identities.json": {
+      "size": 296,
+      "sha256": "0ef22c270e5d0d5d9e021673ebe6bc0cf671ab3c9bd62b6f570f7e7295af87bc"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-windows-x86_64-msvc-provenance.json": {
+      "size": 323,
+      "sha256": "b2bd6734928acf065881d3f462b259471f1ba1b8aa85efde389e493b953c79f0"
+    },
+    "aixand-mcp-manager-0.1.0-beta.1-windows-x86_64-msvc.zip": {
+      "size": 22357494,
+      "sha256": "ad8d91c3d96e50284c7650d09575a7336e8e842278603bb36fcfae55a2e7bbea"
+    },
+    "suite-compatibility.json": {
+      "size": 1170,
+      "sha256": "b069d4271035a50a96e3bd9f3bd48fb07663128434a75618b3aeae872cbee52a"
+    }
+  },
+  "python": {
+    "aixand_mcp_manager-0.1.0b1-py3-none-any.whl": {
+      "size": 80422,
+      "sha256": "e2c08f4e0542302585bbc978441400d9153b1533fc0d84bdc44e7c9eda73cef7"
+    },
+    "aixand_mcp_manager-0.1.0b1.tar.gz": {
+      "size": 122031,
+      "sha256": "7014e94218d6e0e637d2f866d44910e4e982169989b4862f965b7920de72d7c6"
+    }
+  }
+}
