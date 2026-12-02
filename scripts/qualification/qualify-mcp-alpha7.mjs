@@ -291,7 +291,7 @@ export async function qualifyProductEngine(options) {
     }
     const saved = await mcp('show', 'update-probe')
     const resolved = await mcp('resolve', '--servers', '@' + selectionPath, '--cwd', base, '--no-project', '--strict')
-    assert.match(saved.revision, /^[a-f0-9]{64}$/)
+    assert.match(saved.revision, /^sha256:[a-f0-9]{64}$/)
     assert.equal(resolved.states[0].status, 'configured')
     assert.deepEqual(Object.values(resolved.servers)[0].args, ['--version'])
     const managed = await mcp('managed', 'resolve', 'qualification', 'update-probe')
