@@ -180,7 +180,7 @@ source = { directory = "../prompt-manager" }
 
 [[package]]
 name = "aixand-skill-manager"
-version = "0.1.0b0"
+version = "0.1.0b1"
 source = { directory = "../skill-manager" }
 dependencies = [
     { name = "aixand-lib-filesystem" },

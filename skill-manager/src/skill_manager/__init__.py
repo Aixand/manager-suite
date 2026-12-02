@@ -31,7 +31,7 @@ from .errors import SkillError
 from .manager import Manager
 from .sdk import Project, RegistrationResult, ResolvedSkill, Skill
 
-__version__ = "0.1.0b0"
+__version__ = "0.1.0b1"
 __all__ = [
     "Manager",
     "Project",

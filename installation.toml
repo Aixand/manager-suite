@@ -93,7 +93,7 @@ build = [["{python}", "-B", "{root}/scripts/product_payload.py", "dependencies",
 [products."manager-suite/skill-manager"]
 release-tag = "aixand-skill-manager/v{version}"
 adapter = "python"
-version = "0.1.0-beta"
+version = "0.1.0-beta.1"
 components = ["skill-manager", "skill-manager-dependencies"]
 dependencies = []
 python = "3.12.14"
