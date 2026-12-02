@@ -1,0 +1,60 @@
+name: Qualify Skill Manager with Suite alpha.7
+on:
+  push:
+    branches: [qa/skill-manager-suite-alpha7]
+    paths: ['.github/workflows/qualify-skill-suite.yml', 'scripts/qualification/*skill*']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [desktop, server]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: Aixand/aixand-suite
+          ref: 21c94b5a276bbfbfafb9b1566b3d4a0998b79f05
+          path: suite-harness
+          persist-credentials: false
+      - name: Fetch the qualified producer archive
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          input=scripts/qualification/skill-suite-inputs.json
+          run=$(jq -er .producer.run "$input")
+          id=$(jq -er .producer.artifact "$input")
+          revision=$(jq -er .skill.sourceRevision "$input")
+          name=release-skill-manager-macos-arm64
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" |
+            jq -e --arg name "$name" --arg revision "$revision" --argjson run "$run" '.name==$name and .expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$revision'
+          gh run download "$run" --name "$name" --dir build/skill
+      - name: Upgrade Skill Manager and verify saved skills, revisions and project connections
+        shell: bash
+        env:
+          ROLE: ${{ matrix.role }}
+          SKILL_QUALIFICATION_FEED: ${{ secrets.SKILL_ALPHA7_TEMP_QUALIFICATION_FEED_DEC2 }}
+        run: |
+          test -n "$SKILL_QUALIFICATION_FEED"
+          umask 077
+          feed="$RUNNER_TEMP/skill-qualification.json"
+          printf '%s\n' "$SKILL_QUALIFICATION_FEED" > "$feed"
+          unset SKILL_QUALIFICATION_FEED
+          trap 'rm -f "$feed"' EXIT
+          cp scripts/qualification/qualify-skill-alpha7.mjs suite-harness/scripts/runtime/
+          cp scripts/qualification/qualify-skill-data.py suite-harness/scripts/runtime/
+          bash scripts/qualification/qualify-skill-macos.sh "$ROLE" "$feed"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: skill-alpha7-macos-${{ matrix.role }}
+          path: build/proof/
+          if-no-files-found: warn

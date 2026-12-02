@@ -1,0 +1,29 @@
+{
+  "producer": {
+    "run": 46788741550,
+    "artifact": 15561605546
+  },
+  "skill": {
+    "target": "macos-arm64",
+    "archive": "aixand-skill-manager-0.1.0-beta.1-macos-arm64.tar.gz",
+    "archiveSha256": "c95fd177f7e02e1985b990b30f5ece8e03751a77796440f1c147776d52e1a2e5",
+    "manifestSha256": "7f5eb3f9ce22f40d80413ec2bbea99eeec57073227cb977b34785ce6b80cf16e",
+    "release": "f0ba7f5c30d2a2fc5c1223ebc247ca294d16317fbc52670a0cd0808b13aebcd7",
+    "version": "0.1.0-beta.1",
+    "selection": "manager-suite/skill-manager",
+    "sourceRevision": "b3fa22a6341e19d3257314340ccd192da28899b1",
+    "size": 25400203
+  },
+  "suite": {
+    "desktop": {
+      "build": "b1eb403f52a2d1dc0cbd6c291bd3ed3beaace3736a9a06858586d1b3b1783066",
+      "asset": "aixand-suite-0.1.0-alpha.7-macos-arm64-update.app.tar.gz",
+      "sha256": "2c4d51ca5489aa0a1c6616946d60bed0c5dcda279989bf22e30801cff484ea4a"
+    },
+    "server": {
+      "build": "422a40742ed9b8c719ffc6e1d56e9f48d59a060b746acf975e26e6e66350e40c",
+      "asset": "Aixand-Server-macos-arm64-setup",
+      "sha256": "66074134317c8bbec58959f7b6ce66ac083adef92ac21687814d0337fa6e5d88"
+    }
+  }
+}
