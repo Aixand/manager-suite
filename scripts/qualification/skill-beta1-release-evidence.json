@@ -1,0 +1,123 @@
+{
+  "tag": "aixand-skill-manager/v0.1.0-beta.1",
+  "revision": "b3fa22a6341e19d3257314340ccd192da28899b1",
+  "producerRun": 46788741550,
+  "pythonArtifact": 15559779188,
+  "releaseId": 465710287,
+  "native": {
+    "aixand-skill-manager-0.1.0-beta.1-linux-arm64-gnu-SHA256SUMS.txt": {
+      "size": 538,
+      "sha256": "d9f90dd8f00f89c1769cd48e0cf61a410911357007c67eb6ffb63b5bb408241f"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-linux-arm64-gnu-archive-qualification.json": {
+      "size": 399,
+      "sha256": "a6864e03bfccf1c57353fc4d34e2e7c57998640550cb254bc0bb4b3732d894ae"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-linux-arm64-gnu-payload-identities.json": {
+      "size": 283,
+      "sha256": "951780844ac8c26e2f2dfc8dab454f45041af0c1d647d6138868237961c481df"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-linux-arm64-gnu-provenance.json": {
+      "size": 314,
+      "sha256": "142c7af58a2c8eaf44b74facd8a8d5e511dc0959f68c0e70ac145ed8df85b6e6"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-linux-arm64-gnu.tar.gz": {
+      "size": 30143884,
+      "sha256": "934368b625f7089de231be550fefbfa5b3af563e30babf2e425c579174cec222"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-linux-x86_64-gnu-SHA256SUMS.txt": {
+      "size": 542,
+      "sha256": "dae24627db76492bad0c8c9094684f897a9fc8638a4f03bcec1b0ea2ca306022"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-linux-x86_64-gnu-archive-qualification.json": {
+      "size": 400,
+      "sha256": "6257c1dd312ee3fe80943e1a8e3a0991a374d3f5d9f58576ff5169d5f00c9288"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-linux-x86_64-gnu-payload-identities.json": {
+      "size": 284,
+      "sha256": "d74afc46e2f71cb7fd60b3947c5d51514a00c8756da692652d798c4874af299d"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-linux-x86_64-gnu-provenance.json": {
+      "size": 315,
+      "sha256": "8ad2345bec96465bec5aed0ed3ab06c29fdfdfea85d2edf02dcc057dd01c2ae9"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-linux-x86_64-gnu.tar.gz": {
+      "size": 35037142,
+      "sha256": "a81b66a1b3e135c2fe2654c7432d73ea91240cb76a92fce1b40c94c321063635"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-macos-arm64-SHA256SUMS.txt": {
+      "size": 522,
+      "sha256": "28d97518ae016b585573f828004e05e871b9231a472e9c5b2adffa15db6d9acb"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-macos-arm64-archive-qualification.json": {
+      "size": 395,
+      "sha256": "c626d8438f3a7c159b181cbad786b64ce0bdefec04e57099f6648df69109573e"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-macos-arm64-payload-identities.json": {
+      "size": 279,
+      "sha256": "bb8afb3c60851f01cffea8501c02ba450c713925bf4571098a693410b35f23a4"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-macos-arm64-provenance.json": {
+      "size": 310,
+      "sha256": "6fb1c29234bd3598be6438d93a61600cbdd953b108c36f8257a90338d8416c31"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-macos-arm64.tar.gz": {
+      "size": 25400203,
+      "sha256": "c95fd177f7e02e1985b990b30f5ece8e03751a77796440f1c147776d52e1a2e5"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-macos-x86_64-SHA256SUMS.txt": {
+      "size": 526,
+      "sha256": "23e12c7bc18ee5643913b4b08887e4872c3f4ffa533e7cf3f0e9a2ab6ed030fb"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-macos-x86_64-archive-qualification.json": {
+      "size": 396,
+      "sha256": "a9fe1fb87ba3c5e4ddba80c332e0f812ce7b6103d1d1b37644aad3c8832df99b"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-macos-x86_64-payload-identities.json": {
+      "size": 280,
+      "sha256": "203ea269c456a950b6e3fd4703519478a56e52a5e33b733c9497c5c0398eabdc"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-macos-x86_64-provenance.json": {
+      "size": 311,
+      "sha256": "416d566a865f0521cd92724de42de865dd38add2874768f2fd5546a0a73084f2"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-macos-x86_64.tar.gz": {
+      "size": 25117284,
+      "sha256": "3b622a85aeeb10cd7789da07c9f14f59cc1ef2cb938133603401f4588c39513b"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-windows-x86_64-msvc-SHA256SUMS.txt": {
+      "size": 555,
+      "sha256": "e784744cac29529993164371c3a4759ec1d24d128ac347f4f783ade439e06bb8"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-windows-x86_64-msvc-archive-qualification.json": {
+      "size": 417,
+      "sha256": "42d2e2bfa0a9245b359c886cacd7724caf541ee2dd3724645ce8bdba5453fe1d"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-windows-x86_64-msvc-payload-identities.json": {
+      "size": 300,
+      "sha256": "97a66929a3b274ee05f4dcc7674f4bc642499b8d0105903f6e6a4dc8e500005d"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-windows-x86_64-msvc-provenance.json": {
+      "size": 327,
+      "sha256": "07d66ffada9ed5fe82ed366837cc0f7c86f8769c12d9989e48c5e556da1a535a"
+    },
+    "aixand-skill-manager-0.1.0-beta.1-windows-x86_64-msvc.zip": {
+      "size": 22564598,
+      "sha256": "d8e692cff3dfc466fda3b8fda539becc9d0d63bc2bdd1c200ded933cb80d086c"
+    },
+    "suite-compatibility.json": {
+      "size": 1172,
+      "sha256": "cbe89667a6a42990cd480ac0d286f23cb0a4c160c4ab31a0b000c71a660a12df"
+    }
+  },
+  "python": {
+    "aixand_skill_manager-0.1.0b1-py3-none-any.whl": {
+      "size": 68270,
+      "sha256": "320cede3c2a58eb647b30015b1a1bef43851615ac91c7ad5f6ac36c7b9498af2"
+    },
+    "aixand_skill_manager-0.1.0b1.tar.gz": {
+      "size": 140217,
+      "sha256": "8e0ac0c817f8a5dc22cdd2ab98b7fac2c4019759b8485110b46fed155176de87"
+    }
+  }
+}
