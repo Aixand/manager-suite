@@ -160,7 +160,7 @@ skill-manager = [{ name = "aixand-skill-manager", directory = "../skill-manager"
 
 [[package]]
 name = "aixand-mcp-manager"
-version = "0.1.0b0"
+version = "0.1.0b1"
 source = { directory = "../mcp-manager" }
 dependencies = [
     { name = "aixand-lib-filesystem" },
