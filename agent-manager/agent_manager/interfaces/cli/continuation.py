@@ -8,7 +8,16 @@ def continue_session(manager, args=(), *, session=None, profile=None, picker=Non
     require_retained_resume(manager)
     from agent_manager.providers.installation.software import require_enabled
     require_enabled(manager)
+    can_open = (manager.provider == 'codex' and not args and model is None
+                and not (options.get('labels') or options.get('metadata'))
+                and any(row.get('runtime') == 'codex-live' for row in manager.state()['runs'].values()))
     if session is not None and profile is not None:
+        if can_open:
+            from agent_manager.runtime.native.codex_live import attach, find_live
+            saved = find(manager, session)
+            record = find_live(manager, saved, profile)
+            if record is not None:
+                return attach(manager, saved, record)
         return launch(manager, session, profile=profile, args=args, model=model, **options)
     if picker is None:
         from agent_manager.interfaces.cli.tui import pick, require_terminal
@@ -28,6 +37,13 @@ def continue_session(manager, args=(), *, session=None, profile=None, picker=Non
     else:
         saved = find(manager, session)
     if args: raise Error('Continue uses captured session settings; forwarded overrides are not supported')
+    if can_open:
+        from agent_manager.runtime.native.codex_live import attach, find_live
+        record = find_live(manager, saved, profile)
+        if record is not None:
+            choice = picker('Conversation is running', ['Action', 'Details'],
+                            [('Open live session', 'Connect using the original profile')], manager.provider)
+            return 0 if choice is None else attach(manager, saved, record)
     if profile is None:
         from agent_manager.interfaces.cli.profile_picker import pick_profile, verify
         profiles = execution_profiles(manager, saved)

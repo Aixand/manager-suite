@@ -68,13 +68,17 @@ def parser():
     selection = commands.add_parser("continue", help="Choose a native session and execution profile")
     selection.add_argument("session", nargs="?", help="Native session ID or full Manager session reference")
     selection.add_argument("--profile", help="Execution profile; otherwise choose interactively")
+    live = commands.add_parser('open', help='Open a live attachable Codex conversation')
+    live.add_argument('session', help='Native session ID or full Manager session reference')
+    live.add_argument('--profile', help='Require this execution profile')
     stop = commands.add_parser('stop', help='Close a running native Codex conversation (Linux)')
-    stop.add_argument('session', help='Native session ID or full Manager session reference')
+    stop.add_argument('session', help='Native session ID, full Manager session reference, or attachable run ID')
     stop.add_argument('--json', action='store_true')
     for item in (run, automatic, selection):
         item.add_argument("--model")
         item.add_argument("--label", action="append", default=[])
         item.add_argument("--metadata", action="append", default=[])
+        item.add_argument('--attachable', action='store_true', help='Keep a private Codex backend available for live reattachment (Linux)')
     for action in ("login", "status", "logout"):
         item = commands.add_parser(action, help=f"Native profile {action}")
         item.add_argument("profile", nargs="?")

@@ -12,6 +12,10 @@ from agent_manager.errors import Error
 def stop(manager, value, *, timeout=10):
     if manager.provider != 'codex' or sys.platform != 'linux':
         raise Error('Native session stop currently requires Codex on Linux')
+    from agent_manager.runtime.native.codex_live import stop_run
+    managed = stop_run(manager, value, timeout)
+    if managed is not None:
+        return managed
     if not hasattr(os, 'pidfd_open') or not hasattr(signal, 'pidfd_send_signal'):
         raise Error('Native session stop requires Linux process identity handles')
     from agent_manager.profiles.sessions import find

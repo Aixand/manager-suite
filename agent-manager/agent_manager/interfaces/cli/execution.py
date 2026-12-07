@@ -1,6 +1,7 @@
 """Internal native terminal execution for CLI commands, outside the public SDK."""
 import json
 import os
+from pathlib import Path
 import uuid
 
 from agent_manager.errors import Error
@@ -22,6 +23,11 @@ def run(manager, agent, args, **options):
     from agent_manager.providers.installation.software import require_enabled
     require_enabled(manager)
     source = options.pop('_source_session', None)
+    if options.get('attachable'):
+        from agent_manager.runtime.native.codex_live import require_supported
+        require_supported(manager)
+        if source and manager.home(agent).resolve() != Path(source['history_home']).resolve():
+            raise Error('Attachable Codex continuation requires the original profile home')
     from agent_manager.runtime.continuation import coordinator
     args, source = coordinator.configure_run(manager, agent, args, options, source)
     continuation_plan = options.pop('_continuation_plan', None)
@@ -39,7 +45,7 @@ def run(manager, agent, args, **options):
 def _run(manager, agent, args, *, validate=None,
          conversation_id=None, model=None, labels=None, metadata=None,
          inherit_labels=True, inherit_metadata=True, _home_plan=None,
-         _native_session_id=None, native_config=None):
+         _native_session_id=None, native_config=None, attachable=False):
     from agent_manager.runtime.context import ThreadStore, attributes, defaults, require_metadata
     from agent_manager.runtime.native.arguments import resume_id
     from agent_manager.runtime.continuation.registry import for_manager
@@ -78,10 +84,16 @@ def _run(manager, agent, args, *, validate=None,
             conversation_id or _native_session_id, _home_plan.source_session)
         def invoke(arguments):
             nonlocal exit_code
-            if not use_undercurrent and manager.provider == 'codex':
-                from agent_manager.runtime.native.launch import terminal_launch
-                arguments, _ = terminal_launch(manager, arguments, {}, managed=True)
-            exit_code = launch(manager, run_id, arguments) if use_undercurrent else manager._invoke_native(manager.home(agent), arguments)
+            if attachable:
+                from agent_manager.runtime.native.codex_live import launch as launch_live
+                exit_code = launch_live(manager, run_id, arguments)
+            elif use_undercurrent:
+                exit_code = launch(manager, run_id, arguments)
+            else:
+                if manager.provider == 'codex':
+                    from agent_manager.runtime.native.launch import terminal_launch
+                    arguments, _ = terminal_launch(manager, arguments, {}, managed=True)
+                exit_code = manager._invoke_native(manager.home(agent), arguments)
             native_id = conversation_id or _native_session_id
             if native_id and exit_code == 0:
                 from agent_manager.profiles.sessions import remember
@@ -97,7 +109,7 @@ def _run(manager, agent, args, *, validate=None,
         with locks(manager.lock_root, 'registry', wait=True):
             state = manager.state()
             record = state['runs'].get(run_id)
-            if record is not None and record.get('runtime') != 'undercurrent':
+            if record is not None and record.get('runtime') not in ('undercurrent', 'codex-live'):
                 del state['runs'][run_id]
                 record.update(status='finished' if exit_code == 0 else 'failed', exit_code=exit_code)
                 atomic(manager.root / 'sdk-runs' / (run_id + '.json'), json.dumps(record).encode())

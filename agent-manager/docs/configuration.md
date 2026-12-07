@@ -683,11 +683,13 @@ agent codex continue SESSION_REFERENCE
 agent codex continue SESSION_REFERENCE --profile work
 ```
 
-The first form lists sessions in the current workspace before asking for a profile.
-The second finds the named native ID, full session reference or supported logical
-conversation ID, then asks only for a profile. The third goes straight to the chosen
-profile with no picker or budget query. Both the session and `--profile` are required
-for noninteractive CLI use; missing interactive input fails before budget queries.
+The first form lists sessions in the current workspace. The second finds the
+named native ID, full session reference or supported logical conversation ID.
+For a live, attachable Codex conversation, either form offers **Open live session**
+under the original profile. For saved history, both forms ask for an execution
+profile. The third goes straight to the chosen profile with no picker or budget
+query. Both the session and `--profile` are required for noninteractive resume
+from history. See [live Codex usage](#open-a-live-codex-conversation).
 If discovery finds no sessions, the fallback asks for a profile, then opens the
 provider's native history picker. Cancellation at either Manager screen launches
 nothing.
@@ -872,6 +874,32 @@ The retired resource-assignment boundary and current launch context are document
 in [standalone resource boundary](resource-separation.md)
 and [launch context](launch-context.md). Carrier launch configuration is owned by
 its optional adapter; see [SDK integration contracts](python-sdk.md#managed-execution).
+
+## Open a live Codex conversation
+
+On Linux with a qualified Codex CLI, start a direct run with `--attachable` to give
+it a private Codex app-server. The option is available on `run`, `start`, and
+same-profile `continue`.
+
+```sh
+agent codex run work --attachable
+agent codex sessions
+agent codex open SESSION_REFERENCE --profile work
+agent codex stop RUN_ID
+```
+
+Once the conversation appears in `agent codex sessions`, you can also run
+`agent codex continue` from its workspace, select the conversation, and choose
+**Open live session**. The second command needs no `--attachable` flag. To start
+an attachable run from saved history, use
+`agent codex continue SESSION_REFERENCE --profile work --attachable`.
+
+Each window has its own Codex interface
+and uses the same live conversation under the original profile home. The launcher
+prints the run ID for stopping the backend and all its windows. Closing a window
+disconnects it. Once all windows have disconnected and Codex unloads the idle
+conversation, use `continue` to resume its saved history.
+Undercurrent runs can be reopened with the reattach command printed at launch.
 
 ## Optional Undercurrent CLI runtime
 

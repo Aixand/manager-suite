@@ -55,7 +55,7 @@ def keyed_run(manager, state, run_id, signature):
 
 
 def finish_run(manager, run_id, *, status, error=None):
-    """Finalize only after Undercurrent confirms termination or no launch effect."""
+    """Finalize only after the runtime confirms termination or no launch effect."""
     with locks(manager.lock_root, "registry", wait=True):
         state = manager.state()
         record = state.get("runs", {}).get(run_id)

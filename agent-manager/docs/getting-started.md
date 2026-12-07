@@ -48,6 +48,13 @@ agent codex continue SESSION_REFERENCE --profile main
 
 A saved conversation is distinct from a running execution. Check [provider policy](provider-versions.md) before moving history between environments. Native terminal work can make account-funded model requests.
 
+To open a second window on a live Codex conversation, start the first window with
+`agent codex run main --attachable` on Linux. After the conversation appears in
+`agent codex sessions`, run `agent codex continue` from the same workspace in
+another terminal. Select the conversation, then choose **Open live session**.
+Both windows share the live conversation under the original profile, and closing
+one window leaves the other connected. See [live Codex usage](configuration.md#open-a-live-codex-conversation).
+
 ## Choose an integration
 
 | Reader task | Interface |

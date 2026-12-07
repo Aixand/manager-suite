@@ -45,6 +45,10 @@ def execute(argv=None, *, progress=None):
     if args.verb == 'update' and forwarded:
         raise Error('Installation commands do not accept provider arguments')
     manager = Manager(args.provider, args.config, args.home)
+    if args.verb == 'open':
+        if forwarded: raise Error('open does not accept forwarded provider arguments')
+        from agent_manager.runtime.native.codex_live import open_session
+        return open_session(manager, args.session, args.profile)
     if args.verb == 'stop':
         if forwarded: raise Error('stop does not accept provider arguments')
         from agent_manager.runtime.native.session_stop import stop
@@ -103,6 +107,10 @@ def execute(argv=None, *, progress=None):
         return updates.command(args, config=args.config, home=args.home, progress=progress)
     instruction_options = {}
     if args.verb in ("run", "start", "continue"):
+        if args.attachable:
+            from agent_manager.runtime.native.codex_live import require_supported
+            require_supported(manager)
+            instruction_options['attachable'] = True
         from agent_manager.runtime.context import key_values
         if args.label:
             instruction_options["labels"] = key_values(args.label, "labels")
