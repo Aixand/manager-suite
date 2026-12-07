@@ -93,7 +93,7 @@ class WindowsProviderInstallTests(unittest.TestCase):
         self.assertEqual(expected, self.home / 'local/agy/bin/agy.exe')
         with patch('agent_manager.providers.installation.artifacts.perform', return_value=0) as artifact, patch.object(windows, 'download') as download:
             windows.perform('antigravity', spec, 'installer', None, False, True)
-            self.assertEqual(artifact.call_args.args[2], '1.4.12')
+            self.assertEqual(artifact.call_args.args[2], '1.5.25')
             download.assert_not_called()
 
     def test_wrong_release_in_a_valid_archive_keeps_existing_software(self):

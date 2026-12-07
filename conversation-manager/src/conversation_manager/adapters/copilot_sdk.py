@@ -17,10 +17,12 @@ def record(value):
 
 
 class CopilotDriver:
-    def __init__(self, settings, identity, directory, restore, callbacks, env, *, authentication=None):
+    def __init__(self, settings, identity, directory, restore, callbacks, env, *, authentication=None,
+                 require_profile_account=False):
         self.settings, self.identity, self.directory, self.restore = dict(settings), identity, directory, restore
         self.callbacks, self.env = callbacks, dict(env)
         self.authentication = authentication or {}
+        self.require_profile_account = require_profile_account
         self.client, self.session, self.unsubscribe = None, None, None
         self.identity_observed = False
         self.models, self.model, self.account = [], None, None
@@ -55,8 +57,9 @@ class CopilotDriver:
         token_variable = variables.pop('AIXAND_COPILOT_TOKEN_VARIABLE', '')
         token = variables.get(token_variable) if self.authentication.get('method') == 'copilot-token' else None
         # Credentials enter only through the explicitly captured route.
-        for key in ('COPILOT_GITHUB_TOKEN', 'GH_TOKEN', 'GITHUB_TOKEN', 'COPILOT_SDK_AUTH_TOKEN'):
-            variables.pop(key, None)
+        reserved = {'COPILOT_GITHUB_TOKEN', 'GH_TOKEN', 'GITHUB_TOKEN', 'COPILOT_SDK_AUTH_TOKEN',
+                    'GITHUB_COPILOT_API_TOKEN', 'COPILOT_API_URL'}
+        variables = {key: value for key, value in variables.items() if key.upper() not in reserved}
         self.client = CopilotClient(connection=RuntimeConnection.for_stdio(path=executable,
             args=json.loads(variables.get('AIXAND_COPILOT_ARGS', '[]'))),
             env=variables, working_directory=self.settings['cwd'],
@@ -75,6 +78,9 @@ class CopilotDriver:
         auth = record(await self.call(self.client.get_auth_status()))
         if self.authentication.get('method') != 'copilot-byok' and not auth.get('isAuthenticated'):
             raise ConversationError('authentication', 'Sign in to the selected Copilot profile before continuing')
+        if self.require_profile_account and (auth.get('authType') not in ('user', 'account')
+                or not isinstance(auth.get('login'), str) or not auth['login'].strip()):
+            raise ConversationError('authentication', 'Use Copilot CLI sign-in in the selected profile')
         current = {key: auth.get(key) for key in ('authType', 'host', 'login')}
         if (self.account is not None and current != self.account) or (self.expected_account is not None and current != self.expected_account):
             raise ConversationError('conflict', 'The selected Copilot account differs from the saved session')

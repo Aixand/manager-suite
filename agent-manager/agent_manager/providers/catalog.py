@@ -55,9 +55,14 @@ def inspect_installation(manager):
 
 def authentication(manager, *, installation=None):
     versions = dict(version=installation.get('version'), version_checked=True) if installation is not None else {}
+    methods = {"codex": ["browser", "device"], "copilot": ["device", "terminal"],
+               "antigravity": ["device", "terminal"]}.get(manager.provider, ["terminal"])
+    if manager.provider == 'antigravity' and installation is not None:
+        from .policy import supports_antigravity_acp
+        if not supports_antigravity_acp(installation.get('version')):
+            methods = ['terminal']
     return dict(manager.provider_spec.capabilities(**versions), terminal=dict(launch=True, authentication="native-cli"),
-        loginMethods=["browser", "device"] if manager.provider == "codex" else ["terminal"],
-        defaultLoginMethod="browser" if manager.provider == "codex" else "terminal")
+        loginMethods=methods, defaultLoginMethod=methods[0])
 
 
 def profile_readiness(manager, profile, *, installation=None, model=None):

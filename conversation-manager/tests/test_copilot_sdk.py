@@ -72,6 +72,21 @@ class CopilotTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(error.exception.code, 'conflict')
         self.api.switch_to.assert_not_called()
 
+    async def test_managed_login_rejects_fallback_and_restore_rejects_another_user(self):
+        self.driver.require_profile_account = True
+        self.driver.expected_account = self.driver.account
+        self.driver.account = None
+        self.account['authType'] = 'gh-cli'
+        with self.assertRaises(ConversationError) as fallback:
+            await self.driver.check_account()
+        self.assertEqual(fallback.exception.code, 'authentication')
+        self.account.update(authType='user', login='replacement-user')
+        with self.assertRaises(ConversationError) as mismatch:
+            await self.driver.check_account()
+        self.assertEqual(mismatch.exception.code, 'conflict')
+        self.account['login'] = 'selected-user'
+        await self.driver.check_account()
+
     async def test_compaction_requires_an_explicit_decision_then_readback(self):
         self.api.switch_to.side_effect = [
             {'status': 'confirmation_required', 'confirmation': {'targetModelDisplayName': 'Two'}},

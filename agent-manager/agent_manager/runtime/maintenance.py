@@ -37,7 +37,9 @@ def perform(spec, *, progress=lambda value: None):
         target = for_environment(manager.state(), spec['environment_id'], profile_id=spec.get('profile_id'), display=spec.get('profile'))
     if kind == "profile-login":
         progress(dict(phase="preparing", message="Preparing native sign-in…"))
-        code = manager.login(target, ["--device-auth"] if spec.get("method") == "device" else [], expected_revision=spec.get("expectedRevision"), progress=progress)
+        device_flag = "--device-code" if manager.provider == "copilot" else "--device-auth"
+        arguments = (['acp', '--login'] if manager.provider == 'antigravity' else [device_flag]) if spec.get('method') == 'device' else []
+        code = manager.login(target, arguments, expected_revision=spec.get("expectedRevision"), progress=progress)
         if code: raise Error(f"Native login exited with status {code}")
         observed = manager.state().get("login_status", {}).get(target.environment_id, {})
         if observed.get("state") == "signed-out":

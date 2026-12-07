@@ -765,12 +765,17 @@ Copilot's [native configuration directory](https://docs.github.com/en/copilot/re
 contains profile-owned login state, `providers.json`, and `session-state/UUID/`
 history/workspace data. Manager leaves those files in place. It filters inherited
 `COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, `GITHUB_TOKEN`, `COPILOT_SDK_AUTH_TOKEN`,
-`COPILOT_PROVIDER_*`, `COPILOT_PROVIDERS_CONFIG`, `GH_HOST` and `COPILOT_GH_HOST`
+`GITHUB_COPILOT_API_TOKEN`, `COPILOT_API_URL`, `COPILOT_PROVIDER_*`,
+`COPILOT_PROVIDERS_CONFIG`, `GH_HOST` and `COPILOT_GH_HOST`
 so they cannot replace the selected profile's login or provider configuration.
 Configure custom providers through that home's native `providers.json`. For
 Enterprise data residency, pass `--host HOST` to the native profile login command;
 see [Copilot login options](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#copilot-login-options).
 Native preferences such as `COPILOT_MODEL` and `COPILOT_AUTO_UPDATE` remain available.
+Use `agent copilot login work -- --device-code` for native device sign-in. The
+profile status check asks the CLI for the authentication source and reports a
+native Copilot login for the selected home without reading credential files or
+requesting a model turn.
 
 On Linux, the `copilot-session-link` adapter links only the selected session folder
 into the destination's `session-state/`. It requires Copilot CLI 1.0.105 and keeps
@@ -815,12 +820,16 @@ and select history in the native terminal. Capabilities expose
 `retainedSessionResume = false`, `nativeResumeMayCreateSession = true`, and the shared
 home reason for disabled cross-profile resume.
 
-The Antigravity SDK remains disabled through Manager because its native profile
-login route is unqualified. Package compatibility does not imply route availability;
-the SDK is optional, and its installation cannot make a missing CLI usable. Local
-inspection verified native 1.4.12 version and the published artifact checksum in a
-disposable home. Authenticated
-resume and writer handoff were not exercised; no login or model call was made.
+Antigravity Chat uses the official CLI's ACP server with the same native Google
+sign-in as Terminal. On a headless host, use `agy acp --login` or select Device code
+in Suite onboarding. Agent Manager checks Chat sign-in with a bounded ACP session
+list call. The check creates no session and sends no model prompt. An active Chat
+worker retains a shared lease on the native home. Stop the worker before changing
+the connection through Agent Manager.
+
+Chat requires a compatible ACP CLI. Linux x64 testing verified the 1.5.25 artifact
+checksum, ACP handshake, and signed-out response. The optional Antigravity SDK is
+separate from this route. [Google Antigravity ACP documentation](https://antigravity.google/docs/ide/extensions/acp/)
 
 The Codex manifest selects `cross_environment_resume = "codex-linux-history"`;
 Claude selects `"claude-transcript-path"` and Copilot selects `"copilot-session-link"`.

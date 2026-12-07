@@ -38,8 +38,8 @@ def lease(manager, environment_id, *, expected_revision=None):
     Use subprocess_options() when creating the child. The child retains the
     guard if its owner dies. No credentials are read from disk.
     """
-    if manager.provider not in ('codex', 'opencode'):
-        raise Error('Native environment leases support Codex and OpenCode')
+    if manager.provider not in ('codex', 'opencode', 'copilot', 'antigravity'):
+        raise Error('This provider has no native environment lease')
     import uuid
     try:
         if str(uuid.UUID(environment_id)) != environment_id:
@@ -61,6 +61,11 @@ def lease(manager, environment_id, *, expected_revision=None):
         env = environment(manager.provider, os.environ)
         if manager.provider == 'codex':
             env['CODEX_HOME'] = str(home)
+        elif manager.provider == 'copilot':
+            env = {key: value for key, value in env.items() if not key.upper().startswith('COPILOT_')}
+            env.update(COPILOT_HOME=str(home), GH_CONFIG_DIR=str(home / 'gh'))
+        elif manager.provider == 'antigravity':
+            env = manager.launch_environment(home)
         else:
             from agent_manager.profiles.identities import for_environment
             if manager.active_runs(state, for_environment(state, environment_id)):
@@ -77,6 +82,8 @@ def lease(manager, environment_id, *, expected_revision=None):
         stable_target = {key: value for key, value in target.items() if key != 'aliases'}
         identity = dict(target=stable_target, environment_revision=observed['revision'],
             executable=str(Path(executable).absolute()), configuration=manager.config)
+        if manager.provider == 'copilot':
+            identity['sdk_command'] = manager.launch_command(home, [identity['executable']])
         if manager.provider == 'opencode':
             identity['native_paths'] = {key: env[key] for key in ('XDG_CONFIG_HOME', 'XDG_DATA_HOME',
                 'XDG_CACHE_HOME', 'XDG_STATE_HOME', 'OPENCODE_CONFIG_DIR', 'OPENCODE_DB')}
@@ -87,6 +94,8 @@ def lease(manager, environment_id, *, expected_revision=None):
             target=target, revision=revision, executable=identity['executable'],
             model=observed.get('model'), config=str(manager.configuration_source.resolve()),
             root=str(manager.root.parent.resolve()))
+        if manager.provider == 'copilot':
+            descriptor['sdk_command'] = identity['sdk_command']
         yield NativeEnvironmentLease(descriptor, env, fds, handles)
 
 
@@ -97,7 +106,7 @@ def native_guard(manager, environment_id):
         try:
             if os.name == 'nt':
                 from agent_manager.storage.windows_guard import guard
-                handle = stack.enter_context(guard(path, shared=manager.provider == 'codex'))
+                handle = stack.enter_context(guard(path, shared=manager.provider != 'opencode'))
                 fds, handles = (), (handle,)
             else:
                 import fcntl

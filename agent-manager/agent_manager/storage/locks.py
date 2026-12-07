@@ -34,11 +34,11 @@ def locks(root, *keys, wait=False, shared_keys=()):
 
 
 def shared_environment_keys(manager, environment_id):
-    """Codex native readers and launches coexist with external process leases.
+    """Readers and launches for supported providers coexist with native leases.
 
     Administrative changes continue to request exclusive environment locks.
     Other providers retain their existing exclusive launch policy.
     """
-    if manager.provider == 'codex':
+    if manager.provider in ('codex', 'copilot', 'antigravity'):
         return ('environment-' + environment_id,)
     return ()

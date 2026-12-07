@@ -73,6 +73,10 @@ def recommended(provider):
     return component(provider)['install_version']
 
 
+def supports_antigravity_acp(version):
+    return in_range(version, component('antigravity')['acp_range'])
+
+
 def compatibility(provider, version):
     policy = component(provider)
     specifier = policy['supported_range']

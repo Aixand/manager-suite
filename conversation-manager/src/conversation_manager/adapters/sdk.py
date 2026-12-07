@@ -2,6 +2,8 @@
 
 import asyncio
 from aixand_filesystem import lock_file
+from contextlib import ExitStack
+import json
 from importlib import metadata
 from pathlib import Path
 import uuid
@@ -109,6 +111,8 @@ class SdkAdapter:
         self.protocol_version = prepared.protocol + "/1"
         self.raw, self.client_caps = {}, {}
         self.connected = False
+        self.environment = ExitStack()
+        self.managed_env = None
 
     async def start(self):
         if self.prepared.argv or self.prepared.transport.get("kind") != "sdk":
@@ -134,6 +138,21 @@ class SdkAdapter:
                     f"{package} {installed} is not qualified; install {required}",
                 )
         self.adapter_version = installed
+        descriptor = self.prepared.transport.get('agent_environment_ref')
+        if self.prepared.protocol == 'copilot-sdk' and descriptor:
+            from agent_manager import Error
+            from ..agents import AgentEnvironments
+
+            environments = AgentEnvironments('copilot', config=descriptor['config'], root=descriptor['root'])
+            try:
+                lease = self.environment.enter_context(environments.lease_native(descriptor))
+            except Error as error:
+                raise ConversationError('environment', str(error)) from error
+            if lease.descriptor['target']['registry'] != descriptor['target']['registry']:
+                raise ConversationError('conflict', 'The original Copilot registry changed')
+            executable, *args = lease.descriptor['sdk_command']
+            self.managed_env = dict(lease.env, AIXAND_COPILOT_CLI=executable,
+                AIXAND_COPILOT_ARGS=json.dumps([*args, '--disable-client-telemetry', '--sync-session=off']))
         self.raw = {
             "sdk": package,
             "version": installed,
@@ -204,7 +223,9 @@ class SdkAdapter:
         if self.prepared.protocol == "copilot-sdk":
             from .copilot_sdk import CopilotDriver
             authentication = next((ref for ref in self.prepared.credential_refs if ref.get("provider") == "copilot"), None)
-            return CopilotDriver(settings, identity, directory, restore, callbacks, self.prepared.env, authentication=authentication)
+            variables = self.managed_env if self.managed_env is not None else self.prepared.env
+            return CopilotDriver(settings, identity, directory, restore, callbacks, variables,
+                                 authentication=authentication, require_profile_account=self.managed_env is not None)
         if self.prepared.protocol == "claude-agent-sdk":
             from .claude_sdk import ClaudeDriver
 
@@ -569,4 +590,5 @@ class SdkAdapter:
         )
         for lock in self.locks.values():
             lock.close()
+        self.environment.close()
         self.connected = False

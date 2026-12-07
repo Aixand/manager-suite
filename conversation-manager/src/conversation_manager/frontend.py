@@ -74,6 +74,8 @@ async def available_agents(client, providers):
                             "Selected native Codex home; account access checked at startup"
                             if provider == "codex"
                             else "Selected Anthropic API key" if provider == "claude"
+                            else "Selected native Copilot sign-in" if provider == "copilot"
+                            else "Shared Antigravity Google sign-in" if provider == "antigravity"
                             else "Selected native OpenCode database; model access verified only by inference"
                         )
                         if supported
@@ -229,6 +231,14 @@ async def start_conversation(
                     from .managed_claude import prepare
                     prepared = await prepare(agent, intent["cwd"], intent["settings"], credential_id, resolve_credential)
                     launched = await client.launch(prepared, operation_id=launch_id, process=requested_process)
+                elif agent["provider"] == "copilot":
+                    from .managed_copilot import prepare
+                    prepared = await prepare(agent, intent["cwd"], intent["settings"])
+                    launched = await client.launch(prepared, operation_id=launch_id, process=requested_process)
+                elif agent["provider"] == "antigravity":
+                    from .managed_antigravity import prepare
+                    prepared = await prepare(agent, intent["cwd"], intent["settings"])
+                    launched = await client.launch(prepared, operation_id=launch_id, process=requested_process)
                 else:
                     launched = await launch_native(client, agent, intent, launch_id, codex_server_mode, process, requested_process)
             reference = (launched.get("result") or {}).get(
@@ -265,6 +275,9 @@ async def start_conversation(
                     operation_id=create_id,
                 )
             if created["status"] != "completed":
+                if agent['provider'] in ('copilot', 'antigravity'):
+                    from .managed_copilot import release_rejected_worker
+                    await release_rejected_worker(client, created, recovery.get('runtime_ref'), 'rejected-start:' + suffix)
                 incomplete(client, operation_id, created, recovery)
             conversation = await connection.attach_conversation(
                 created["result"]["session_ref"]

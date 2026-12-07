@@ -23,7 +23,7 @@ class TerminalPolicyTests(unittest.TestCase):
         return Manager(provider, config=self.config, root=self.root / provider)
 
     def test_recommendations_are_the_latest_approved_releases(self):
-        targets = dict(codex='0.166.0', opencode='2.2.5', claude='2.1.316', copilot='1.0.105', antigravity='1.4.12')
+        targets = dict(codex='0.166.0', opencode='2.2.5', claude='2.1.316', copilot='1.0.105', antigravity='1.5.25')
         for provider, version in targets.items():
             with self.subTest(provider=provider):
                 self.assertEqual(terminal_policy.recommended(provider), version)

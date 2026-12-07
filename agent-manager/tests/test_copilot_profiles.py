@@ -1,4 +1,5 @@
 """Copilot profile ownership and retained resumes without live credentials."""
+from contextlib import nullcontext
 import json
 import os
 import sys
@@ -6,7 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import uuid
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from agent_manager.errors import Error
 from agent_manager.manager import Manager
@@ -39,12 +40,16 @@ class CopilotProfileTests(unittest.TestCase):
 
     def test_native_login_and_status_do_not_inspect_native_credentials(self):
         credential = self.home / 'config.json'; credential.write_text('native-owned-placeholder')
-        with patch.object(self.manager, '_invoke_native', return_value=0) as native:
+        status = Mock(return_value={'isAuthenticated': True, 'authType': 'user', 'login': 'work'})
+        with (patch.object(self.manager, '_invoke_native', return_value=0) as native,
+              patch('agent_manager.budgets.transport.rpc', return_value=nullcontext(status)) as rpc):
             self.assertEqual(self.manager.login('work'), 0)
+            self.assertEqual(self.manager.login_status('work')['state'], 'signed-in')
+            status.return_value['authType'] = 'gh-cli'
+            self.assertEqual(self.manager.login_status('work')['state'], 'signed-out')
         self.assertEqual(native.call_args.args, (self.home, ['login']))
-        with patch('agent_manager.environments.login.subprocess.run') as native:
-            self.assertEqual(self.manager.login_status('work'), {'state': 'unknown', 'verification': 'unsupported'})
-        native.assert_not_called()
+        self.assertEqual(rpc.call_args.args[1], self.home)
+        status.assert_called_with('auth.getStatus')
         with self.assertRaisesRegex(Error, 'interactive logout'):
             self.manager.logout('work')
         self.assertEqual(credential.read_text(), 'native-owned-placeholder')
@@ -57,7 +62,8 @@ class CopilotProfileTests(unittest.TestCase):
             'COPILOT_PROVIDER_WIRE_MODEL', 'COPILOT_PROVIDER_TRANSPORT', 'COPILOT_PROVIDER_MODEL_ID',
             'COPILOT_PROVIDER_MAX_PROMPT_TOKENS', 'COPILOT_PROVIDER_MAX_OUTPUT_TOKENS',
             'COPILOT_PROVIDER_AZURE_API_VERSION', 'COPILOT_PROVIDERS_CONFIG', 'GH_HOST', 'COPILOT_GH_HOST',
-            'GH_TOKEN', 'GITHUB_TOKEN', 'COPILOT_GITHUB_TOKEN', 'COPILOT_SDK_AUTH_TOKEN')}
+            'GH_TOKEN', 'GITHUB_TOKEN', 'COPILOT_GITHUB_TOKEN', 'COPILOT_SDK_AUTH_TOKEN',
+            'GITHUB_COPILOT_API_TOKEN', 'COPILOT_API_URL')}
         registry = self.home / 'providers.json'; registry.write_text('native provider registry placeholder')
         with patch.dict(os.environ, competing | {'COPILOT_HOME': '/wrong/home', 'COPILOT_MODEL': 'chosen',
                 'COPILOT_AUTO_UPDATE': 'false'}):

@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import tempfile
 import unittest
 import uuid
-from unittest.mock import Mock, patch
+from unittest.mock import call, Mock, patch
 
 from agent_manager import Client, Error, Manager
 from agent_manager.interfaces.cli.continuation import continue_session as choose_session
@@ -67,15 +67,30 @@ class AntigravityProfileTests(unittest.TestCase):
         self.assertNotIn('native-private-placeholder', self.manager.state_path.read_text())
 
     def test_login_delegates_interactively_without_submitting_usage_or_prompt(self):
-        with patch.object(self.manager, '_invoke_native', return_value=0) as native:
+        with patch.object(self.manager, '_invoke_native', return_value=0) as native, \
+                patch('agent_manager.budgets.transport.rpc') as rpc:
+            request = rpc.return_value.__enter__.return_value
+            request.return_value = {'protocolVersion': 1, 'agentInfo': {'version': '1.4.12'}}
             self.assertEqual(self.manager.login('work'), 0)
+            status = self.manager.login_status('work')
         self.assertEqual(native.call_args.args, (self.home, []))
-        self.assertEqual(inspect_profile(self.manager, 'work')['login']['state'], 'unknown')
-        with patch('agent_manager.environments.login.subprocess.run') as native:
-            self.assertEqual(self.manager.login_status('work'), {'state': 'unknown', 'verification': 'unsupported'})
-        native.assert_not_called()
+        self.assertEqual(status['state'], 'unknown')
+        self.assertEqual(status['verification'], 'native-command-completed')
+        self.assertEqual(request.call_args_list, [call('initialize', {'protocolVersion': 1, 'clientCapabilities': {}})] * 2)
         with self.assertRaisesRegex(Error, 'interactive logout'):
             self.manager.logout('work')
+
+    def test_compatible_acp_checks_sign_in_without_creating_a_session(self):
+        from agent_manager.budgets.models import BudgetError
+
+        greeting = {'protocolVersion': 1, 'agentInfo': {'version': '1.5.25'}}
+        with patch('agent_manager.budgets.transport.rpc') as rpc:
+            request = rpc.return_value.__enter__.return_value
+            for result, expected in (({'sessions': []}, 'signed-in'), (BudgetError('authentication'), 'signed-out')):
+                request.reset_mock()
+                request.side_effect = [greeting, result]
+                self.assertEqual(self.manager.login_status('work')['state'], expected)
+                self.assertEqual(request.call_args_list, [call('initialize', {'protocolVersion': 1, 'clientCapabilities': {}}), call('session/list')])
 
     def test_login_refuses_an_active_managed_profile(self):
         with patch.object(self.manager, 'active_runs', return_value=[{'pid': os.getpid()}]), \

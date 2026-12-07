@@ -47,7 +47,7 @@ release numbers.
 | OpenCode | 2.2.5 | Exactly 2.0.18; native transcript copy | 2.2.5 native import overwrote an existing session in the disposable safety probe, so cross-environment continuation remains on 2.0.18 |
 | Claude Code | 2.1.316 | Exactly 2.1.316; Linux transcript-path adapter | Offline native resume/write-back checked |
 | GitHub Copilot CLI | 1.0.105 | Exactly 1.0.105; Linux session-link adapter | Offline native resume/write-back checked |
-| Antigravity | 1.4.12 | One shared native environment; aliases share it | Structured retained continuation unavailable |
+| Antigravity | 1.5.25 | One shared native environment; aliases share it | ACP v1 handshake and signed-out detection checked on Linux x64 |
 
 The OpenCode adapter is implemented for Linux, macOS and Windows, but remains
 pinned to 2.0.18 because the 2.2.5 overwrite behavior violates its no-clobber
@@ -160,9 +160,10 @@ OpenCode 2.2.5 passed an empty-home metadata inspection but changed two reviewed
 contracts: native import overwrote an existing session and the synthetic integration
 endpoint no longer matched. It remains the normal installation default, while
 cross-environment continuation and reviewed integrations stay pinned to 2.0.18.
-Antigravity's six platform manifests all reported 1.4.12; their artifact URLs and
-SHA-512 digests are pinned in the shared policy. Its authenticated model and usage
-adapters were not widened by this release review.
+Antigravity's six platform manifests reported 1.5.25. The shared policy pins their
+artifact URLs and SHA-512 digests. Chat checks the CLI against the ACP compatibility
+range in that policy. Agent Manager's existing model and usage queries have their
+own compatibility rules.
 
 Linux and macOS share the shell installer flow but download different OS/architecture
 binaries. Windows uses `.exe` files, different user installation locations, PowerShell

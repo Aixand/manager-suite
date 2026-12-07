@@ -131,7 +131,7 @@ class PreparedLaunch:
     services: Any = field(default=None, repr=False)
 
     def to_dict(self):
-        if self.protocol not in ("codex-app-server", "claude-agent-sdk", "antigravity-sdk", "copilot-sdk", "opencode-v2") or self.retention != "retained":
+        if self.protocol not in ("codex-app-server", "claude-agent-sdk", "antigravity-sdk", "antigravity-acp", "copilot-sdk", "opencode-v2") or self.retention != "retained":
             raise ConversationError("unsupported", "Unknown retained backend protocol")
         if not isinstance(self.backend_id, str) or not self.backend_id or not isinstance(self.adapter_id, str) or not self.adapter_id or not isinstance(self.argv, list):
             raise ConversationError("validation", "Backend, adapter and argv are required")
@@ -162,11 +162,26 @@ class PreparedLaunch:
             if (not isinstance(target, dict) or target.get('schema') != 'agent-manager/native-environment-1'
                     or target.get('provider') != 'opencode'):
                 raise ConversationError('validation', 'OpenCode requires its exact Agent Manager native environment reference')
+        if self.protocol == 'antigravity-acp':
+            target = self.transport.get('agent_environment_ref')
+            if (self.adapter_id != 'antigravity-acp' or self.backend_id != 'antigravity'
+                    or self.transport.get('kind') != 'acp-stdio' or self.argv or self.credential_refs
+                    or not isinstance(target, dict) or target.get('provider') != 'antigravity'
+                    or target.get('schema') != 'agent-manager/native-environment-1'):
+                raise ConversationError('validation', 'Antigravity ACP requires its shared native environment')
         if self.protocol in ("claude-agent-sdk", "antigravity-sdk", "copilot-sdk"):
             expected = {"claude-agent-sdk": "claude-sdk", "antigravity-sdk": "antigravity-sdk", "copilot-sdk": "copilot-sdk"}[self.protocol]
             provider = {"claude-agent-sdk": "claude", "antigravity-sdk": "antigravity", "copilot-sdk": "copilot"}[self.protocol]
             if self.argv or self.transport.get("kind") != "sdk" or self.adapter_id != expected or self.backend_id != provider:
                 raise ConversationError("validation", "SDK launch requires matching provider/adapter, empty argv, and sdk transport")
+            if provider == 'copilot' and 'agent_environment_ref' in self.transport:
+                descriptor = self.transport['agent_environment_ref']
+                if (not isinstance(descriptor, dict) or descriptor.get('provider') != 'copilot'
+                        or descriptor.get('schema') != 'agent-manager/native-environment-1'
+                        or not isinstance(descriptor.get('target'), dict)
+                        or self.credential_refs != [dict(provider='copilot', method='copilot-login',
+                                                         id=descriptor['target'].get('environment_id'))]):
+                    raise ConversationError('validation', 'Managed Copilot requires its exact native login profile')
         row = dict(schema="conversation-manager/prepared-launch-1", connection_id=self.connection_id,
                    backend_id=self.backend_id, adapter_id=self.adapter_id, protocol=self.protocol,
                    argv=self.argv, cwd=str(Path(self.cwd).expanduser().resolve()),

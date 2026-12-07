@@ -6,6 +6,9 @@ SDK_PROTOCOLS = {"claude-agent-sdk": "claude-sdk", "antigravity-sdk": "antigravi
 
 
 def adapter(core, prepared, services=None):
+    if prepared.protocol == 'antigravity-acp':
+        from .antigravity_acp import AntigravityAcpAdapter
+        return AntigravityAcpAdapter(core, prepared)
     if prepared.protocol == 'opencode-v2':
         from .opencode import OpenCodeAdapter
         return OpenCodeAdapter(core, prepared)

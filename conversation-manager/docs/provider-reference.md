@@ -91,7 +91,8 @@ that is established only by successful inference for the selected route.
 
 
 Conversation Manager has its own import, CLI, schemas, storage root, and
-`CONVERSATION_MANAGER_HOME`. ACP and the standalone model-discovery API are excluded.
+`CONVERSATION_MANAGER_HOME`. Antigravity uses ACP v1 over stdio. Every other
+provider uses its own integration. Model selections come from the connected provider.
 
 Prepared instruction, skill, and MCP delivery remains in the adapters because it
 affects conversation startup. Content libraries, reconciliation, provider

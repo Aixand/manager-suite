@@ -99,6 +99,9 @@ def synchronize(*, check=False):
                             )
                         if not skip:
                             lines.append(line)
+                            if line.strip() == "[providers.antigravity.cli]":
+                                acp_range = data["backends"]["antigravity-acp"]["cli_range"]
+                                lines.append(f'acp_range = "{acp_range}"\n')
                     content = "".join(lines).encode()
             filename = (
                 "policy.py"

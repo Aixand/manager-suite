@@ -19,6 +19,15 @@ async def replacement_launch(client, reference, base, launch_id, resolve_credent
         prepared = await client.prepare_restore(reference, base, env=env)
         return await client.launch(prepared, operation_id=launch_id)
     descriptor = base.transport.get('agent_environment_ref')
+    if base.adapter_id == 'copilot-sdk' and descriptor:
+        from .managed_copilot import prepare
+
+        agent = validate_agent(base.transport.get('agent_ref'))
+        current = await prepare(agent, reference['cwd'], {}, original=descriptor)
+        if base.credential_refs != current.credential_refs:
+            raise ConversationError('authentication', 'Restore with the original Copilot profile')
+        prepared = await client.prepare_restore(reference, base, transport=current.transport)
+        return await client.launch(prepared, operation_id=launch_id)
     if not descriptor or base.adapter_id not in ('native-codex', 'opencode-native'):
         raise ConversationError('unsupported', 'Automatic restore requires a managed conversation environment')
     agents = AgentEnvironments(descriptor['provider'], config=descriptor['config'], root=descriptor['root'])
@@ -81,6 +90,9 @@ async def resume_conversation(client, reference, *, operation_id, resolve_creden
             connection = await client.connect(replacement)
             restored = await connection.restore_session(reference, operation_id=restore_id)
             if restored['status'] != 'completed':
+                if reference['adapter_id'] == 'copilot-sdk':
+                    from .managed_copilot import release_rejected_worker
+                    await release_rejected_worker(client, restored, replacement['runtime_ref'], 'rejected-restore:' + suffix)
                 incomplete(client, operation_id, restored, {'launch_operation_id': launch_id})
             conversation = await connection.attach_conversation(restored['result']['session_ref'])
             client.store.put('session-successor', reference['session_id'], conversation.reference)

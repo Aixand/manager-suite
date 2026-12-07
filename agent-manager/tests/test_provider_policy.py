@@ -49,6 +49,6 @@ class ProviderPolicyTests(unittest.TestCase):
         self.assertIn('known incompatibility', policy.compatibility('claude', '2.1.310')['reason'])
         for system in ['Linux', 'Darwin', 'Windows']:
             for arch in ['arm64', 'x86_64']:
-                self.assertEqual(policy.artifact('antigravity', system, arch)['version'], '1.4.12')
+                self.assertEqual(policy.artifact('antigravity', system, arch)['version'], '1.5.25')
         with self.assertRaisesRegex(ValueError, 'no verified'):
             policy.artifact('antigravity', 'Linux', 'x86_64', '1.4.13')

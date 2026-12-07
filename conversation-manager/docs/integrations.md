@@ -18,19 +18,35 @@ provider-specific actions.
 ## Native startup and SDK adapters
 
 Codex and OpenCode use the high-level frontend startup API. Both have implemented
-local startup on Linux, macOS and Windows; qualification remains version/platform
-specific. Other adapters require explicit prepared launch inputs.
+local startup on Linux, macOS and Windows. Claude uses an explicit Anthropic API
+credential and Copilot uses the selected native Agent Manager profile. Qualification
+remains version and platform specific. Antigravity uses the managed CLI's ACP server.
 
 | Protocol | Adapter and optional extra |
 | --- | --- |
 | `claude-agent-sdk` | `claude-sdk` |
 | `copilot-sdk` | `copilot-sdk` |
-| `antigravity-sdk` | `antigravity-sdk` |
+| `antigravity-acp` | Built in, requires a compatible official `agy` CLI |
+| `antigravity-sdk` | `antigravity-sdk` for explicitly prepared SDK launches |
 
 Provider SDKs own native sessions and provider interaction. Conversation Manager
 normalizes callbacks and retains lifecycle evidence. Imports are lazy; installing
 an extra does not sign in. The built-in fixture explicitly replaces the SDK driver
 and establishes no authenticated provider support.
+
+Copilot managed Chat starts the official installed CLI under the SDK and holds a
+lease on the selected profile. The runtime verifies the profile login before
+creating the session and checks the recorded GitHub account and exact native
+session before resuming. The provider policy supplies the compatible CLI and SDK
+versions. [GitHub's SDK authentication documentation](https://docs.github.com/en/copilot/how-tos/copilot-sdk/auth/authenticate)
+
+Antigravity managed Chat starts `agy acp` over stdio, using the workspace host's
+shared Google sign-in. The adapter negotiates ACP v1 and checks sign-in before
+creating a session. The live worker handles streamed text, advertised models,
+cancellation, and per-action tool approvals. After it stops, Conversation Manager
+can read the retained journal. Automatic restoration requires an account identity
+that the current ACP integration cannot verify. Native workspace resources remain
+under Antigravity's control. [Google Antigravity ACP documentation](https://antigravity.google/docs/ide/extensions/acp/)
 
 ## Retain the native environment
 

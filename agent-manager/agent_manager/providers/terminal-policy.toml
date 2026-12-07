@@ -48,6 +48,6 @@ verification = "offline-verified"
 verification_notes = "Native 1.0.105 resume and write-back checked with disposable homes; authenticated model turns have not been checked."
 
 [providers.antigravity]
-install_version = "1.4.12"
+install_version = "1.5.25"
 # Managed downloads require a version-specific verified artifact for this host.
-install_versions = ["1.4.12"]
+install_versions = ["1.5.25"]

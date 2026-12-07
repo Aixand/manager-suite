@@ -321,14 +321,10 @@ class LocalCodexTests(unittest.IsolatedAsyncioTestCase):
         await pending
         self.assertEqual(len((self.native / 'creations.jsonl').read_text().splitlines()), 1)
 
-    async def test_unimplemented_providers_are_discoverable_but_not_startable(self):
-        manager = Manager('copilot', config=self.config, root=self.root / 'agents')
-        manager.new_profile('copilot-work')
-        entry = (await self.client.available_agents(providers=('copilot',)))[0]
-        self.assertFalse(entry['conversation']['supported'])
-        with self.assertRaises(ConversationError) as caught:
-            await self.client.start_conversation(agent=entry['reference'], cwd=self.root, operation_id='unsupported')
-        self.assertEqual(caught.exception.code, 'unsupported')
+    async def test_antigravity_discovers_acp_without_launching(self):
+        entry = (await self.client.available_agents(providers=('antigravity',)))[0]
+        self.assertTrue(entry['conversation']['supported'])
+        self.assertEqual(entry['conversation']['transport'], 'acp-stdio')
         self.assertFalse((self.native / 'launches.jsonl').exists())
 
     async def test_frontend_cli_discovers_starts_attaches_and_stops(self):

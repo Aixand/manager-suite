@@ -252,7 +252,7 @@ class InstallTests(unittest.TestCase):
                 self.assertEqual([row['id'] for row in copilot['methods']], [] if system == 'Windows' else ['installer'])
                 agy = install.setup_guide('antigravity')
                 self.assertEqual([row['id'] for row in agy['methods']], ['installer'])
-                self.assertIn('--version 1.4.12', agy['methods'][0]['command'])
+                self.assertIn('--version 1.5.25', agy['methods'][0]['command'])
 
     def test_low_level_execution_rejects_package_managers_before_mutation(self):
         spec = install.catalog()['codex']

@@ -41,7 +41,7 @@ def login(manager, profile, args=None, *, expected_revision=None, progress=None)
             if progress:
                 progress(dict(phase="verifying", message="Checking native sign-in…"))
             _record(manager, profile, dict(state="unknown", verification="native-command-completed", checked_at=time.time()))
-            if manager.provider_spec.login.status_args:
+            if manager.provider_spec.login.status_args or manager.provider in ('copilot', 'antigravity'):
                 _status(manager, profile)
         return code
 
@@ -57,6 +57,40 @@ def status(manager, profile):
 
 
 def _status(manager, profile):
+    if manager.provider == 'antigravity':
+        from agent_manager.budgets.models import BudgetError
+        from agent_manager.budgets.transport import deadline, rpc
+        from agent_manager.providers.policy import supports_antigravity_acp
+        try:
+            with rpc(manager, manager.home(profile), ['acp', '--disable-telemetry'], deadline(8)) as request:
+                greeting = request('initialize', {'protocolVersion': 1, 'clientCapabilities': {}})
+                if greeting.get('protocolVersion') != 1 or not supports_antigravity_acp((greeting.get('agentInfo') or {}).get('version')):
+                    raise BudgetError('unsupported')
+                # List one session page to test sign-in without creating a session or sending a prompt.
+                request('session/list')
+            state, verification = 'signed-in', 'native-status'
+        except BudgetError as error:
+            state, verification = ('signed-out', 'native-status') if error.code == 'authentication' else ('unknown', error.code)
+        except (OSError, ValueError, AttributeError):
+            state, verification = 'unknown', 'unavailable'
+        if state == 'unknown':
+            prior = manager.state().get('login_status', {}).get(profile.environment_id, {})
+            if prior.get('verification') == 'native-command-completed':
+                verification = 'native-command-completed'
+        return _record(manager, profile, dict(state=state, verification=verification, checked_at=time.time()))
+    if manager.provider == 'copilot':
+        from agent_manager.budgets.models import BudgetError
+        from agent_manager.budgets.transport import deadline, rpc
+
+        args = ['--headless', '--stdio', '--no-auto-update', '--disable-client-telemetry',
+                '--disable-builtin-mcps', '--no-custom-instructions', '--sync-session=off']
+        try:
+            with rpc(manager, manager.home(profile), args, deadline(10), framed=True) as request:
+                auth = request('auth.getStatus')
+            state = 'signed-in' if copilot_profile_account(auth) else 'signed-out'
+            return _record(manager, profile, dict(state=state, verification='native-status', checked_at=time.time()))
+        except (BudgetError, OSError, ValueError, AttributeError):
+            return _record(manager, profile, dict(state='unknown', verification='unavailable', checked_at=time.time()))
     args = manager.provider_spec.login.status_args
     if not args: return dict(state="unknown", verification="unsupported")
     home = manager.home(profile)
@@ -78,6 +112,12 @@ def _status(manager, profile):
     elif manager.provider == 'codex' and 'not logged in' in (result.stdout + result.stderr).casefold():
         state = 'signed-out'
     return _record(manager, profile, dict(state=state, verification="native-status", checked_at=time.time()))
+
+
+def copilot_profile_account(auth):
+    # The CLI reports gh-cli, env and API credentials as different sources.
+    return (auth.get('isAuthenticated') is True and auth.get('authType') in ('user', 'account')
+            and isinstance(auth.get('login'), str) and bool(auth['login'].strip()))
 
 
 def logout(manager, profile, *, expected_revision=None):

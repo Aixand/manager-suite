@@ -40,14 +40,14 @@ class ReleaseCatalogTests(unittest.TestCase):
     def test_latest_excludes_blocked_and_unavailable_artifacts(self):
         data = deepcopy(terminal_policy.manifest())
         data['providers']['claude']['install_versions'].append('2.1.310')
-        data['providers']['antigravity']['install_versions'].append('1.4.13')
+        data['providers']['antigravity']['install_versions'].append('1.5.26')
         with patch.object(terminal_policy, 'manifest', return_value=data), \
                 patch.object(engine.platform, 'system', return_value='Linux'), patch.object(engine.platform, 'machine', return_value='x86_64'):
             self.assertEqual(releases.resolve('claude', 'latest'), '2.1.316')
-            self.assertEqual(releases.resolve('antigravity', 'latest'), '1.4.12')
+            self.assertEqual(releases.resolve('antigravity', 'latest'), '1.5.25')
             rows = releases.catalog('antigravity')['versions']
             self.assertFalse(rows[0]['installable'])
-            self.assertEqual(rows[0]['version'], '1.4.13')
+            self.assertEqual(rows[0]['version'], '1.5.26')
 
     def test_platform_and_method_constraints_are_reported_without_installation(self):
         with patch.object(engine.platform, 'system', return_value='Windows'), patch.object(engine.platform, 'machine', return_value='AMD64'):

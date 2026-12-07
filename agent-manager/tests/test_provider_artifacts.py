@@ -14,6 +14,8 @@ from agent_manager.errors import Error
 
 
 class ArtifactTests(unittest.TestCase):
+    target_version = '1.5.25'
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
@@ -27,8 +29,9 @@ class ArtifactTests(unittest.TestCase):
         self.old_record = self.record.read_bytes()
         self.spec = install.catalog()['antigravity']
         self.payload = self.archive()
-        self.version = '1.4.12'
-        self.source = dict(version='1.4.12', url='https://vendor.example/1.4.12/cli.tar.gz', sha512=hashlib.sha512(self.payload).hexdigest())
+        self.version = self.target_version
+        self.source = dict(version=self.target_version, url=f'https://vendor.example/{self.target_version}/cli.tar.gz',
+                           sha512=hashlib.sha512(self.payload).hexdigest())
         for stub in [patch.object(provider_policy, 'artifact', side_effect=lambda *a: self.source),
                 patch.object(install, 'state_root', return_value=self.root / 'state'),
                 patch.object(install, 'native_binary', side_effect=lambda *a: self.binary),
@@ -60,13 +63,13 @@ class ArtifactTests(unittest.TestCase):
         return stream.getvalue()
 
     def perform(self):
-        return provider_artifacts.perform('antigravity', self.spec, '1.4.12', True)
+        return provider_artifacts.perform('antigravity', self.spec, self.target_version, True)
 
     def test_checksum_and_version_are_checked_before_publishing(self):
         self.assertEqual(self.perform(), 0)
         self.assertEqual(self.binary.read_bytes(), b'verified new CLI')
         record = json.loads(self.record.read_bytes())
-        self.assertEqual(record['version'], '1.4.12')
+        self.assertEqual(record['version'], self.target_version)
         self.assertEqual(record['artifact']['sha512'], self.source['sha512'])
         self.assertEqual(record['policyRevision'], provider_policy.revision())
 
@@ -92,7 +95,7 @@ class ArtifactTests(unittest.TestCase):
         self.binary = self.root / 'bin/agy.exe'
         self.binary.write_bytes(b'old working CLI')
         self.payload = b'verified new CLI'
-        self.source.update(url='https://vendor.example/1.4.12/cli.exe', sha512=hashlib.sha512(self.payload).hexdigest())
+        self.source.update(url=f'https://vendor.example/{self.target_version}/cli.exe', sha512=hashlib.sha512(self.payload).hexdigest())
         with patch('platform.system', return_value='Windows'), patch('agent_manager.providers.installation.windows.add_user_path') as register:
             self.assertEqual(self.perform(), 0)
             register.assert_called_once_with(self.binary.parent)
