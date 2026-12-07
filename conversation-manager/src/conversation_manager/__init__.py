@@ -12,11 +12,12 @@ from .models import (PreparedLaunch, ConnectionRef, SessionRef, OperationReceipt
                      ConversationError, Launcher, Connector, TransportHandle, operation_key)
 from .transport import LocalConnector
 from .native_codex import NativeCodexConnection, NativeCodexError
-from .support import native_startup_support
+from .support import claude_sdk_support, conversation_startup_support, native_startup_support
 
 # Descriptive frontend entry point; Client remains the same public implementation.
 ConversationClient = Client
 
 __all__ = ["Client", "ConversationClient", "Connection", "Conversation", "AgentEnvironments", "PreparedLaunch", "ConnectionRef", "SessionRef",
            "OperationReceipt", "ConversationError", "Launcher", "Connector", "TransportHandle",
-           "StandaloneLauncher", "WorkerLauncher", "ProcessOwner", "NativeController", "ControllerSpec", "operation_key", "LocalConnector", "LiveMcpConnector", "NativeCodexConnection", "NativeCodexError", "native_startup_support"]
+           "StandaloneLauncher", "WorkerLauncher", "ProcessOwner", "NativeController", "ControllerSpec", "operation_key", "LocalConnector", "LiveMcpConnector", "NativeCodexConnection", "NativeCodexError", "native_startup_support",
+           "conversation_startup_support", "claude_sdk_support"]

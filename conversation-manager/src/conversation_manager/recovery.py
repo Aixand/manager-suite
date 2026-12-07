@@ -3,11 +3,40 @@ import asyncio
 from copy import deepcopy
 
 from .agents import AgentEnvironments
-from .frontend import startup_lock, incomplete, shared_opencode, agent_reference
+from .frontend import startup_lock, incomplete, shared_opencode, agent_reference, validate_agent
 from .models import ConversationError, PreparedLaunch, digest, operation_key, receipt
 
 
-async def resume_conversation(client, reference, *, operation_id):
+async def replacement_launch(client, reference, base, launch_id, resolve_credential):
+    from .managed_claude import credential_reference, launch_inputs
+
+    if base.adapter_id == 'claude-sdk':
+        agent = validate_agent(base.transport.get('agent_ref'))
+        ref = base.credential_refs[0] if len(base.credential_refs) == 1 else None
+        if agent['provider'] != 'claude' or not isinstance(ref, dict) or ref != credential_reference(ref.get('id')):
+            raise ConversationError('authentication', 'The saved Claude session requires its original Anthropic API credential')
+        env = await launch_inputs(agent, ref, resolve_credential)
+        prepared = await client.prepare_restore(reference, base, env=env)
+        return await client.launch(prepared, operation_id=launch_id)
+    descriptor = base.transport.get('agent_environment_ref')
+    if not descriptor or base.adapter_id not in ('native-codex', 'opencode-native'):
+        raise ConversationError('unsupported', 'Automatic restore requires a managed conversation environment')
+    agents = AgentEnvironments(descriptor['provider'], config=descriptor['config'], root=descriptor['root'])
+    target = await asyncio.to_thread(agents.resolve, descriptor['target']['environment_id'])
+    for key in ('registry', 'home', 'environment_id'):
+        if target[key] != descriptor['target'][key]:
+            raise ConversationError('conflict', 'The original native environment identity changed')
+    if base.adapter_id == 'opencode-native' and reference['resource_snapshot_ref'] is None:
+        return await shared_opencode(client, agent_reference(target, agents.identity), reference['cwd'], agents, launch_id)
+    current = await asyncio.to_thread(agents.prepare_native, target['environment_id'])
+    prepared = await client.prepare_restore(reference, base)
+    prepared.transport['agent_environment_ref'] = current
+    if base.adapter_id == 'opencode-native':
+        prepared.argv = [current['executable']]
+    return await client.launch(prepared, operation_id=launch_id)
+
+
+async def resume_conversation(client, reference, *, operation_id, resolve_credential=None):
     operation_key(operation_id)
     saved = await asyncio.to_thread(client._saved_session, reference)
     prior = reference['recovery']['connection_ref']
@@ -15,7 +44,8 @@ async def resume_conversation(client, reference, *, operation_id):
         successor = client.store.get('session-successor', reference['session_id'])
         if successor is not None:
             return await resume_conversation(client, successor,
-                operation_id='resume-successor:' + digest([operation_id, successor['session_id']])[7:])
+                operation_id='resume-successor:' + digest([operation_id, successor['session_id']])[7:],
+                resolve_credential=resolve_credential)
         # A live owner must retain its conversation. Never replace a slow worker.
         observation = await client.inspect_runtime(prior['runtime_ref'])
         if observation.get('runtime_ref') != prior['runtime_ref']:
@@ -30,7 +60,8 @@ async def resume_conversation(client, reference, *, operation_id):
             restored = row['result']['conversation_ref']
             client.store.put('session-successor', reference['session_id'], restored)
             return await resume_conversation(client, restored,
-                operation_id='resume-successor:' + digest([operation_id, restored['session_id']])[7:])
+                operation_id='resume-successor:' + digest([operation_id, restored['session_id']])[7:],
+                resolve_credential=resolve_credential)
         if row['status'] in ('failed', 'unsupported'):
             incomplete(client, operation_id, row, row.get('recovery', {}))
         suffix = digest(operation_id)[7:]
@@ -43,24 +74,7 @@ async def resume_conversation(client, reference, *, operation_id):
                 if error.code != 'not_found':
                     raise
                 base = PreparedLaunch.from_dict(client.store.connection_preparation(prior))
-                descriptor = base.transport.get('agent_environment_ref')
-                if not descriptor or base.adapter_id not in ('native-codex', 'opencode-native'):
-                    raise ConversationError('unsupported', 'Automatic restore requires a managed native Codex or OpenCode environment')
-                agents = AgentEnvironments(descriptor['provider'], config=descriptor['config'], root=descriptor['root'])
-                target = await asyncio.to_thread(agents.resolve, descriptor['target']['environment_id'])
-                for key in ('registry', 'home', 'environment_id'):
-                    if target[key] != descriptor['target'][key]:
-                        raise ConversationError('conflict', 'The original native environment identity changed')
-                if base.adapter_id == 'opencode-native' and reference['resource_snapshot_ref'] is None:
-                    launched = await shared_opencode(client, agent_reference(target, agents.identity),
-                        reference['cwd'], agents, launch_id)
-                else:
-                    current = await asyncio.to_thread(agents.prepare_native, target['environment_id'])
-                    prepared = await client.prepare_restore(reference, base)
-                    prepared.transport['agent_environment_ref'] = current
-                    if base.adapter_id == 'opencode-native':
-                        prepared.argv = [current['executable']]
-                    launched = await client.launch(prepared, operation_id=launch_id)
+                launched = await replacement_launch(client, reference, base, launch_id, resolve_credential)
             if launched['status'] != 'completed':
                 incomplete(client, operation_id, launched, {'launch_operation_id': launch_id})
             replacement = launched['result']['connection_ref']

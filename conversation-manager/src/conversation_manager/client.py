@@ -47,7 +47,8 @@ class Client:
         return await available_agents(self, providers)
 
     async def start_conversation(
-        self, *, agent, cwd, settings=None, operation_id, process=None, codex_server_mode="separate"
+        self, *, agent, cwd, settings=None, operation_id, process=None, codex_server_mode="separate",
+        credential_id=None, resolve_credential=None,
     ):
         """Prepare, launch, connect, and create under one durable startup operation."""
         from .frontend import start_conversation
@@ -60,6 +61,8 @@ class Client:
             settings=settings,
             operation_id=operation_id,
             process=process,
+            credential_id=credential_id,
+            resolve_credential=resolve_credential,
         )
 
     async def attach_conversation(self, reference):
@@ -80,11 +83,11 @@ class Client:
             await connection.disconnect()
             raise
 
-    async def resume_conversation(self, reference, *, operation_id):
+    async def resume_conversation(self, reference, *, operation_id, resolve_credential=None):
         """Restore the same native session after its owner stops. Do not replay work."""
         from .recovery import resume_conversation
 
-        return await resume_conversation(self, reference, operation_id=operation_id)
+        return await resume_conversation(self, reference, operation_id=operation_id, resolve_credential=resolve_credential)
 
     async def stop_startup(self, startup_operation_id, *, operation_id):
         """Explicitly terminate the runtime retained by a startup, even if creation failed."""

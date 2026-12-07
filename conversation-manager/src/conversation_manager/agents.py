@@ -26,6 +26,17 @@ class AgentEnvironments:
     def resolve(self, environment_id):
         return self._validate(self._manager.resolve_agent_target(environment_id))
 
+    def claude_executable(self):
+        import shutil
+        from pathlib import Path
+
+        if self.identity['provider'] != 'claude':
+            raise ConversationError('validation', 'Use a Claude environment for the Claude Agent SDK')
+        executable = shutil.which(self._manager.config['executable'])
+        if executable is None:
+            raise ConversationError('installation', 'Install the official Claude Code executable on the workspace host')
+        return str(Path(executable).absolute())
+
     def prepare_codex(self, environment_id):
         return self.prepare_native(environment_id)
 

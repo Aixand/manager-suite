@@ -9,3 +9,23 @@ def native_startup_support(provider):
                 scope='local' if supported else None,
                 verification='not-verified-with-account',
                 reason=None if supported else 'No implemented native conversation startup for this provider/platform')
+
+
+def conversation_startup_support(provider):
+    if provider != 'claude':
+        return native_startup_support(provider)
+    supported = sys.platform in ('linux', 'darwin', 'win32')
+    return dict(supported=supported, platform=sys.platform, transport='sdk' if supported else None,
+                scope='local' if supported else None, verification='not-verified-with-account',
+                reason=None if supported else 'Claude Agent SDK startup is unavailable on this platform')
+
+
+def claude_sdk_support():
+    from importlib import metadata
+    from .provider_policy import compatibility, component
+
+    try:
+        version = metadata.version(component('claude', 'sdk')['package'])
+    except metadata.PackageNotFoundError:
+        version = None
+    return compatibility('claude', version, kind='sdk')

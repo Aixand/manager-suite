@@ -165,6 +165,9 @@ class ClaudeDriver:
                 }
             return {}
 
+        tool_env = self.env
+        if self.env.get("CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST") == "1":
+            tool_env = {key: value for key, value in self.env.items() if key != "ANTHROPIC_API_KEY"}
         options = dict(
             cli_path=cli,
             cwd=self.settings["cwd"],
@@ -176,7 +179,7 @@ class ClaudeDriver:
             setting_sources=[],
             skills=skills,
             plugins=plugins,
-            mcp_servers=mcp_servers(self.settings, self.env),
+            mcp_servers=mcp_servers(self.settings, tool_env),
             include_partial_messages=True,
             can_use_tool=permission,
             hooks={"PreToolUse": [sdk.HookMatcher(hooks=[foreground_only])]},

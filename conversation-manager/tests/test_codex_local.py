@@ -321,10 +321,10 @@ class LocalCodexTests(unittest.IsolatedAsyncioTestCase):
         await pending
         self.assertEqual(len((self.native / 'creations.jsonl').read_text().splitlines()), 1)
 
-    async def test_other_providers_are_discoverable_but_not_startable(self):
-        manager = Manager('claude', config=self.config, root=self.root / 'agents')
-        manager.new_profile('claude-work')
-        entry = (await self.client.available_agents(providers=('claude',)))[0]
+    async def test_unimplemented_providers_are_discoverable_but_not_startable(self):
+        manager = Manager('copilot', config=self.config, root=self.root / 'agents')
+        manager.new_profile('copilot-work')
+        entry = (await self.client.available_agents(providers=('copilot',)))[0]
         self.assertFalse(entry['conversation']['supported'])
         with self.assertRaises(ConversationError) as caught:
             await self.client.start_conversation(agent=entry['reference'], cwd=self.root, operation_id='unsupported')

@@ -412,6 +412,8 @@ class InstalledSdkTests(unittest.IsolatedAsyncioTestCase):
                         ANTHROPIC_API_KEY="fixture-key",
                         ANTHROPIC_BASE_URL=f"http://127.0.0.1:{server.server_port}",
                         CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
+                        ENABLE_TOOL_SEARCH="false",
+                        MCP_CONNECTION_NONBLOCKING="0",
                     )
                 for restore in (False, True):
                     callbacks = Callbacks()

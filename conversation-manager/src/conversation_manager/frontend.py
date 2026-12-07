@@ -1,5 +1,6 @@
 """Frontend discovery and durable, composite conversation startup."""
 
+import asyncio
 from contextlib import contextmanager
 from copy import deepcopy
 import os
@@ -53,7 +54,7 @@ def validate_agent(agent):
 
 async def available_agents(client, providers):
     import asyncio
-    from .support import native_startup_support
+    from .support import conversation_startup_support
 
     result = []
     for provider in providers:
@@ -61,7 +62,7 @@ async def available_agents(client, providers):
             provider, config=client.agent_config, root=client.agent_root
         )
         for target in await asyncio.to_thread(environments.list):
-            support = native_startup_support(provider)
+            support = conversation_startup_support(provider)
             supported = support['supported']
             result.append(
                 dict(
@@ -72,6 +73,7 @@ async def available_agents(client, providers):
                         authentication=(
                             "Selected native Codex home; account access checked at startup"
                             if provider == "codex"
+                            else "Selected Anthropic API key" if provider == "claude"
                             else "Selected native OpenCode database; model access verified only by inference"
                         )
                         if supported
@@ -126,12 +128,27 @@ def incomplete(client, operation_id, child, recovery):
     )
 
 
+async def launch_native(client, agent, intent, launch_id, server_mode, process, requested_process):
+    environments = AgentEnvironments(**agent["source"])
+    target = await asyncio.to_thread(environments.resolve, agent["environment_id"])
+    if target["registry"] != agent["registry"]:
+        raise ConversationError("conflict", "The original Agent Manager registry changed")
+    if agent["provider"] == "opencode":
+        return await shared_opencode(client, agent, intent["cwd"], environments, launch_id,
+            process=process, requested_process=requested_process)
+    return await client.launch_codex(agent["environment_id"],
+        **({"server_mode": server_mode} if server_mode == "shared" else {}),
+        cwd=intent["cwd"], agents=environments, settings=intent["settings"],
+        operation_id=launch_id, **({"process": process} if process else {}))
+
+
 async def start_conversation(
-    client, *, agent, cwd, settings, operation_id, process=None, codex_server_mode="separate"
+    client, *, agent, cwd, settings, operation_id, process=None, codex_server_mode="separate",
+    credential_id=None, resolve_credential=None,
 ):
     from .config import process_defaults
     from .runtime import process_options
-    from .support import native_startup_support
+    from .support import conversation_startup_support
 
     if codex_server_mode not in ("separate", "shared"):
         raise ConversationError("validation", "Choose separate or shared Codex servers")
@@ -141,10 +158,10 @@ async def start_conversation(
     process = process_defaults(client, process, operation_id)
     operation_key(operation_id)
     agent = validate_agent(agent)
-    if not native_startup_support(agent['provider'])['supported']:
+    if not conversation_startup_support(agent['provider'])['supported']:
         raise ConversationError(
             "unsupported",
-            "Automatic conversation startup supports local Codex and POSIX OpenCode",
+            "Automatic conversation startup is unavailable for this provider and platform",
         )
     if settings is not None and not isinstance(settings, dict):
         raise ConversationError("validation", "Conversation settings must be a mapping")
@@ -158,6 +175,9 @@ async def start_conversation(
         intent.update(runtime=deepcopy(client.runtime), process=process)
     if codex_server_mode != "separate":
         intent["codex_server_mode"] = codex_server_mode
+    if agent["provider"] == "claude":
+        from .managed_claude import credential_reference
+        intent["credential_ref"] = credential_reference(credential_id)
     reject_credentials(intent)
     canonical(intent)
     suffix = digest(operation_id)[7:]
@@ -205,36 +225,12 @@ async def start_conversation(
             except ConversationError as error:
                 if error.code != "not_found":
                     raise
-                import asyncio
-
-                environments = AgentEnvironments(**agent["source"])
-                target = await asyncio.to_thread(
-                    environments.resolve, agent["environment_id"]
-                )
-                if target["registry"] != agent["registry"]:
-                    raise ConversationError(
-                        "conflict", "The original Agent Manager registry changed"
-                    )
-                if agent["provider"] == "opencode":
-                    launched = await shared_opencode(
-                        client,
-                        agent,
-                        intent["cwd"],
-                        environments,
-                        launch_id,
-                        process=process,
-                        requested_process=requested_process,
-                    )
+                if agent["provider"] == "claude":
+                    from .managed_claude import prepare
+                    prepared = await prepare(agent, intent["cwd"], intent["settings"], credential_id, resolve_credential)
+                    launched = await client.launch(prepared, operation_id=launch_id, process=requested_process)
                 else:
-                    launched = await client.launch_codex(
-                        agent["environment_id"],
-                        **({"server_mode": codex_server_mode} if codex_server_mode == "shared" else {}),
-                        cwd=intent["cwd"],
-                        agents=environments,
-                        settings=intent["settings"],
-                        operation_id=launch_id,
-                        **({"process": process} if process else {}),
-                    )
+                    launched = await launch_native(client, agent, intent, launch_id, codex_server_mode, process, requested_process)
             reference = (launched.get("result") or {}).get(
                 "connection_ref"
             ) or launched.get("recovery", {}).get("connection_ref")

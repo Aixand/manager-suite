@@ -243,3 +243,10 @@ use explicit protocol, transport, argv, working directory, settings, and transie
 environment inputs. Supported paths are Codex App Server, native OpenCode, and
 Claude, Copilot, and Antigravity SDKs. Optional dependency groups install SDKs;
 their presence alone does not establish authenticated provider acceptance.
+
+For managed Claude Agent SDK startup, pass the selected Claude Agent Manager
+target to `start_conversation` with a stable `credential_id` and a callable
+`resolve_credential(id)`. The callable returns the API key from the embedding
+application’s credential store. The startup record and worker descriptor retain
+the credential reference. Pass the same resolver to `resume_conversation` to
+restore a stopped Claude session under its original credential ID.
