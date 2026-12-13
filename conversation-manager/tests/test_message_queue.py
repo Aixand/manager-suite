@@ -65,6 +65,49 @@ class QueueTests(unittest.IsolatedAsyncioTestCase):
         removed = await self.chat.remove_queued('queued', expected_revision=2, operation_id='remove')
         self.assertEqual(removed['status'], 'completed', removed)
 
+    async def test_followup_uses_next_available_turn_and_reuses_its_receipt(self):
+        active = await self.chat.send("queue-demo", operation_id="busy-parent")
+        busy_turn = active["result"]["turn_id"]
+        queued = await self.chat.enqueue_followup("first notice", operation_id="first-notice")
+        self.assertEqual(queued["status"], "completed", queued)
+        self.assertEqual(queued["result"]["items"][0]["target_turn_id"], busy_turn)
+        self.assertEqual(await self.chat.enqueue_followup("first notice", operation_id="first-notice"), queued)
+        observed = await self.wait_for(lambda queue: queue["items"][0]["status"] == "delivered")
+        delivered_turn = observed["items"][0]["turn_id"]
+        self.assertNotEqual(delivered_turn, busy_turn)
+        async with asyncio.timeout(5):
+            while (await self.chat.state())["active_turn"]:
+                await asyncio.sleep(.02)
+        immediate = await self.chat.enqueue_followup("second notice", operation_id="second-notice")
+        self.assertEqual(immediate["status"], "completed", immediate)
+        self.assertIsNone(immediate["result"]["items"][1]["target_turn_id"])
+        await self.wait_for(lambda queue: queue["items"][1]["status"] == "delivered")
+        history = (await self.chat.history(limit=500))["entries"]
+        text = [entry["payload"]["text"] for entry in history if entry["kind"] == "message.input"]
+        self.assertEqual(text.count("first notice"), 1)
+        self.assertEqual(text.count("second notice"), 1)
+
+    async def test_paused_followup_survives_client_reconnect_and_resume(self):
+        await self.chat.pause_queue(operation_id="pause-before-followup")
+        queued = await self.chat.enqueue_followup("approved report", operation_id="retained-report")
+        self.assertEqual(queued["status"], "completed", queued)
+        self.assertTrue(queued["result"]["paused"])
+        self.assertEqual(queued["result"]["items"][0]["status"], "queued")
+
+        reference = self.chat.reference
+        await self.connection.disconnect()
+        self.client = Client(self.tmp.name)
+        self.connection = await self.client.connect(self.ref)
+        self.chat = await self.connection.attach_conversation(reference)
+        self.assertEqual(await self.chat.enqueue_followup("approved report", operation_id="retained-report"), queued)
+        self.assertEqual((await self.chat.queue_state())["items"][0]["status"], "queued")
+        resumed = await self.chat.resume_queue(operation_id="resume-retained-report")
+        self.assertEqual(resumed["status"], "completed", resumed)
+        await self.wait_for(lambda queue: queue["items"][0]["status"] == "delivered")
+        entries = (await self.chat.history(limit=500))["entries"]
+        inputs = [entry["payload"]["text"] for entry in entries if entry["kind"] == "message.input"]
+        self.assertEqual(inputs.count("approved report"), 1)
+
     async def test_cancel_pauses_edit_remove_resume(self):
         turn = (await self.chat.send('hold', operation_id='send'))['result']['turn_id']
         await self.chat.enqueue('old', expected_turn_id=turn, operation_id='q1')

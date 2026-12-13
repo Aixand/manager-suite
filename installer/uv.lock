@@ -46,7 +46,7 @@ provides-extras = ["undercurrent", "mcp", "sdk"]
 
 [[package]]
 name = "aixand-conversation-manager"
-version = "0.1.3b1"
+version = "0.1.3b2"
 source = { editable = "../conversation-manager" }
 dependencies = [
     { name = "aixand-lib-filesystem" },

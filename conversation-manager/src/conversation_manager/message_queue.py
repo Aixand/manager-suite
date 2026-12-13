@@ -243,15 +243,18 @@ class MessageQueue:
         action = params["action"]
         value = self.get(session)
         items = value["items"]
-        if action == "enqueue":
+        if action in ("enqueue", "enqueue_followup"):
+            followup = action == "enqueue_followup"
             mode = params.get("mode", "after_turn")
+            if followup and mode != "after_turn":
+                raise ConversationError("unsupported", "Follow-ups require a new turn")
             if mode not in ("after_turn", "next_tool_completion"):
                 raise ConversationError(
                     "unsupported", "Choose after_turn or next_tool_completion"
                 )
             self.core.supported("steer" if mode == "next_tool_completion" else "send")
             active = self.core.active.get(session["session_id"])
-            if (
+            if not followup and (
                 not active
                 or active["turn_id"] != params.get("expected_turn_id")
                 or active["cancel_operations"]
@@ -279,8 +282,10 @@ class MessageQueue:
                 raise ConversationError(
                     "validation", "Queued text exceeds the conversation queue limit"
                 )
-            tools = sorted(
-                self.running.get((session["session_id"], active["turn_id"]), set())
+            tools = (
+                sorted(self.running.get((session["session_id"], active["turn_id"]), set()))
+                if mode == "next_tool_completion"
+                else []
             )
             if mode == "next_tool_completion" and not tools:
                 raise ConversationError(
@@ -293,7 +298,7 @@ class MessageQueue:
                     text=text,
                     mode=mode,
                     revision=1,
-                    target_turn_id=active["turn_id"],
+                    target_turn_id=active["turn_id"] if active else None,
                     status="queued",
                     created_at=now(),
                     **(

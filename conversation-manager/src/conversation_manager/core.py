@@ -264,7 +264,7 @@ class Core:
                 result = self.store.finish(
                     receipt(operation_id, "completed", result=value)
                 )
-                if params["action"] == "resume":
+                if params["action"] in ("resume", "enqueue_followup"):
                     self.spawn(self.message_queue.deliver(session))
                 return result
             if method == "steer":

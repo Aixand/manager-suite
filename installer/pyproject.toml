@@ -9,7 +9,7 @@ mcp-manager = ["aixand-mcp-manager==0.1.0b1"]
 prompt-manager = ["aixand-prompt-manager==0.1.0b1"]
 skill-manager = ["aixand-skill-manager==0.1.0b1"]
 agent-manager = ["aixand-agent-manager[mcp,undercurrent]==0.1.3b2"]
-conversation-manager = ["aixand-conversation-manager[agents,native-codex]==0.1.3b1"]
+conversation-manager = ["aixand-conversation-manager[agents,native-codex]==0.1.3b2"]
 
 [tool.uv]
 package = false

@@ -71,6 +71,12 @@ class Conversation:
         return await self.connection.update_queue(self.reference, 'enqueue', text=text, mode=mode,
             expected_turn_id=expected_turn_id, operation_id=operation_id)
 
+    async def enqueue_followup(self, text, *, operation_id):
+        """Queue a follow-up for this session's next available turn."""
+        return await self.connection.update_queue(
+            self.reference, 'enqueue_followup', text=text, operation_id=operation_id,
+        )
+
     async def inspect_queued(self, queue_id):
         return await self.connection.client.inspect_queued(self.reference, queue_id)
 

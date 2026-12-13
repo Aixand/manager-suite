@@ -1,5 +1,5 @@
 """Retained AI agent conversations for chat interfaces."""
-__version__ = "0.1.3b1"
+__version__ = "0.1.3b2"
 
 from .client import Client, Connection
 from .conversation import Conversation
