@@ -151,10 +151,39 @@ runtime = "python"
 program = "bin/agent-manager-mcp"
 runtime = "python"
 
+[components.work-manager]
+adapter = "payload"
+manifest = "pyproject.toml"
+path = "work-manager"
+dependencies = []
+build = [["{python}", "-B", "{root}/scripts/product_payload.py", "wheel", "--source", "{source}", "--output", "{output}", "--target", "{target}"]]
+
+[components.work-manager-dependencies]
+adapter = "payload"
+build = [["{python}", "-B", "{root}/scripts/product_payload.py", "dependencies", "--profile", "work-manager", "--output", "{output}", "--target", "{target}"]]
+
+[products."manager-suite/work-manager"]
+release-tag = "aixand-work-manager/v{version}"
+adapter = "python"
+version = "0.1.0-alpha.1"
+components = ["work-manager", "work-manager-dependencies"]
+dependencies = []
+python = "3.12.14"
+runtimes = ["python"]
+stateful = true
+verification = [["{command:work-manager}", "--help"], ["{python}", "-I", "{payload}/share/manager-suite/work-manager/verify.py"]]
+
+[products."manager-suite/work-manager".extras]
+"aixand-work-manager" = ["cli", "client", "mcp", "server"]
+
+[products."manager-suite/work-manager".commands.work-manager]
+program = "bin/work-manager"
+runtime = "python"
+
 [groups.manager-suite]
 release-tag = "aixand-manager-suite/v{version}"
 version = "0.1.0-beta"
-products = ["manager-suite/mcp-manager", "manager-suite/prompt-manager", "manager-suite/skill-manager", "manager-suite/conversation-manager", "manager-suite/agent-manager"]
+products = ["manager-suite/mcp-manager", "manager-suite/prompt-manager", "manager-suite/skill-manager", "manager-suite/conversation-manager", "manager-suite/agent-manager", "manager-suite/work-manager"]
 
 [runtimes.python]
 role = "python"

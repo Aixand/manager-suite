@@ -14,9 +14,9 @@ changes run repository checks without creating a product matrix.
 | --- | --- |
 | Agent Manager | Conversation Manager |
 | Prompt Manager | Skill Manager |
-| Conversation, Skill, or MCP Manager | None |
+| Conversation, Skill, MCP or Work Manager | None |
 | Provider policy | Agent Manager and Conversation Manager |
-| Shared installer, workflow, tooling, or lock inputs | All five managers |
+| Shared installer, workflow, tooling, or lock inputs | All six managers |
 
 Open **Actions → Product validation → Run workflow** for manual checks. Select one
 product to check only that package, `all` for every package, or `affected` for
@@ -46,6 +46,14 @@ and `AIXAND_UNDERCURRENT_REF`.
 It is never enabled by a release workflow. Changes in sibling repositories do not
 trigger this repository's path detector; run the relevant checks manually.
 
+Work Manager runs its pytest, type, coverage and distribution checks through
+the shared product workflow. The Python 3.11 job also builds the frontend.
+The native product includes the browser app and all four Python extras.
+Select `work-manager` for a candidate or use `aixand-work-manager/v0.1.0-alpha.1`
+for the first prerelease. Work Manager alphas publish the native installers,
+wheel and source distribution on GitHub. Configure `pypi-work-manager` before
+the first beta.
+
 ## Prepare independent versions
 
 For the product being released, update these values together:
@@ -70,7 +78,7 @@ Do not replace an existing product release with different bytes.
 
 ## Pin release inputs
 
-All five manager sources come from this repository. No external product source
+All six manager sources come from this repository. No external product source
 checkout or MCP repository pin is required. Published dependency versions, wheel
 URLs, and hashes are recorded in
 [dependencies.json](../.github/ci/dependencies.json) and the dependency locks.
@@ -94,7 +102,7 @@ git tag aixand-agent-manager/v0.2.1
 git push origin aixand-agent-manager/v0.2.1
 ```
 
-The accepted tag prefixes are the five `aixand-<product>/v` distribution names.
+The accepted tag prefixes are the six `aixand-<product>/v` distribution names.
 A tag's version must match that product's installer version. Tags such as `v0.2.1`
 do not trigger a product release.
 
@@ -103,7 +111,7 @@ The release workflow:
 1. Tests the selected package and its downstream consumers on Python 3.11 and 3.14.
 2. Builds and qualifies only the selected installer family on Linux x64/ARM64,
    macOS ARM64, and Windows x64, with at most two native jobs at once. Prompt,
-   Skill, and MCP Manager also qualify Intel Mac installers. Agent, Conversation,
+   Skill, and MCP Manager also qualify Intel Mac installers. Agent, Conversation, Work,
    and the collection defer Intel Mac installers for this beta.
 3. Checks installed imports, public commands, offline lifecycle behavior, corruption
    rejection, removal guards, and data retention. Conversation releases also run
@@ -119,14 +127,15 @@ A failed upload can leave a draft: inspect or remove that draft before retrying.
 Release runs are not cancelled by subsequent pushes. Per-product releases are not
 marked as the repository's global latest release; stable suite releases are.
 
-The `installer.yml` workflow publishes each product to PyPI and attaches its
+Except for Work Manager alphas, `installer.yml` publishes each product to PyPI.
+Each standalone product attaches its
 wheel and source distribution to its GitHub release alongside native installers.
 The collection has only GitHub assets. Hosted installer catalog entries are separate.
 The qualified `0.1.0-beta` individual releases are available through `installer.aixand.org/manager/<name>`;
 see [hosted installation](release-installation.md#hosted-installer-alternative).
 Future releases require verified registration and hosted qualification before
 moving their catalog channel. A product tag or PyPI upload alone does not change
-the hosted installer. The all-five collection route remains disabled.
+the hosted installer. The collection route remains disabled.
 
 Configure each PyPI trusted publisher with owner `Aixand`, repository
 `manager-suite`, workflow `installer.yml`, and environment `pypi-<product>`

@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "project": "manager-suite",
+  "component": "work-manager",
+  "pages": [
+    {
+      "file": "README.md",
+      "slug": "work-manager",
+      "section": "Getting started",
+      "order": 0
+    },
+    {
+      "file": "getting-started.md",
+      "slug": "work-manager/getting-started",
+      "section": "Getting started",
+      "order": 1
+    },
+    {
+      "file": "access.md",
+      "slug": "work-manager/access",
+      "section": "Getting started",
+      "order": 2
+    },
+    {
+      "file": "web.md",
+      "slug": "work-manager/web",
+      "section": "Getting started",
+      "order": 3
+    },
+    {
+      "file": "architecture.md",
+      "slug": "work-manager/architecture",
+      "section": "Architecture",
+      "order": 4
+    },
+    {
+      "file": "intake.md",
+      "slug": "work-manager/intake",
+      "section": "Lifecycles",
+      "order": 5
+    },
+    {
+      "file": "organization.md",
+      "slug": "work-manager/organization",
+      "section": "Lifecycles",
+      "order": 6
+    },
+    {
+      "file": "lifecycle.md",
+      "slug": "work-manager/lifecycle",
+      "section": "Lifecycles",
+      "order": 7
+    },
+    {
+      "file": "dependencies.md",
+      "slug": "work-manager/dependencies",
+      "section": "Lifecycles",
+      "order": 8
+    },
+    {
+      "file": "planning.md",
+      "slug": "work-manager/planning",
+      "section": "Lifecycles",
+      "order": 9
+    },
+    {
+      "file": "assignments.md",
+      "slug": "work-manager/assignments",
+      "section": "Lifecycles",
+      "order": 10
+    },
+    {
+      "file": "knowledge.md",
+      "slug": "work-manager/knowledge",
+      "section": "Lifecycles",
+      "order": 11
+    },
+    {
+      "file": "outcomes.md",
+      "slug": "work-manager/outcomes",
+      "section": "Lifecycles",
+      "order": 12
+    },
+    {
+      "file": "history.md",
+      "slug": "work-manager/history",
+      "section": "Lifecycles",
+      "order": 13
+    },
+    {
+      "file": "discovery.md",
+      "slug": "work-manager/discovery",
+      "section": "Guides",
+      "order": 14
+    },
+    {
+      "file": "templates.md",
+      "slug": "work-manager/templates",
+      "section": "Guides",
+      "order": 15
+    },
+    {
+      "file": "portability.md",
+      "slug": "work-manager/portability",
+      "section": "Guides",
+      "order": 16
+    },
+    {
+      "file": "python.md",
+      "slug": "work-manager/python",
+      "section": "Reference",
+      "order": 17
+    },
+    {
+      "file": "interfaces.md",
+      "slug": "work-manager/interfaces",
+      "section": "Reference",
+      "order": 18
+    },
+    {
+      "file": "migrations.md",
+      "slug": "work-manager/migrations",
+      "section": "Reference",
+      "order": 19
+    },
+    {
+      "file": "troubleshooting.md",
+      "slug": "work-manager/troubleshooting",
+      "section": "Troubleshooting",
+      "order": 20
+    },
+    {
+      "file": "development.md",
+      "slug": "work-manager/development",
+      "section": "Development",
+      "order": 21
+    },
+    {
+      "file": "examples/release-check.md",
+      "slug": "work-manager/release-check",
+      "section": "Getting started",
+      "order": 0,
+      "collection": "examples",
+      "downloads": [
+        "/manager-suite/examples/work-manager/release_check.py"
+      ],
+      "tags": [
+        "Python",
+        "SQLite"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "file": "work-manager/examples/release_check.py",
+      "target": "public/manager-suite/examples/work-manager/release_check.py",
+      "link": true
+    }
+  ]
+}

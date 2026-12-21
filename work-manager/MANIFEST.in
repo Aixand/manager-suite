@@ -1,0 +1,7 @@
+include dev.py dev.sh dev.ps1 development.toml requirements-dev.lock .python-version
+include alembic.ini uv.lock work-manager.schema.json work-manager.openapi.json
+recursive-include tests *.py
+include qualification/baseline.py qualification/inventory.py qualification/contracts.py
+include examples/release_check.py
+recursive-include docs *.md publication.json
+prune .work

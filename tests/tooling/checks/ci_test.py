@@ -37,6 +37,7 @@ class ReleasePlatformTests(unittest.TestCase):
             expected = product not in {
                 "agent-manager",
                 "conversation-manager",
+                "work-manager",
                 "manager-suite",
             }
             self.assertEqual(
@@ -100,7 +101,7 @@ class PyPIReleaseTests(unittest.TestCase):
 
 
 class ProductScopeTests(unittest.TestCase):
-    def test_collection_builds_only_the_five_local_managers(self):
+    def test_collection_builds_only_the_six_local_managers(self):
         import manager_profiles
         import suite
 
@@ -110,6 +111,7 @@ class ProductScopeTests(unittest.TestCase):
             "mcp-manager",
             "prompt-manager",
             "skill-manager",
+            "work-manager",
         }
         manifest = tomllib.loads((ROOT / "installation.toml").read_text())
         self.assertEqual(set(ci_plan.PRODUCTS), expected)
@@ -123,6 +125,18 @@ class ProductScopeTests(unittest.TestCase):
         self.assertFalse(manifest.get("sources"))
         for component in manifest["components"].values():
             self.assertNotIn("source", component)
+
+    def test_work_manager_uses_suite_release_and_own_checks(self):
+        for path in ("work-manager/src/work_manager/client.py", "work-manager/web/src/app.tsx"):
+            self.assertEqual(ci_plan.affected([path]), ["work-manager"])
+        self.assertEqual(ci_plan.affected(["work-manager/docs/access.md", "work-manager/web/README.md"]), [])
+        product, version, tag = ci_release.selection("work-manager")
+        self.assertEqual(tag, f"aixand-work-manager/v{version}")
+        self.assertEqual(ci_release.selection(tag=tag)[0], product)
+        ci_release.validate_versions(product)
+        self.assertIn(product, pypi_release.PRODUCTS)
+        self.assertEqual(ci_release.source_outputs(product, local=True)["libraries-needed"], "false")
+        self.assertTrue(ci_release.release_notes(product, version).is_file())
 
     def test_collection_has_no_external_product_checkout(self):
         for product in (*ci_plan.PRODUCTS, "manager-suite"):

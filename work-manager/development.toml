@@ -1,0 +1,9 @@
+[development]
+import = "work_manager"
+extras = ["cli", "client", "mcp", "server"]
+test-runner = "pytest"
+project-lock = true
+
+[release]
+suite = ".."
+product = "work-manager"

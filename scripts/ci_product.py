@@ -99,7 +99,31 @@ def check(product, version, output, local=False):
             f"Package environment uses Python {actual}; requested {version}. Use a fresh checkout or recreate that package environment."
         )
     run(sys.executable, "-B", helper, "check", cwd=package)
-    run(sys.executable, "-B", helper, "test", cwd=package)
+    if product == "work-manager":
+        run("uv", "lock", "--check", cwd=package)
+        exported = subprocess.check_output(
+            [
+                "uv",
+                "export",
+                "--locked",
+                "--all-extras",
+                "--no-emit-project",
+                "--no-header",
+                "--no-annotate",
+            ],
+            text=True,
+            cwd=package,
+        )
+        if exported != (package / "requirements-dev.lock").read_text():
+            raise ValueError("Refresh Work Manager locks with ./dev.sh lock")
+        run(
+            python,
+            "qualification/baseline.py",
+            output.parent / "work-manager-evidence",
+            cwd=package,
+        )
+    else:
+        run(sys.executable, "-B", helper, "test", cwd=package)
     run(
         sys.executable,
         "-B",

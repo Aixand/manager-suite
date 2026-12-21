@@ -1,0 +1,141 @@
+.bbb-tabs {
+  width: 100%;
+  min-width: 0;
+}
+/* ---------------------------------------------------------- underline (default) */
+.bbb-tabs__list {
+  display: flex;
+  gap: var(--bbb-space-6);
+  border-bottom: var(--bbb-border-width) solid var(--bbb-color-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.bbb-tabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bbb-space-2);
+  flex: none;
+  min-height: var(--bbb-control-height);
+  padding: 0;
+  color: var(--bbb-color-text-muted);
+  font-size: var(--bbb-font-size-md);
+  font-weight: var(--bbb-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--bbb-duration-fast) var(--bbb-easing-standard);
+}
+.bbb-tabs__label,
+.bbb-tabs__count { position: relative; }
+.bbb-tabs__count {
+  min-width: 1.25rem;
+  padding: 0 var(--bbb-space-1);
+  border-radius: var(--bbb-radius-full);
+  background: var(--bbb-color-surface-muted);
+  color: var(--bbb-color-text-muted);
+  font-size: var(--bbb-font-size-xs);
+  line-height: 1.25rem;
+  text-align: center;
+}
+.bbb-tabs__indicator {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(-1 * var(--bbb-border-width));
+  height: 2px;
+  border-radius: var(--bbb-radius-full);
+  background: var(--bbb-color-accent);
+  pointer-events: none;
+  transition:
+    translate var(--bbb-duration-medium) var(--bbb-easing-standard),
+    width var(--bbb-duration-medium) var(--bbb-easing-standard),
+    height var(--bbb-duration-medium) var(--bbb-easing-standard);
+}
+.bbb-tabs__tab[data-selected] { color: var(--bbb-color-text); }
+.bbb-tabs__tab[data-hovered]:not([data-selected], [data-disabled]) { color: var(--bbb-color-text-secondary); }
+.bbb-tabs__tab[data-focus-visible] {
+  border-radius: var(--bbb-radius-sm);
+  box-shadow: 0 0 0 var(--bbb-border-width) var(--bbb-color-focus), var(--bbb-shadow-focus);
+}
+.bbb-tabs__tab[data-disabled] {
+  opacity: var(--bbb-opacity-disabled);
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------------- pills */
+.bbb-tabs[data-variant='pills'] .bbb-tabs__list {
+  display: inline-flex;
+  gap: var(--bbb-space-half);
+  max-width: 100%;
+  padding: 0.1875rem;
+  border: 0;
+  border-radius: var(--bbb-radius-sm);
+  background: var(--bbb-color-surface-muted);
+}
+.bbb-tabs[data-variant='pills'] .bbb-tabs__tab {
+  min-height: calc(var(--bbb-control-height-sm) - 0.375rem);
+  padding: 0 var(--bbb-space-3);
+  border-radius: calc(var(--bbb-radius-sm) - 0.1875rem);
+  font-size: var(--bbb-font-size-sm);
+}
+.bbb-tabs[data-variant='pills'] .bbb-tabs__indicator {
+  inset: 0;
+  height: auto;
+  border-radius: inherit;
+  background: var(--bbb-color-thumb);
+  box-shadow: var(--bbb-shadow-control);
+}
+.bbb-tabs[data-variant='pills'] .bbb-tabs__tab[data-selected] .bbb-tabs__count { background: var(--bbb-color-surface-muted); }
+
+.bbb-tabs__panels {
+  display: grid;
+  height: var(--tab-panel-height);
+  overflow: clip;
+  transition: height var(--bbb-duration-medium) var(--bbb-easing-standard);
+}
+.bbb-tabs__panel {
+  grid-area: 1 / 1;
+  padding: var(--bbb-space-5) 0 var(--bbb-space-1);
+  font-size: var(--bbb-font-size-md);
+  color: var(--bbb-color-text-secondary);
+  transition:
+    opacity var(--bbb-duration-medium) var(--bbb-easing-standard),
+    transform var(--bbb-duration-medium) var(--bbb-easing-standard);
+}
+.bbb-tabs__panel[data-entering] {
+  opacity: var(--bbb-opacity-hidden);
+  transform: translateY(var(--bbb-space-1));
+}
+.bbb-tabs__panel[data-exiting] {
+  visibility: hidden;
+  opacity: var(--bbb-opacity-hidden);
+  transition: none;
+}
+.bbb-tabs__panel p {
+  margin: 0;
+}
+.bbb-tabs[data-orientation='vertical'] {
+  display: flex;
+  gap: var(--bbb-space-5);
+}
+.bbb-tabs[data-orientation='vertical'] .bbb-tabs__list {
+  flex-direction: column;
+  gap: var(--bbb-space-1);
+  border-bottom: 0;
+  border-inline-end: var(--bbb-border-width) solid var(--bbb-color-border);
+  padding-inline-end: var(--bbb-space-4);
+}
+.bbb-tabs[data-orientation='vertical'] .bbb-tabs__indicator {
+  inset-block: 0;
+  inset-inline: auto calc(-1 * var(--bbb-space-4) - var(--bbb-border-width));
+  width: 2px;
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bbb-tabs__indicator { transition: none; }
+}
+.bbb-tabs[data-orientation='vertical'] .bbb-tabs__panels {
+  flex: 1;
+  min-width: 0;
+}

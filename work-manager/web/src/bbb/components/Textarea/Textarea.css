@@ -1,0 +1,11 @@
+.bbb-field .bbb-textarea {
+  min-height: var(--bbb-textarea-height);
+  resize: vertical;
+  line-height: var(--bbb-line-height-body);
+}
+
+/* Multiline fields need a little more vertical room than single-line ones. */
+.bbb-field__surface:has(.bbb-textarea) {
+  align-content: stretch;
+  padding-block: var(--bbb-space-2);
+}

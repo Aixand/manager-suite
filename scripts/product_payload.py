@@ -106,6 +106,23 @@ def wheel(output, source, dependency_wheelhouses=()):
     from source_snapshot import source_snapshot
 
     with source_snapshot(source, output) as snapshot:
+        if source == ROOT / "work-manager":
+            # Only native installers bundle the UI. Build from the locked snapshot.
+            web = snapshot / "web"
+            npm = shutil.which("npm")
+            if not npm:
+                raise RuntimeError("Building Work Manager requires Node.js and npm")
+            run(npm, "--prefix", web, "ci", "--no-audit", "--no-fund")
+            run(npm, "--prefix", web, "run", "build")
+            bundled = snapshot / "src/work_manager/web_dist"
+            shutil.copytree(web / "dist", bundled)
+            for name in ("LICENSE", "LICENSE-LUCIDE"):
+                shutil.copyfile(web / "src/bbb" / name, bundled / f"BBB-{name}.txt")
+            for font in ("martian-mono", "onest", "parkinsans"):
+                shutil.copyfile(
+                    web / "node_modules/@fontsource-variable" / font / "LICENSE",
+                    bundled / f"{font}-LICENSE.txt",
+                )
         run(
             "uv",
             "build",

@@ -11,6 +11,7 @@ available for integration work; local checks do not require it.
 | MCP Manager | [Guide](../mcp-manager/docs/development.md) |
 | Prompt Manager | [Guide](../prompt-manager/docs/development.md) |
 | Skill Manager | [Guide](../skill-manager/docs/development.md) |
+| Work Manager | [Guide](../work-manager/docs/development.md) |
 | Filesystem | `../../aixand-libraries/filesystem/docs/development.md` |
 | Local runtime | `../../aixand-libraries/local-runtime/docs/development.md` |
 | GitHub source | `../../aixand-libraries/github-source/docs/development.md` |

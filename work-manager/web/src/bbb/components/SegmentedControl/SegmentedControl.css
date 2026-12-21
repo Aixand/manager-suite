@@ -1,0 +1,87 @@
+/* A recessed track with a raised thumb that slides to the selected option. */
+.bbb-segmented {
+  position: relative;
+  --bbb-segmented-inset: 0.1875rem;
+  --bbb-segmented-height: var(--bbb-control-height-sm);
+  display: inline-flex;
+  align-items: stretch;
+  gap: var(--bbb-space-half);
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--bbb-segmented-inset);
+  border-radius: var(--bbb-radius-sm);
+  background: var(--bbb-color-surface-muted);
+  overflow-x: auto;
+  scrollbar-width: none;
+  vertical-align: middle;
+}
+/* Hug the options even inside grid or flex-column parents that stretch children. */
+.bbb-segmented:not([data-full-width]) { justify-self: start; align-self: start; }
+.bbb-segmented[data-size='md'] { --bbb-segmented-height: var(--bbb-control-height); }
+.bbb-segmented[data-full-width] { display: flex; width: 100%; }
+.bbb-segmented[data-full-width] .bbb-segmented__option { flex: 1 1 0; }
+
+.bbb-segmented__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bbb-space-1);
+  /* Options keep their natural width; when space runs out they share it and labels wrap
+     between words. Past the longest word, the group scrolls instead. */
+  flex: 0 1 auto;
+  min-height: calc(var(--bbb-segmented-height) - var(--bbb-segmented-inset) * 2);
+  padding: var(--bbb-space-half) var(--bbb-space-3);
+  border-radius: calc(var(--bbb-radius-sm) - var(--bbb-segmented-inset));
+  color: var(--bbb-color-text-muted);
+  font-size: var(--bbb-font-size-sm);
+  font-weight: var(--bbb-font-weight-medium);
+  line-height: var(--bbb-line-height-label);
+  text-align: center;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--bbb-duration-fast) var(--bbb-easing-standard);
+}
+.bbb-segmented[data-size='md'] .bbb-segmented__option { padding-inline: var(--bbb-space-4); font-size: var(--bbb-font-size-md); }
+.bbb-segmented__option[data-hovered]:not([data-selected], [data-disabled]) { color: var(--bbb-color-text); }
+.bbb-segmented__option[data-selected] { color: var(--bbb-color-text); }
+
+/* The thumb: one element per group, positioned on the selected option. */
+.bbb-segmented__thumb {
+  position: absolute;
+  top: var(--bbb-segmented-inset);
+  bottom: var(--bbb-segmented-inset);
+  left: 0;
+  width: var(--bbb-segmented-w);
+  translate: var(--bbb-segmented-x) 0;
+  border-radius: calc(var(--bbb-radius-sm) - var(--bbb-segmented-inset));
+  background: var(--bbb-color-thumb);
+  box-shadow: var(--bbb-shadow-control);
+  pointer-events: none;
+}
+.bbb-segmented__thumb[data-ready] {
+  transition:
+    translate var(--bbb-duration-medium) var(--bbb-easing-standard),
+    width var(--bbb-duration-medium) var(--bbb-easing-standard);
+}
+.bbb-segmented__icon,
+.bbb-segmented__label { position: relative; }
+.bbb-segmented__icon { display: inline-flex; }
+.bbb-segmented__icon > svg,
+.bbb-segmented__icon > .bbb-icon { width: 1rem; height: 1rem; }
+
+.bbb-segmented__option[data-focus-visible] {
+  box-shadow: 0 0 0 var(--bbb-border-width) var(--bbb-color-focus), var(--bbb-shadow-focus);
+}
+.bbb-segmented__option[data-disabled] { opacity: var(--bbb-opacity-disabled); cursor: not-allowed; }
+.bbb-segmented[data-disabled] { opacity: var(--bbb-opacity-disabled); }
+.bbb-segmented[data-disabled] .bbb-segmented__option { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bbb-segmented__thumb { transition: none; }
+}
+@media (forced-colors: active) {
+  .bbb-segmented__option[data-selected] { outline: 2px solid Highlight; }
+}

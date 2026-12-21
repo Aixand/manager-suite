@@ -1,0 +1,42 @@
+/* A soft highlight sweeps across placeholders so it reads as "loading", not "empty". */
+.bbb-skeleton {
+  display: block;
+  width: 100%;
+  height: var(--bbb-skeleton-line-height);
+  border-radius: var(--bbb-radius-sm);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--bbb-color-skeleton-highlight) 50%,
+      transparent 100%
+    ) 0 0 / 50% 100% no-repeat,
+    var(--bbb-color-skeleton);
+  animation: bbb-skeleton-shimmer var(--bbb-duration-skeleton) var(--bbb-easing-standard) infinite;
+}
+.bbb-skeleton--title {
+  height: var(--bbb-skeleton-title-height);
+}
+.bbb-skeleton--avatar {
+  width: var(--bbb-skeleton-avatar-size);
+  height: var(--bbb-skeleton-avatar-size);
+  flex-shrink: 0;
+  border-radius: var(--bbb-radius-full);
+}
+.bbb-skeleton--short {
+  width: var(--bbb-skeleton-short-width);
+}
+@keyframes bbb-skeleton-shimmer {
+  from { background-position: -100% 0, 0 0; }
+  to { background-position: 200% 0, 0 0; }
+}
+/* Reduced motion: no sweep, just a slow breathing fade. */
+@keyframes bbb-skeleton-pulse {
+  50% { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bbb-skeleton {
+    background: var(--bbb-color-skeleton);
+    animation: bbb-skeleton-pulse 2s ease-in-out infinite;
+  }
+}

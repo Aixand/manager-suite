@@ -37,9 +37,14 @@ def native_matrix(product):
         {"os": "macos-15", "target": "macos-arm64"},
         {"os": "windows-2022", "target": "windows-x86_64-msvc"},
     ]
-    # Agent's MCP dependencies no longer provide current Intel Mac wheels.
+    # Agent and Work Manager include MCP dependencies without Intel Mac wheels.
     # Conversation and the collection defer Intel installers for this beta too.
-    if product in {"agent-manager", "conversation-manager", "manager-suite"}:
+    if product in {
+        "agent-manager",
+        "conversation-manager",
+        "work-manager",
+        "manager-suite",
+    }:
         targets = [target for target in targets if target["target"] != "macos-x86_64"]
     return {"include": targets}
 
@@ -155,7 +160,7 @@ def source_outputs(product, release=False, installer=False, root=ROOT, local=Fal
         )
         needed = local and (
             name == "libraries"
-            and product != "prompt-manager"
+            and product not in {"prompt-manager", "work-manager"}
             or name == "undercurrent"
             and product in {"agent-manager", "conversation-manager"}
         )
@@ -329,6 +334,10 @@ def main():
                     "product": product,
                     "native-matrix": native_matrix(product),
                     "native-count": len(native_matrix(product)["include"]),
+                    "publish-pypi": str(
+                        product != "manager-suite"
+                        and not (product == "work-manager" and "-alpha" in version)
+                    ).lower(),
                     "version": version,
                     "tag": tag,
                     "prerelease": str("-" in version).lower(),

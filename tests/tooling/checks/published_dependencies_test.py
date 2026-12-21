@@ -201,7 +201,7 @@ class SecurityPinTests(unittest.TestCase):
                 "conversation-manager/src/conversation_manager/provider-sdk-*.txt"
             ),
         ]
-        self.assertEqual(len(paths), 11)
+        self.assertEqual(len(paths), 12)
         for path in paths:
             versions = dict(
                 re.findall(r"^([a-zA-Z0-9_-]+)==([0-9.]+)", path.read_text(), re.M)

@@ -7,6 +7,7 @@ on:
       - 'aixand-mcp-manager/v*'
       - 'aixand-prompt-manager/v*'
       - 'aixand-skill-manager/v*'
+      - 'aixand-work-manager/v*'
       - 'aixand-manager-suite/v*'
   workflow_dispatch:
     inputs:
@@ -14,7 +15,7 @@ on:
         description: Build and qualify a candidate without publishing
         type: choice
         required: true
-        options: [agent-manager, conversation-manager, mcp-manager, prompt-manager, skill-manager, manager-suite]
+        options: [agent-manager, conversation-manager, mcp-manager, prompt-manager, skill-manager, work-manager, manager-suite]
 permissions:
   contents: read
 concurrency:
@@ -34,6 +35,7 @@ jobs:
       version: ${{ steps.plan.outputs.version }}
       tag: ${{ steps.plan.outputs.tag }}
       prerelease: ${{ steps.plan.outputs.prerelease }}
+      publish-pypi: ${{ steps.plan.outputs.publish-pypi }}
       matrix: ${{ steps.plan.outputs.matrix }}
       native-matrix: ${{ steps.plan.outputs.native-matrix }}
       native-count: ${{ steps.plan.outputs.native-count }}
@@ -148,7 +150,7 @@ jobs:
   pypi:
     name: Publish Python distribution
     needs: [plan, prepare]
-    if: needs.plan.outputs.product != 'manager-suite'
+    if: needs.plan.outputs.publish-pypi == 'true'
     runs-on: ubuntu-24.04
     environment: ${{ needs.plan.outputs.product == 'mcp-manager' && 'pypi-manager-suite' || format('pypi-{0}', needs.plan.outputs.product) }}
     permissions:
@@ -177,7 +179,7 @@ jobs:
   publish:
     name: Publish qualified release
     needs: [plan, prepare, pypi]
-    if: always() && needs.prepare.result == 'success' && (needs.pypi.result == 'success' || (needs.plan.outputs.product == 'manager-suite' && needs.pypi.result == 'skipped'))
+    if: always() && needs.prepare.result == 'success' && (needs.pypi.result == 'success' || (needs.plan.outputs.publish-pypi == 'false' && needs.pypi.result == 'skipped'))
     runs-on: ubuntu-24.04
     concurrency:
       group: manager-release-publication

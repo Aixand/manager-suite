@@ -1,0 +1,35 @@
+/* Same density and selection language as SidebarNavigation: a calm, scannable list. */
+.bbb-tree-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bbb-border-width); min-width: 0; }
+.bbb-tree-view__item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--bbb-space-2);
+  min-height: var(--bbb-nav-item-height);
+  padding: var(--bbb-space-1) var(--bbb-space-2);
+  padding-inline-start: calc(var(--bbb-space-1) + var(--bbb-tree-depth) * var(--bbb-space-4));
+  border-radius: var(--bbb-radius-sm);
+  color: var(--bbb-color-text-secondary);
+  font-size: var(--bbb-nav-font-size);
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--bbb-duration-fast) var(--bbb-easing-standard);
+}
+.bbb-tree-view__item .bbb-icon { width: 1rem; height: 1rem; color: var(--bbb-color-text-muted); }
+.bbb-tree-view__item .bbb-button { min-height: 1.5rem; min-width: 1.5rem; padding: 0; }
+.bbb-tree-view__item span { overflow-wrap: anywhere; min-width: 0; }
+.bbb-tree-view__item[data-hovered]:not([data-selected], [data-disabled]) {
+  background: color-mix(in srgb, var(--bbb-color-text) 5%, transparent);
+  color: var(--bbb-color-text);
+}
+.bbb-tree-view__item[data-selected] {
+  background: var(--bbb-color-surface);
+  color: var(--bbb-color-text);
+  font-weight: var(--bbb-font-weight-medium);
+  box-shadow: var(--bbb-shadow-card);
+}
+.bbb-tree-view__item[data-selected] .bbb-icon { color: var(--bbb-color-text); }
+.bbb-tree-view__item[data-focus-visible] {
+  box-shadow: 0 0 0 var(--bbb-border-width) var(--bbb-color-focus), var(--bbb-shadow-focus);
+}
+.bbb-tree-view__item[data-disabled] { opacity: var(--bbb-opacity-disabled); cursor: default; }

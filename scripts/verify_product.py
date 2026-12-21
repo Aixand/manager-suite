@@ -110,6 +110,25 @@ def agent(root, bundles):
     assert manager.home("probe").is_dir()
 
 
+def work(root):
+    from work_manager import open_work_manager
+    from work_manager.client import WorkManagerClient
+    from work_manager.interfaces.mcp import serve_stdio
+    from work_manager.interfaces.rest import create_app
+    import work_manager
+
+    assert all(callable(api) for api in (WorkManagerClient, serve_stdio, create_app))
+    web = Path(work_manager.__file__).parent / "web_dist"
+    assert (web / "index.html").is_file() and any((web / "assets").glob("*.js"))
+    assert (web / "THIRD-PARTY-NOTICES.txt").stat().st_size > 0
+    database = root / "work.db"
+    with open_work_manager(database) as manager:
+        workspace = manager.initialize_storage().defaults.workspace_id
+        item = manager.create_work_item({"title": "Verify installed storage"})
+    with open_work_manager(database) as manager:
+        assert manager.get_work_item(workspace, item.id) == item
+
+
 def verify(root):
     profile = json.loads(Path(__file__).with_name("profile.json").read_text())
     site = Path(sysconfig.get_path("purelib")).resolve()
@@ -122,6 +141,9 @@ def verify(root):
         else:
             assert importlib.util.find_spec(module) is None, module
     checks, bundles = [], {}
+    if "work-manager" in profile["packages"]:
+        work(root)
+        checks.append("work-item-persistence-and-web-assets")
     if "prompt-manager" in profile["packages"]:
         bundles["prompts"] = prompt(root)
         checks.append("immutable-prompt-release")

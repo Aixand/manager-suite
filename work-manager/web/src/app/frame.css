@@ -1,0 +1,153 @@
+/* ---------------------------------------------------------------- Page frame */
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--bbb-font-sans);
+  line-height: var(--bbb-line-height-tight);
+}
+
+h3 {
+  font-size: var(--bbb-font-size-md);
+  font-weight: var(--bbb-font-weight-semibold);
+}
+
+.app-root {
+  height: 100dvh;
+}
+
+.sign-in,
+.empty-page {
+  background: var(--bbb-color-chrome);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bbb-space-6);
+  min-width: 0;
+}
+
+.page-header h1 {
+  font-size: clamp(1.875rem, 4vw, 2.625rem);
+  font-weight: var(--bbb-font-weight-bold, 700);
+}
+
+.page-header h1,
+.item-title > h2 {
+  color: var(--bbb-content-heading, var(--bbb-color-text));
+}
+
+.page-header .bbb-page-header__row {
+  align-items: flex-end;
+}
+
+.page-header .bbb-page-header__eyebrow {
+  font-size: var(--bbb-font-size-sm);
+  font-weight: var(--bbb-font-weight-regular);
+}
+
+.page-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bbb-space-8);
+  min-width: 0;
+}
+
+.wm-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bbb-space-3);
+  min-width: 0;
+}
+
+.wm-section__header {
+  display: flex;
+  align-items: center;
+  gap: var(--bbb-space-2);
+  min-height: 2rem;
+}
+
+.wm-section__header > h2 {
+  font-size: var(--bbb-font-size-base);
+  font-weight: var(--bbb-font-weight-semibold);
+}
+
+.wm-section__header > h2 > button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bbb-space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.wm-section__hint {
+  color: var(--bbb-color-text-muted);
+  font-size: var(--bbb-font-size-sm);
+}
+
+.wm-section__action {
+  margin-inline-start: auto;
+}
+
+/* The display font is for page and item titles; the theme gives it to every heading. */
+.page :is(h2, h3, h4),
+.item-panel h3 {
+  font-family: var(--bbb-font-sans);
+}
+
+.row-between > .bbb-button {
+  flex: none;
+}
+
+.page p.muted:not(.small) {
+  font-size: var(--bbb-font-size-md);
+}
+
+/* Rows read best at a moderate width. A table needs the whole page. */
+.page[data-readable]:not(:has(.bbb-table)) {
+  width: 100%;
+  max-width: var(--bbb-readable-width);
+  margin-inline: auto;
+}
+
+.bbb-table .bbb-badge {
+  white-space: nowrap;
+}
+
+/* Toasts sit over the page, clear of the item panel on the right and the sidebar on the left. */
+.bbb-theme.bbb-toast-region {
+  inset: auto auto var(--bbb-space-5) calc(var(--bbb-sidebar-width) + var(--bbb-space-5));
+  width: min(24rem, calc(100vw - var(--bbb-space-10)));
+}
+
+@media (max-width: 48rem) {
+  .bbb-theme.bbb-toast-region {
+    inset-inline-start: var(--bbb-space-5);
+  }
+}
+
+input[type='file'] {
+  max-width: 100%;
+  color: var(--bbb-color-text-secondary);
+  font: inherit;
+  font-size: var(--bbb-font-size-sm);
+}
+
+input[type='file']::file-selector-button {
+  margin-inline-end: var(--bbb-space-3);
+  padding: var(--bbb-space-2) var(--bbb-space-4);
+  border: 0;
+  border-radius: var(--bbb-radius-md);
+  background: var(--bbb-color-surface);
+  box-shadow: var(--bbb-shadow-card);
+  color: var(--bbb-color-text);
+  font: inherit;
+  font-weight: var(--bbb-font-weight-medium);
+  cursor: pointer;
+}

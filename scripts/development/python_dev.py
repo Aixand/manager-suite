@@ -76,6 +76,25 @@ def sources(root, config):
 
 
 def compile_lock(root, config, args, uv):
+    if config["development"].get("project-lock"):
+        # Export the package's own dependency graph for the shared CI installer.
+        run([uv, "lock"], root)
+        run(
+            [
+                uv,
+                "export",
+                "--locked",
+                "--all-extras",
+                "--no-emit-project",
+                "--no-header",
+                "--no-annotate",
+                "--output-file",
+                "requirements-dev.lock",
+            ],
+            root,
+            capture=True,
+        )
+        return
     project = tomllib.loads((root / "pyproject.toml").read_text())["project"]
     extra = ",".join(config["development"].get("extras", []))
     inputs = [
@@ -193,6 +212,9 @@ def build(root, args, uv, python):
             "__pycache__",
             "AGENTS.md",
             ".git",
+            ".work",
+            ".hypothesis",
+            "node_modules",
             ".hg",
             ".svn",
             ".venv",
@@ -207,6 +229,7 @@ def build(root, args, uv, python):
             name
             for name in names
             if name in skip
+            or name.startswith("work-manager.db")
             or name.endswith(".egg-info")
             or (name.startswith(".env") and name != ".env.example")
             or name.endswith((".pyc", ".pyo"))
@@ -344,7 +367,13 @@ def main():
                     root,
                 )
             else:
-                run([python, "-m", "unittest", "discover", "-s", "tests", "-v"], root)
+                if config["development"].get("test-runner") == "pytest":
+                    run([python, "-m", "pytest"], root)
+                else:
+                    run(
+                        [python, "-m", "unittest", "discover", "-s", "tests", "-v"],
+                        root,
+                    )
         return 0
     except (OSError, ValueError, subprocess.CalledProcessError, KeyError) as error:
         print(str(error), file=sys.stderr)

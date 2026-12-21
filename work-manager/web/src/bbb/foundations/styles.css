@@ -1,0 +1,65 @@
+@import './tokens.css';
+
+/* Component essentials. Application-wide typography, margins, and background
+   belong to the consuming app; baseline.css is available as an explicit opt-in. */
+:where(.bbb-theme, .bbb-theme *, [class^='bbb-'], [class*=' bbb-']),
+:where(.bbb-theme, .bbb-theme *, [class^='bbb-'], [class*=' bbb-'])::before,
+:where(.bbb-theme, .bbb-theme *, [class^='bbb-'], [class*=' bbb-'])::after {
+  box-sizing: border-box;
+}
+
+:where(.bbb-theme, [class^='bbb-'], [class*=' bbb-']):focus-visible,
+:where(.bbb-theme, [class^='bbb-'], [class*=' bbb-']) :focus-visible {
+  outline: var(--bbb-focus-width) solid var(--bbb-color-focus);
+  outline-offset: var(--bbb-focus-offset);
+}
+
+.bbb-icon {
+  flex-shrink: 0;
+  width: var(--bbb-icon-size);
+  height: var(--bbb-icon-size);
+  stroke-width: var(--bbb-icon-stroke);
+}
+.bbb-icon--directional:dir(rtl) {
+  transform: scaleX(-1);
+}
+.bbb-visually-hidden {
+  position: absolute;
+  width: var(--bbb-border-width);
+  height: var(--bbb-border-width);
+  padding: var(--bbb-space-0);
+  margin: calc(-1 * var(--bbb-border-width));
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: none;
+}
+
+/* A sidebar region re-points the everyday roles at the sidebar family, so the navigation,
+   buttons, and fields inside a tinted, dark, or accent sidebar need no changes of their own. */
+.bbb-sidebar-region {
+  --bbb-color-text: var(--bbb-color-sidebar-text);
+  --bbb-color-text-secondary: var(--bbb-color-sidebar-text-secondary);
+  --bbb-color-text-muted: var(--bbb-color-sidebar-text-muted);
+  --bbb-color-surface: var(--bbb-color-sidebar-raised);
+  --bbb-color-surface-muted: var(--bbb-color-sidebar-hover);
+  --bbb-color-thumb: var(--bbb-color-sidebar-raised);
+  --bbb-color-field-surface: var(--bbb-color-sidebar-field);
+  --bbb-color-field-hover-surface: color-mix(in srgb, var(--bbb-color-sidebar-field), var(--bbb-color-sidebar-text) 6%);
+  --bbb-color-border: var(--bbb-color-sidebar-border);
+  --bbb-color-border-strong: color-mix(in srgb, var(--bbb-color-sidebar-border), var(--bbb-color-sidebar-text) 30%);
+  --bbb-color-field-outline: var(--bbb-color-sidebar-border);
+  --bbb-color-field-outline-hover: color-mix(in srgb, var(--bbb-color-sidebar-border), var(--bbb-color-sidebar-text) 30%);
+  --bbb-color-accent: var(--bbb-color-sidebar-accent);
+  --bbb-color-accent-hover: color-mix(in srgb, var(--bbb-color-sidebar-accent), var(--bbb-color-sidebar-on-accent) 12%);
+  --bbb-color-accent-pressed: color-mix(in srgb, var(--bbb-color-sidebar-accent), var(--bbb-color-sidebar-on-accent) 22%);
+  --bbb-color-accent-text: var(--bbb-color-sidebar-accent);
+  --bbb-color-accent-subtle: var(--bbb-color-sidebar-hover);
+  --bbb-color-accent-subtle-hover: var(--bbb-color-sidebar-raised);
+  --bbb-color-on-accent: var(--bbb-color-sidebar-on-accent);
+  --bbb-color-focus: var(--bbb-color-sidebar-focus);
+  --bbb-color-focus-halo: color-mix(in srgb, var(--bbb-color-sidebar-focus) 24%, transparent);
+  --bbb-shadow-card: var(--bbb-shadow-sm), 0 0 0 var(--bbb-border-width) var(--bbb-color-border);
+  background: var(--bbb-color-sidebar);
+  color: var(--bbb-color-text);
+}

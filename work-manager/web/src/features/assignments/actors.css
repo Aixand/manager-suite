@@ -1,0 +1,15 @@
+/* Actors */
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--bbb-color-text-muted);
+}
+
+.facts dd {
+  margin: 0;
+}

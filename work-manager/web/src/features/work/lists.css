@@ -1,0 +1,65 @@
+/* ---------------------------------------------------------------- Lists */
+
+.list-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bbb-space-3);
+  min-width: 0;
+}
+
+.list-count {
+  color: var(--bbb-color-text-muted);
+  font-size: var(--bbb-font-size-sm);
+}
+
+.stat-row {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--bbb-space-3);
+}
+
+.stat-row dt {
+  color: var(--bbb-color-text-muted);
+  font-size: var(--bbb-font-size-sm);
+}
+
+.stat-row dd {
+  margin: var(--bbb-space-1) 0 0;
+  font-size: var(--bbb-font-size-xl);
+  font-weight: var(--bbb-font-weight-semibold);
+}
+
+.tab-form,
+.tab-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bbb-space-5);
+  padding-top: var(--bbb-space-4);
+}
+
+.history-toggle summary {
+  cursor: pointer;
+  color: var(--bbb-color-text-muted);
+  font-size: var(--bbb-font-size-sm);
+}
+
+.timeline {
+  margin: 0;
+  padding: 0 0 0 var(--bbb-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bbb-space-4);
+  border-inline-start: var(--bbb-border-width) solid var(--bbb-color-border);
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+}
+
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bbb-space-3);
+}

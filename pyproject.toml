@@ -5,6 +5,7 @@ requires-python = ">=3.11,<3.15"
 
 [dependency-groups]
 runtime = [
+  "aixand-work-manager[cli,client,mcp,server]==0.1.0a1",
   "aixand-lib-filesystem==0.1.0b0",
   "aixand-lib-github-source==0.1.0b0",
   "aixand-lib-local-runtime[websocket]==0.1.0b0",
@@ -22,6 +23,9 @@ sdk-copilot = ["github-copilot-sdk==1.0.26"]
 [tool.uv]
 package = false
 default-groups = ["dev", "runtime"]
+
+[tool.uv.sources]
+aixand-work-manager = { path = "work-manager", editable = true }
 
 [tool.ruff]
 target-version = "py311"

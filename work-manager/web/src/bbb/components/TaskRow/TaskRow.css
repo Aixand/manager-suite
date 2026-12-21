@@ -1,0 +1,172 @@
+.bbb-task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bbb-space-3);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--bbb-list-row-height);
+  padding: var(--bbb-space-3) var(--bbb-space-4);
+  /* At extreme zoom on tiny screens the row clips rather than widening the page. */
+  overflow: clip;
+  overflow-clip-margin: var(--bbb-space-1);
+  border-radius: var(--bbb-radius-md);
+  background: var(--bbb-color-surface);
+  box-shadow: var(--bbb-shadow-card);
+  color: var(--bbb-color-text);
+  transition: box-shadow var(--bbb-duration-fast) var(--bbb-easing-standard);
+}
+
+.bbb-task-row + .bbb-task-row,
+:where(li) + :where(li) > .bbb-task-row {
+  margin-top: var(--bbb-space-2);
+}
+
+.bbb-task-row:hover {
+  box-shadow: var(--bbb-shadow-sm), 0 0 0 var(--bbb-border-width) color-mix(in srgb, var(--bbb-color-accent) 40%, var(--bbb-color-border));
+}
+
+/* Selected (open in a detail panel): a fine accent ring with the soft halo. */
+.bbb-task-row[data-selected] {
+  box-shadow: 0 0 0 var(--bbb-border-width) var(--bbb-color-accent), var(--bbb-shadow-focus);
+}
+
+.bbb-task-row__check {
+  flex: none;
+  padding-top: var(--bbb-space-half);
+}
+
+.bbb-task-row__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Never widen the row: anything that still cannot wrap is clipped, not spilled. */
+  overflow: clip;
+  overflow-clip-margin: var(--bbb-space-1);
+  flex: 1 1 auto;
+  gap: var(--bbb-space-half);
+  min-width: 0;
+}
+
+.bbb-task-row__title {
+  min-width: 0;
+  font-size: var(--bbb-font-size-md);
+  font-weight: var(--bbb-font-weight-medium);
+  line-height: var(--bbb-line-height-body);
+  overflow-wrap: anywhere;
+}
+
+/* The title is a plain button: it reads as text and gets a focus ring, not a link colour. */
+.bbb-task-row__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.bbb-task-row__open:focus-visible {
+  outline: var(--bbb-focus-width) solid var(--bbb-color-focus);
+  outline-offset: var(--bbb-focus-offset);
+  border-radius: var(--bbb-radius-sm);
+}
+
+.bbb-task-row__open:disabled {
+  cursor: not-allowed;
+}
+
+.bbb-task-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bbb-space-2);
+  font-size: var(--bbb-font-size-xs);
+  line-height: var(--bbb-line-height-body);
+  color: var(--bbb-color-text-secondary);
+}
+
+.bbb-task-row__trailing {
+  display: flex;
+  align-items: center;
+  flex: none;
+  margin-inline-start: auto;
+  font-size: var(--bbb-font-size-sm);
+  color: var(--bbb-color-text-secondary);
+}
+
+/* Completed tasks keep their text, but read as done: muted, struck through. */
+.bbb-task-row[data-completed] .bbb-task-row__title {
+  color: var(--bbb-color-text-secondary);
+  text-decoration: line-through;
+  text-decoration-thickness: var(--bbb-border-width);
+}
+
+/* ------------------------------------------------------------- richer rows */
+.bbb-task-row { position: relative; container-type: inline-size; }
+@container (max-width: 30rem) {
+  .bbb-task-row__trailing .bbb-task-row-meta { display: none; }
+}
+/* Very narrow rows (phones at large text sizes): meta wraps; trailing extras step aside
+   rather than being cut in half. Put essential details in meta, not trailing. */
+@container (max-width: 20rem) {
+  .bbb-task-row-meta { white-space: normal; overflow-wrap: anywhere; }
+  .bbb-task-row__trailing { display: none; }
+}
+.bbb-task-row__rank {
+  flex: none;
+  width: 0.75rem;
+  padding-top: 0.125rem;
+  color: var(--bbb-color-text-muted);
+  font-size: var(--bbb-font-size-sm);
+  font-weight: var(--bbb-font-weight-semibold);
+  text-align: end;
+}
+.bbb-task-row__description {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: var(--bbb-font-size-sm);
+  color: var(--bbb-color-text-secondary);
+}
+.bbb-task-row__meta { column-gap: var(--bbb-space-3); row-gap: var(--bbb-space-1); margin-top: var(--bbb-space-half); }
+
+/* Meta items: icon + text, neutral unless they carry status or user data. */
+.bbb-task-row-meta {
+  --bbb-task-meta-color: var(--bbb-color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bbb-space-1);
+  color: var(--bbb-task-meta-color);
+  font-size: var(--bbb-font-size-xs);
+  white-space: nowrap;
+}
+/* A user color (label, project) marks the icon or dot only; text stays readable. */
+.bbb-task-row-meta:not([data-tone]) { color: var(--bbb-color-text-secondary); }
+.bbb-task-row-meta:not([data-tone]) > :is(svg, .bbb-icon, .bbb-task-row-meta__dot) { color: var(--bbb-task-meta-color); }
+.bbb-task-row-meta[data-tone='danger'] { --bbb-task-meta-color: var(--bbb-color-danger); }
+.bbb-task-row-meta[data-tone='success'] { --bbb-task-meta-color: var(--bbb-color-success); }
+.bbb-task-row-meta[data-tone='warning'] { --bbb-task-meta-color: var(--bbb-color-warning); }
+.bbb-task-row-meta[data-tone='accent'] { --bbb-task-meta-color: var(--bbb-color-accent-text); }
+.bbb-task-row-meta[data-tone='support'] { --bbb-task-meta-color: var(--bbb-color-supporting); }
+.bbb-task-row-meta .bbb-icon { width: 0.75rem; height: 0.75rem; stroke-width: 2.2; }
+.bbb-task-row-meta__dot { width: 0.4375rem; height: 0.4375rem; border-radius: var(--bbb-radius-full); background: currentColor; }
+
+.bbb-task-row__trailing { gap: var(--bbb-space-3); align-self: flex-start; }
+
+/* Hover / focus actions float over the top-right corner. */
+.bbb-task-row__actions {
+  position: absolute;
+  top: var(--bbb-space-2);
+  inset-inline-end: var(--bbb-space-2);
+  display: flex;
+  gap: var(--bbb-space-half);
+  padding: var(--bbb-space-half);
+  border-radius: var(--bbb-radius-sm);
+  background: var(--bbb-color-surface);
+  box-shadow: var(--bbb-shadow-control);
+  opacity: var(--bbb-opacity-hidden);
+  transition: opacity var(--bbb-duration-fast) var(--bbb-easing-standard);
+}
+.bbb-task-row:is(:hover, :focus-within) .bbb-task-row__actions { opacity: var(--bbb-opacity-visible); }
+.bbb-task-row__actions .bbb-button { min-height: 1.75rem; min-width: 1.75rem; }
+@media (hover: none) { .bbb-task-row__actions { position: static; opacity: 1; box-shadow: none; } }

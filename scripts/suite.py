@@ -19,6 +19,7 @@ COMPONENTS = (
     "skill-manager",
     "conversation-manager",
     "agent-manager",
+    "work-manager",
 )
 LIVE = (
     "UC_TEST_BIN",
@@ -148,6 +149,14 @@ def test():
         env.pop(key, None)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     for component in COMPONENTS:
+        if component == "work-manager":
+            # Work Manager uses pytest and its own locked test dependencies.
+            run(
+                ["uv", "run", "--locked", "--all-extras", "python", "-m", "pytest"],
+                cwd=ROOT / component,
+                env=env,
+            )
+            continue
         run(
             [interpreter(), "-B", "-m", "unittest", "discover", "-s", "tests", "-v"],
             cwd=ROOT / component,

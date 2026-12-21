@@ -5,6 +5,7 @@
     "docs/**/*.md",
     "*-manager/README.md",
     "*-manager/docs/**/*.md",
+    "work-manager/web/README.md",
     "conversation-manager/examples/reference_chat/README.md"
   ],
   "exclude": [],

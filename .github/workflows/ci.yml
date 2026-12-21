@@ -8,7 +8,7 @@ on:
         description: Package to check; affected includes downstream consumers
         type: choice
         default: affected
-        options: [affected, all, agent-manager, conversation-manager, mcp-manager, prompt-manager, skill-manager]
+        options: [affected, all, agent-manager, conversation-manager, mcp-manager, prompt-manager, skill-manager, work-manager]
       source-integration:
         description: Explicitly test sibling source checkouts instead of released dependencies
         type: boolean

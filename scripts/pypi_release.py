@@ -20,6 +20,7 @@ PRODUCTS = {
     "mcp-manager",
     "prompt-manager",
     "skill-manager",
+    "work-manager",
 }
 
 

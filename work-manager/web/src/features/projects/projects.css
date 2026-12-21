@@ -1,0 +1,69 @@
+/* ---------------------------------------------------------------- Projects */
+
+.project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--bbb-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-cards a {
+  display: flex;
+  gap: var(--bbb-space-3);
+  height: 100%;
+  padding: var(--bbb-space-4);
+  border-radius: var(--bbb-radius-lg);
+  background: var(--bbb-color-surface);
+  box-shadow: var(--bbb-shadow-card);
+  color: var(--bbb-color-text);
+  text-decoration: none;
+  transition: box-shadow var(--bbb-duration-fast) var(--bbb-easing-standard);
+}
+
+.project-cards a:hover {
+  box-shadow: var(--bbb-shadow-float);
+}
+
+.project-cards a > span {
+  display: grid;
+  align-content: start;
+  gap: var(--bbb-space-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.project-cards strong {
+  font-weight: var(--bbb-font-weight-semibold);
+}
+
+.project-cards small {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--bbb-color-text-secondary);
+  font-size: var(--bbb-font-size-sm);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.board {
+  display: grid;
+  grid-auto-columns: minmax(17rem, 1fr);
+  grid-auto-flow: column;
+  align-items: start;
+  gap: var(--bbb-space-3);
+  margin: calc(var(--bbb-space-1) * -1);
+  padding: var(--bbb-space-1) var(--bbb-space-1) var(--bbb-space-4);
+  overflow-x: auto;
+}
+
+.board__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bbb-space-2);
+  min-width: 0;
+  padding: var(--bbb-space-3);
+  border-radius: var(--bbb-radius-lg);
+  background: var(--bbb-color-surface-muted);
+}

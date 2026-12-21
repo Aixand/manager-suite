@@ -2,6 +2,7 @@
 
 PYTHON = "3.12.14"
 PACKAGES = {
+    "work-manager": ("aixand-work-manager", "work_manager"),
     "local-runtime": ("aixand-lib-local-runtime", "aixand_local_runtime"),
     "filesystem": ("aixand-lib-filesystem", "aixand_filesystem"),
     "github-source": ("aixand-lib-github-source", "github_source"),
@@ -13,6 +14,7 @@ PACKAGES = {
     "conversation-manager": ("aixand-conversation-manager", "conversation_manager"),
 }
 PROFILES = {
+    "work-manager": ["work-manager"],
     "mcp-manager": ["filesystem", "github-source", "mcp-manager"],
     "prompt-manager": ["prompt-manager"],
     "skill-manager": ["filesystem", "prompt-manager", "skill-manager"],
@@ -30,10 +32,12 @@ PROFILES = {
     ],
 }
 EXTRAS = {
+    "work-manager": ["cli", "client", "mcp", "server"],
     "agent-manager": ["mcp", "undercurrent"],
     "conversation-manager": ["agents", "native-codex"],
 }
 COMMANDS = {
+    "work-manager": ["work-manager"],
     "mcp-manager": ["mcp-manager"],
     "prompt-manager": ["prompt-manager"],
     "skill-manager": ["skill-manager"],

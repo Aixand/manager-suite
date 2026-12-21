@@ -18,6 +18,9 @@ def source_snapshot(source, output):
             "__pycache__",
             "AGENTS.md",
             ".git",
+            ".work",
+            ".hypothesis",
+            "node_modules",
             ".hg",
             ".svn",
             ".venv",
@@ -35,6 +38,7 @@ def source_snapshot(source, output):
             name
             for name in names
             if name in excluded
+            or name.startswith("work-manager.db")
             or name.endswith(".egg-info")
             or (name.startswith(".env") and name != ".env.example")
             or name.endswith((".pyc", ".pyo"))

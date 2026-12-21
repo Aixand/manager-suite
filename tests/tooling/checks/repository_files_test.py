@@ -23,6 +23,7 @@ class PolicyNamesTests(unittest.TestCase):
         for path in [
             "AGENTS.md",
             "docs/aGeNtS.Md",
+            "work-manager/.work/TASK-01.md",
             "nested/AGENTS.override.md",
             "CLAUDE.local.md",
             "doc/Claude.md.example",

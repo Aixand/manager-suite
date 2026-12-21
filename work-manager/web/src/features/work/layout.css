@@ -1,0 +1,73 @@
+/* ---------------------------------------------------------------- List with a detail card */
+
+.split-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  align-items: start;
+  gap: var(--bbb-space-6);
+}
+
+.split-view:has(> .split-main + .split-main) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.split-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bbb-space-4);
+  min-width: 0;
+}
+
+.split-side {
+  position: sticky;
+  top: calc(var(--bbb-topbar-height) + var(--bbb-space-2));
+  max-height: calc(100dvh - var(--bbb-topbar-height) - var(--bbb-space-8));
+  overflow-y: auto;
+  min-width: 0;
+  padding: var(--bbb-space-5);
+  border-radius: var(--bbb-radius-lg);
+  background: var(--bbb-color-surface);
+  box-shadow: var(--bbb-shadow-card);
+}
+
+.side-title {
+  font-size: var(--bbb-font-size-lg);
+  font-weight: var(--bbb-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.section-title {
+  font-size: var(--bbb-font-size-md);
+  font-weight: var(--bbb-font-weight-semibold);
+}
+
+.split-side .stack > section.stack {
+  padding-top: var(--bbb-space-4);
+  border-top: var(--bbb-border-width) solid var(--bbb-color-border);
+}
+
+.stat-row > div {
+  padding: var(--bbb-space-4);
+  border-radius: var(--bbb-radius-lg);
+  background: var(--bbb-color-surface);
+  box-shadow: var(--bbb-shadow-card);
+}
+
+.plain-list > li {
+  padding: var(--bbb-space-2) 0;
+  border-bottom: var(--bbb-border-width) solid var(--bbb-color-border);
+  overflow-wrap: anywhere;
+}
+
+.plain-list > li:last-child {
+  border-bottom: 0;
+}
+
+.finder > summary {
+  cursor: pointer;
+  font-weight: var(--bbb-font-weight-medium);
+}
+
+.finder form {
+  margin-top: var(--bbb-space-3);
+}

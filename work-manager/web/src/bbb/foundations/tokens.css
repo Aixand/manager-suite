@@ -1,0 +1,427 @@
+:root,
+[data-bbb-theme] {
+  /* BBB default brand: deliberately neutral (ink on white, true greys) so a product
+     can apply its own identity by setting the five brand swatches below.
+     See BRAND.md and createBrand() in brands.ts. */
+  --bbb-brand-ink: #18181b;     /* text and identity */
+  --bbb-brand-accent: #18181b;  /* primary action, selection, focus */
+  --bbb-brand-support: #2563eb; /* information, supporting details */
+  --bbb-brand-tint: #f4f4f5;    /* soft supporting surface */
+  --bbb-brand-paper: #f4f4f5;   /* app chrome behind the canvas */
+
+  /* Surfaces: chrome (app frame) → canvas (content) → surface (cards). */
+  --bbb-color-chrome: var(--bbb-brand-paper);
+  --bbb-color-canvas: #fafafa;
+  --bbb-color-surface: #ffffff;
+  --bbb-color-surface-muted: #f4f4f5;
+  --bbb-color-surface-inset: #fafafa;
+  --bbb-color-surface-warm: var(--bbb-brand-tint);
+  --bbb-color-surface-glass: rgb(255 255 255 / 88%);
+  --bbb-color-thumb: #ffffff; /* the raised thumb in segmented controls and pill tabs */
+  --bbb-color-skeleton: #ececef;
+  --bbb-color-skeleton-highlight: rgb(255 255 255 / 75%);
+  --bbb-color-text: var(--bbb-brand-ink);
+  --bbb-color-text-secondary: #52525b;
+  --bbb-color-text-muted: #6b6b73;
+  --bbb-color-border: #e4e4e7;
+  --bbb-color-border-strong: #8a8a93;
+  --bbb-color-field-surface: #f4f4f5;
+  --bbb-color-field-hover-surface: #ececef;
+  --bbb-color-field-border: var(--bbb-color-transparent);
+  --bbb-color-field-hover-border: #d4d4d8;
+  /* Outlined fields: a soft edge, a step darker on hover. */
+  --bbb-color-field-outline: #d4d4d8;
+  --bbb-color-field-outline-hover: #a1a1aa;
+
+  /* Accent: the one emphasis colour (primary action, selection, focus, current place). */
+  --bbb-color-accent: var(--bbb-brand-accent);
+  --bbb-color-accent-hover: #27272a;
+  --bbb-color-accent-pressed: #3f3f46;
+  --bbb-color-accent-text: var(--bbb-brand-accent);
+  --bbb-color-accent-subtle: #f4f4f5;
+  --bbb-color-accent-subtle-hover: #e4e4e7;
+  --bbb-color-on-accent: #ffffff;
+  --bbb-color-on-danger: #ffffff;
+
+  /* Support: information and supporting details (info alerts, toasts). */
+  --bbb-color-supporting: var(--bbb-brand-support);
+  --bbb-color-supporting-hover: #1d4ed8;
+  --bbb-color-supporting-pressed: #1e40af;
+  --bbb-color-supporting-subtle: #eff6ff;
+  --bbb-color-supporting-subtle-hover: #dbeafe;
+  --bbb-color-focus: var(--bbb-color-accent);
+  --bbb-color-focus-halo: color-mix(in srgb, var(--bbb-color-focus) 18%, transparent);
+  --bbb-color-danger-halo: color-mix(in srgb, var(--bbb-color-danger) 16%, transparent);
+
+  /* Sidebar: its own region (.bbb-sidebar-region). By default it is the app chrome with the
+     everyday roles; a theme can make it tinted, dark, or the accent, with readable contents. */
+  --bbb-color-sidebar: var(--bbb-color-chrome);
+  --bbb-color-sidebar-text: var(--bbb-color-text);
+  --bbb-color-sidebar-text-secondary: var(--bbb-color-text-secondary);
+  --bbb-color-sidebar-text-muted: var(--bbb-color-text-muted);
+  --bbb-color-sidebar-raised: var(--bbb-color-surface); /* current item, buttons */
+  --bbb-color-sidebar-hover: var(--bbb-color-surface-muted);
+  --bbb-color-sidebar-field: var(--bbb-color-field-surface);
+  --bbb-color-sidebar-border: var(--bbb-color-border);
+  --bbb-color-sidebar-accent: var(--bbb-color-accent);
+  --bbb-color-sidebar-on-accent: var(--bbb-color-on-accent);
+  --bbb-color-sidebar-focus: var(--bbb-color-focus);
+
+  /* Outcomes stay separate from the accent. */
+  --bbb-color-success: #15803d;
+  --bbb-color-success-subtle: #f0fdf4;
+  --bbb-color-warning: #a16207;
+  --bbb-color-warning-subtle: #fefce8;
+  --bbb-color-danger: #cf2626;
+  --bbb-color-danger-hover: #b91c1c;
+  --bbb-color-danger-pressed: #991b1b;
+  --bbb-color-danger-subtle: #fef2f2;
+  --bbb-color-danger-text: #b91c1c; /* error text on pale surfaces; danger itself is for fills, edges and icons */
+  --bbb-color-scrim: rgb(0 0 0 / 30%);
+  --bbb-color-transparent: transparent;
+
+  /* Priority: user data, not brand. 1 = most urgent, 4 = none. */
+  --bbb-color-priority-1: #d8393c;
+  --bbb-color-priority-2: #e07a1f;
+  --bbb-color-priority-3: #3f7bd9;
+  --bbb-color-priority-4: #9a9caf;
+  --bbb-color-transparent: transparent;
+
+  /* Type: Onest for interface text, Parkinsans for headings, Martian Mono for code. */
+  --bbb-font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --bbb-font-mono: 'Martian Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --bbb-font-serif: Georgia, 'Times New Roman', serif;
+  --bbb-font-heading: 'Parkinsans', var(--bbb-font-sans);
+  --bbb-font-wordmark: 'Parkinsans', var(--bbb-font-sans);
+  --bbb-font-size-xs: 0.75rem;
+  --bbb-font-size-sm: 0.8125rem;
+  --bbb-font-size-md: 0.875rem;
+  --bbb-font-size-base: 0.9375rem;
+  --bbb-font-size-lg: 1.0625rem;
+  --bbb-font-size-xl: 1.5rem;
+  --bbb-font-size-title: clamp(2.25rem, 4vw, 2.875rem);
+  --bbb-font-size-specimen: 4.5rem;
+  --bbb-font-weight-regular: 400;
+  --bbb-font-weight-medium: 500;
+  --bbb-font-weight-semibold: 600;
+  --bbb-font-weight-bold: 650;
+  --bbb-line-height-tight: 1.1;
+  --bbb-line-height-label: 1.3;
+  --bbb-line-height-body: 1.5;
+  --bbb-letter-spacing-tight: -0.03em;
+  --bbb-letter-spacing-body: 0;
+  --bbb-letter-spacing-label: 0.06em;
+
+  --bbb-space-0: 0;
+  --bbb-space-half: 0.125rem;
+  --bbb-space-1: 0.25rem;
+  --bbb-space-2: 0.5rem;
+  --bbb-space-3: 0.75rem;
+  --bbb-space-4: 1rem;
+  --bbb-space-5: 1.25rem;
+  --bbb-space-6: 1.5rem;
+  --bbb-space-8: 2rem;
+  --bbb-space-10: 2.5rem;
+  --bbb-space-12: 3rem;
+  --bbb-space-16: 4rem;
+  --bbb-space-20: 5rem;
+
+  /* Soft geometry: generous, consistent rounding. */
+  --bbb-radius-sm: 0.625rem;
+  --bbb-radius-md: 0.875rem;
+  --bbb-radius-lg: 1.125rem;
+  --bbb-radius-xl: 1.5rem;
+  --bbb-radius-full: 999px;
+  --bbb-border-width: 1px;
+  --bbb-focus-width: 2px;
+  --bbb-focus-offset: 2px;
+
+  /* Elevation: hairline ring + soft, low-opacity shadow. */
+  --bbb-shadow-sm: 0 1px 2px rgb(0 0 0 / 6%);
+  --bbb-shadow-card: 0 1px 2px rgb(0 0 0 / 6%), 0 0 0 var(--bbb-border-width) var(--bbb-color-border);
+  --bbb-shadow-float:
+    0 0 0 var(--bbb-border-width) var(--bbb-color-border),
+    0 4px 16px -6px rgb(0 0 0 / 25%);
+  --bbb-shadow-raised:
+    0 2px 4px rgb(0 0 0 / 5%),
+    0 20px 50px -20px rgb(0 0 0 / 30%);
+  --bbb-shadow-control: 0 1px 2px rgb(0 0 0 / 10%), 0 0 0 var(--bbb-border-width) rgb(0 0 0 / 6%);
+  --bbb-shadow-primary: 0 4px 14px -6px color-mix(in srgb, var(--bbb-color-accent) 45%, transparent);
+  --bbb-shadow-field: 0 1px 2px rgb(0 0 0 / 4%);
+  /* Focus: the control's edge turns --bbb-color-focus, wrapped in a soft halo. */
+  --bbb-shadow-focus: 0 0 0 3px var(--bbb-color-focus-halo);
+  --bbb-shadow-danger: 0 0 0 3px var(--bbb-color-danger-halo);
+  --bbb-duration-fast: 150ms;
+  --bbb-duration-medium: 240ms;
+  --bbb-duration-spin: 800ms;
+  --bbb-duration-skeleton: 1.6s;
+  --bbb-duration-instant: 0ms;
+  --bbb-easing-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  --bbb-easing-spring: cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  --bbb-opacity-disabled: 0.45;
+  --bbb-opacity-visible: 1;
+  --bbb-opacity-hidden: 0;
+  --bbb-press-offset: 1px;
+  --bbb-backdrop-blur: 20px;
+
+  --bbb-button-radius: var(--bbb-radius-sm);
+  --bbb-field-radius: var(--bbb-radius-md);
+  --bbb-search-radius: var(--bbb-radius-full);
+  --bbb-slider-track-height: 0.375rem;
+  --bbb-code-letter-spacing: 0.3em;
+  --bbb-search-results-height: 22rem;
+  /* Split pane percentages; pointer positions remain measured runtime geometry. */
+  --bbb-split-default: 40;
+  --bbb-split-min: 20;
+  --bbb-split-max: 80;
+  --bbb-split-step: 5;
+  --bbb-media-preview-height: 28rem;
+  --bbb-column-min-width: 8rem;
+  --bbb-column-max-width: 32rem;
+  --bbb-column-default-width: 14rem;
+  --bbb-column-resize-step: 1rem;
+  --bbb-slider-thumb-size: 1.375rem;
+  --bbb-slider-drag-scale: 1.1;
+  --bbb-slider-shadow-hover: 0 2px 6px rgb(0 0 0 / 18%), 0 0 0 var(--bbb-border-width) var(--bbb-color-border);
+  --bbb-slider-shadow-drag: 0 6px 14px rgb(0 0 0 / 24%), 0 0 0 var(--bbb-border-width) var(--bbb-color-border);
+  --bbb-calendar-cell-size: 2.375rem;
+  --bbb-motion-distance: var(--bbb-space-6);
+
+  --bbb-control-height: 2.5rem;
+  --bbb-control-height-sm: 2rem;
+  --bbb-field-height: 3.25rem;
+  --bbb-field-value-height: 1.5rem;
+  --bbb-avatar-size-sm: var(--bbb-space-8);
+  --bbb-avatar-size-md: var(--bbb-space-10);
+  --bbb-avatar-size-lg: var(--bbb-space-12);
+  --bbb-list-row-height: 3.75rem;
+  --bbb-list-row-content-width: 12rem;
+  --bbb-empty-state-width: 24rem;
+  --bbb-table-min-width: 32rem;
+  --bbb-table-primary-width: 12rem;
+  --bbb-table-row-height: 3.25rem;
+  --bbb-spinner-size: 1rem;
+  --bbb-switch-width: 2.625rem;
+  --bbb-switch-height: 1.5rem;
+  --bbb-switch-thumb-size: 1.125rem;
+  --bbb-switch-inset: 0.1875rem;
+  --bbb-icon-size: 1.125rem;
+  --bbb-icon-stroke: 1.9;
+  --bbb-indicator-size: 0.375rem;
+  --bbb-brand-size: 2rem;
+  --bbb-brand-dot-size: 1.25em;
+  --bbb-sidebar-nest-indent: var(--bbb-space-4);
+  /* Navigation rows are denser than buttons: a calm, scannable list. */
+  --bbb-nav-item-height: 2rem;
+  --bbb-nav-item-gap: 0.625rem;
+  --bbb-nav-font-size: 0.84375rem;
+  --bbb-sidebar-width: 16rem;
+  --bbb-sidebar-rail-width: 4.5rem;
+  --bbb-sidebar-content-width: calc(var(--bbb-sidebar-width) - var(--bbb-space-6) - var(--bbb-border-width));
+  --bbb-sidebar-icon-inset: calc((var(--bbb-sidebar-rail-width) - var(--bbb-space-6) - var(--bbb-border-width) - var(--bbb-icon-size)) / 2);
+  --bbb-topbar-height: 3.5rem;
+  --bbb-content-width: 80rem;
+  --bbb-readable-width: 48rem;
+  --bbb-inspector-width: 26rem;
+  --bbb-app-shell-gap: var(--bbb-space-2);
+  --bbb-page-gutter: clamp(1.25rem, 3.5vw, 2.5rem);
+  --bbb-spinner-turn: 1turn;
+  --bbb-layer-sticky: 10;
+  --bbb-layer-skip-link: 20;
+  --bbb-layer-overlay: 30;
+  --bbb-layer-toast: 40;
+  /* Choices: squircle checkboxes, round radios. */
+  --bbb-choice-size: 1.25rem;
+  --bbb-choice-radius: 0.4375rem;
+  --bbb-choice-mark-scale: 0.6;
+  --bbb-choice-press-scale: 0.92;
+  --bbb-radio-dot-size: 0.5rem;
+  --bbb-textarea-height: 5rem;
+  --bbb-overlay-width: 20rem;
+  --bbb-menu-min-width: 12rem;
+  --bbb-navigation-panel-max-height: min(30rem, 60dvh);
+  --bbb-dialog-width: 30rem;
+  --bbb-command-palette-width: 40rem;
+  --bbb-command-palette-search-height: 3rem;
+  --bbb-command-palette-row-height: 2.75rem;
+  --bbb-command-palette-results-min: 16rem;
+  --bbb-command-palette-results-max: min(26rem, 50dvh);
+  --bbb-sheet-width: 26rem;
+  --bbb-page-header-copy-width: 16rem;
+  --bbb-tooltip-width: 16rem;
+  --bbb-progress-height: 0.375rem;
+  --bbb-skeleton-line-height: 0.75rem;
+  --bbb-skeleton-title-height: 1.25rem;
+  --bbb-skeleton-avatar-size: 3rem;
+  --bbb-skeleton-short-width: 60%;
+  --bbb-half-turn: 180deg;
+  --bbb-progress-indeterminate-width: 33%;
+  /* ------------------------------------------------------------------ site */
+  /* Composition tokens for the BBB site, Gallery and landing patterns.
+     Components never use these; copied component bundles can drop them. */
+  --bbb-landing-title: clamp(2.75rem, 7cqi, 6.5rem);
+  --bbb-landing-display: clamp(3.5rem, 11cqi, 10rem);
+  --bbb-landing-section-title: clamp(2rem, 4cqi, 3.5rem);
+  --bbb-landing-intro: clamp(1.125rem, 2cqi, 1.5rem);
+  --bbb-landing-line-height: 0.98;
+  --bbb-landing-measure: 38rem;
+  --bbb-landing-gutter: clamp(var(--bbb-space-2), 4cqi, var(--bbb-space-12));
+  --bbb-landing-section-space: clamp(3rem, 8cqi, 6rem);
+  --bbb-landing-duration: 640ms;
+  --bbb-landing-stagger: 90ms;
+  --bbb-landing-travel: var(--bbb-space-6);
+  --bbb-landing-tilt: 5deg;
+  --bbb-landing-perspective: 60rem;
+  --bbb-landing-sticky-offset: 6rem;
+  --bbb-landing-story-height: 20rem;
+  --bbb-landing-image-width: 26rem;
+  --bbb-landing-swatch-size: 2rem;
+  /* Illustrated scenes follow the brand swatches. */
+  --bbb-art-paper: var(--bbb-brand-paper);
+  --bbb-art-rust: var(--bbb-brand-accent);
+  --bbb-art-green: var(--bbb-brand-support);
+  --bbb-art-blue: var(--bbb-brand-support);
+  --bbb-art-sun: var(--bbb-brand-tint);
+  --bbb-art-ink: var(--bbb-brand-ink);
+  --bbb-collection-preview-width: 64rem;
+  --bbb-elevation-preview-height: 4.5rem;
+  --bbb-elevation-preview-width: 7rem;
+  --bbb-form-preview-width: 44rem;
+  --bbb-foundation-preview-height: 12rem;
+  --bbb-guide-content-width: 46rem;
+  --bbb-guide-nav-width: 14rem;
+  --bbb-pattern-width: 40rem;
+  --bbb-preview-control-width: 20rem;
+  --bbb-preview-height: 13.5rem;
+  --bbb-principle-icon-size: 2.25rem;
+  --bbb-search-width: 16rem;
+  --bbb-shell-header-height: calc(var(--bbb-control-height) + var(--bbb-space-6) + var(--bbb-border-width));
+  --bbb-space-preview-scale: 2.5;
+  --bbb-swatch-height: 4.25rem;
+  --bbb-workspace-preview-height: 36rem;
+}
+
+/* Built-in preset: Soft (periwinkle accent, cool mist chrome). The default above is neutral. */
+[data-bbb-brand='soft'] {
+  --bbb-brand-ink: #1f2030;
+  --bbb-brand-accent: #555de3;
+  --bbb-brand-support: #007785;
+  --bbb-brand-tint: #e9e9fc;
+  --bbb-brand-paper: #edeffc;
+  --bbb-color-canvas: #f9faff;
+  --bbb-color-surface-muted: #eeeffa;
+  --bbb-color-text-secondary: #545669;
+  --bbb-color-text-muted: #606273;
+  --bbb-color-border: #e0e2ee;
+  --bbb-color-field-surface: #f0f1fb;
+  --bbb-color-field-hover-surface: #e8eaf7;
+  --bbb-color-accent-hover: #464ace;
+  --bbb-color-accent-pressed: #393baf;
+  --bbb-color-accent-text: #464ace;
+  --bbb-color-accent-subtle: #e5e9ff;
+  --bbb-color-accent-subtle-hover: #d9deff;
+}
+
+/* Dark mode redefines complete families; semantic aliases resolve at each scope. */
+[data-bbb-mode='dark'] {
+  color-scheme: dark;
+  --bbb-brand-ink: #fafafa;
+  --bbb-brand-accent: #fafafa;
+  --bbb-brand-support: #60a5fa;
+  --bbb-brand-tint: #27272a;
+  --bbb-brand-paper: #09090b;
+  --bbb-color-canvas: #111113;
+  --bbb-color-surface: #18181b;
+  --bbb-color-surface-muted: #27272a;
+  --bbb-color-surface-inset: #141416;
+  --bbb-color-surface-glass: rgb(17 17 19 / 92%);
+  --bbb-color-thumb: #3f3f46;
+  --bbb-color-skeleton: #27272a;
+  --bbb-color-skeleton-highlight: rgb(255 255 255 / 7%);
+  --bbb-color-text-secondary: #d4d4d8;
+  --bbb-color-text-muted: #a1a1aa;
+  --bbb-color-border: #27272a;
+  --bbb-color-border-strong: #71717a;
+  --bbb-color-field-surface: #1f1f23;
+  --bbb-color-field-hover-surface: #27272a;
+  --bbb-color-field-hover-border: #52525b;
+  --bbb-color-field-outline: #3f3f46;
+  --bbb-color-field-outline-hover: #71717a;
+  --bbb-color-accent-hover: #e4e4e7;
+  --bbb-color-accent-pressed: #d4d4d8;
+  --bbb-color-accent-subtle: #27272a;
+  --bbb-color-accent-subtle-hover: #3f3f46;
+  --bbb-color-on-accent: #18181b;
+  --bbb-color-supporting-hover: #93c5fd;
+  --bbb-color-supporting-pressed: #bfdbfe;
+  --bbb-color-supporting-subtle: #172554;
+  --bbb-color-supporting-subtle-hover: #1e3a8a;
+  --bbb-color-success: #4ade80;
+  --bbb-color-success-subtle: #052e16;
+  --bbb-color-warning: #facc15;
+  --bbb-color-warning-subtle: #422006;
+  --bbb-color-danger: #f87171;
+  --bbb-color-danger-hover: #fca5a5;
+  --bbb-color-danger-pressed: #fecaca;
+  --bbb-color-danger-subtle: #450a0a;
+  --bbb-color-danger-text: #f87171;
+  --bbb-color-on-danger: #1a0505;
+  --bbb-color-scrim: rgb(0 0 0 / 60%);
+  --bbb-color-priority-1: #f58a8b;
+  --bbb-color-priority-2: #f2a85e;
+  --bbb-color-priority-3: #82adf2;
+  --bbb-color-priority-4: #74768a;
+  --bbb-shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --bbb-shadow-card: 0 1px 2px rgb(0 0 0 / 30%), 0 0 0 var(--bbb-border-width) var(--bbb-color-border);
+  --bbb-shadow-float: 0 0 0 var(--bbb-border-width) var(--bbb-color-border), 0 6px 20px -8px rgb(0 0 0 / 60%);
+  --bbb-shadow-raised: 0 20px 50px -20px rgb(0 0 0 / 70%);
+  --bbb-shadow-control: 0 1px 3px rgb(0 0 0 / 35%), 0 0 0 var(--bbb-border-width) rgb(255 255 255 / 6%);
+  --bbb-shadow-field: 0 1px 2px rgb(0 0 0 / 20%);
+  --bbb-color-focus-halo: color-mix(in srgb, var(--bbb-color-focus) 28%, transparent);
+  --bbb-color-danger-halo: color-mix(in srgb, var(--bbb-color-danger) 24%, transparent);
+  --bbb-slider-shadow-hover: 0 2px 6px rgb(0 0 0 / 40%);
+  --bbb-slider-shadow-drag: 0 6px 14px rgb(0 0 0 / 50%);
+}
+[data-bbb-brand='soft'][data-bbb-mode='dark'] {
+  --bbb-brand-ink: #edeef4;
+  --bbb-brand-accent: #97a1ff;
+  --bbb-brand-support: #76c7d0;
+  --bbb-brand-tint: #262738;
+  --bbb-brand-paper: #12131c;
+  --bbb-color-canvas: #181922;
+  --bbb-color-surface: #1f202b;
+  --bbb-color-text-secondary: #bbbdcb;
+  --bbb-color-text-muted: #a2a3b1;
+  --bbb-color-field-hover-surface: #2b2c39;
+  --bbb-color-surface-muted: #272834;
+  --bbb-color-border: #2e2f3b;
+  --bbb-color-field-surface: #24252f;
+  --bbb-color-accent-hover: #acb6ff;
+  --bbb-color-accent-pressed: #c3ccff;
+  --bbb-color-accent-text: #acb6ff;
+  --bbb-color-accent-subtle: #2b2e56;
+  --bbb-color-accent-subtle-hover: #353a6b;
+  --bbb-color-on-accent: #121428;
+}
+[data-bbb-mode='light'] { color-scheme: light; }
+[data-bbb-density='compact'] {
+  --bbb-nav-item-height: 1.875rem;
+  --bbb-control-height: 2.125rem;
+  --bbb-control-height-sm: 1.875rem;
+  --bbb-field-height: 3rem;
+  --bbb-list-row-height: 3.25rem;
+  --bbb-table-row-height: 2.75rem;
+}
+@media (pointer: coarse) {
+  :root, [data-bbb-theme], [data-bbb-density='compact'] { --bbb-nav-item-height: 2.75rem; }
+  [data-bbb-density='compact'] {
+    --bbb-control-height: 2.75rem;
+    --bbb-control-height-sm: 2.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root, [data-bbb-theme] {
+    --bbb-duration-fast: 0ms !important;
+    --bbb-duration-medium: 0ms !important;
+  }
+}

@@ -12,6 +12,7 @@ Choose the public Python interface that owns the state you need to change or ins
 | Prompt creation/rendering | `from prompt_manager import Manager` | [Render a prompt](../examples/render-prompt.md) |
 | Skill library/project connection | `from skill_manager import Manager` | [Connect a skill](../examples/connect-skill.md) |
 | MCP definition/resolution | `from mcp_manager import Manager` | [Resolve an MCP definition](../examples/resolve-mcp.md) |
+| Work tracking and verification | `from work_manager import open_work_manager` | [Release dependency example](../../work-manager/docs/examples/release-check.md) |
 
 `ConversationClient` and `conversation_manager.Client` name the same implementation. The different managers' `Manager` classes are independent APIs; alias imports when composing them in one application.
 

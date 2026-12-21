@@ -1,0 +1,10 @@
+/* Labels */
+.swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+  border: 1px solid rgb(0 0 0 / 0.15);
+}

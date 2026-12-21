@@ -14,7 +14,7 @@ curl -fsSL https://installer.aixand.org/manager/prompt | sh
 curl -fsSL https://installer.aixand.org/manager/skill | sh
 ```
 
-Each command installs one manager. The all-five `/manager` collection route is reserved and unavailable. The beta supports Linux x64/ARM64 with glibc, macOS Apple Silicon, and Windows x64. Prompt, Skill, and MCP also support Intel Macs; Agent and Conversation do not yet provide Intel Mac archives. Check the release qualification reports for minimum OS versions.
+Each command installs one manager. The `/manager` collection route is reserved and unavailable. The beta supports Linux x64/ARM64 with glibc, macOS Apple Silicon, and Windows x64. Prompt, Skill, and MCP also support Intel Macs; Agent and Conversation do not yet provide Intel Mac archives. Check the release qualification reports for minimum OS versions.
 
 On Windows, choose the manager in the URL, review the script, and run it:
 
@@ -27,6 +27,9 @@ Get-Content .\install-manager.ps1
 The bootstrap asks for confirmation and obtains its checksum-verified helper interpreter over the network. Installation preserves existing manager data. Provider executables, authentication, and runtime services are separate. Add `~/.local/bin` to PATH on Linux/macOS if necessary; open a new terminal on Windows after command registration.
 
 See the [release installation guide](../release-installation.md) for script review, pinned versions, archive downloads, custom stores, updates, and removal. Python API consumers install their dependencies into their own application environment; hosted commands do not expose a shared Python environment.
+
+For Work Manager, follow the [source or native build instructions](../../work-manager/docs/development.md).
+Its SQLite database is independent of the hosted beta managers.
 
 ## Set up the complete suite
 
@@ -41,6 +44,7 @@ prompt-manager --help
 skill-manager --help
 mcp-manager --help
 conversation-manager --help
+work-manager --help
 ```
 
 Normal development consumes published dependencies selected by the checked-in locks. Package-local `./dev.sh develop --local` explicitly selects sibling sources. See [package development](../DEVELOPMENT.md) for prerequisites and PowerShell commands. Continue with the [offline quickstart](quickstart.md).

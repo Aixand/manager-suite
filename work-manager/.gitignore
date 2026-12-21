@@ -1,0 +1,12 @@
+.venv/
+.hypothesis/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.egg-info/
+build/
+dist/
+/work-manager.db*
+
+# Local drafts, task notes and validation output
+/.work/

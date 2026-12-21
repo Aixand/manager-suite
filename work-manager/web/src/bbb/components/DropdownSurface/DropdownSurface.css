@@ -1,0 +1,68 @@
+.bbb-dropdown-surface {
+  transform-origin: var(--trigger-anchor-point);
+}
+.bbb-dropdown-surface[data-entering] {
+  animation: bbb-dropdown-enter var(--bbb-duration-fast) var(--bbb-easing-standard);
+}
+.bbb-dropdown-surface[data-exiting] {
+  animation: bbb-dropdown-enter var(--bbb-duration-fast) var(--bbb-easing-standard) reverse;
+}
+@keyframes bbb-dropdown-enter {
+  from {
+    opacity: var(--bbb-opacity-hidden);
+    transform: translateY(calc(-1 * var(--bbb-space-1)));
+  }
+  to {
+    opacity: var(--bbb-opacity-visible);
+    transform: translateY(0);
+  }
+}
+.bbb-option-list {
+  padding: var(--bbb-space-1);
+  outline: none;
+}
+.bbb-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bbb-space-4);
+  min-height: var(--bbb-control-height);
+  padding: var(--bbb-space-2) var(--bbb-space-3);
+  border-radius: var(--bbb-radius-sm);
+  font-size: var(--bbb-font-size-md);
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--bbb-duration-fast) var(--bbb-easing-standard);
+}
+.bbb-option:is([data-focused], [data-hovered]) {
+  background: var(--bbb-color-accent-subtle);
+  color: var(--bbb-color-accent);
+}
+/* Keyboard focus: the highlight fill plus a fine ring, not a heavy box. */
+.bbb-option[data-focus-visible] {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--bbb-border-width) var(--bbb-color-focus);
+}
+/* Link items (href) look like every other option. */
+a.bbb-option,
+a.bbb-option :is(span, [slot]) {
+  color: inherit;
+  text-decoration: none;
+}
+a.bbb-option .bbb-option__description { color: var(--bbb-color-text-secondary); }
+.bbb-option[data-selected] {
+  color: var(--bbb-color-accent-text);
+}
+.bbb-option[data-disabled] {
+  color: var(--bbb-color-text-muted);
+  opacity: var(--bbb-opacity-disabled);
+  cursor: not-allowed;
+}
+.bbb-option-list__empty {
+  display: block;
+  padding: var(--bbb-space-4);
+  color: var(--bbb-color-text-secondary);
+  font-size: var(--bbb-font-size-sm);
+}
+.bbb-option__content { display: flex; align-items: center; gap: var(--bbb-space-3); min-width: 0; }
+.bbb-option__description { display: block; font-size: var(--bbb-font-size-xs); color: var(--bbb-color-text-secondary); }

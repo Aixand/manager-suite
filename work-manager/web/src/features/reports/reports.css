@@ -1,0 +1,23 @@
+/* ---------------------------------------------------------------- Reports */
+
+.report-body {
+  margin: 0;
+  padding: var(--bbb-space-4);
+  max-height: 60vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: var(--bbb-border-width) solid var(--bbb-color-border);
+  border-radius: var(--bbb-radius-lg);
+  background: var(--bbb-color-surface-muted);
+  font-family: var(--bbb-font-mono);
+  font-size: var(--bbb-font-size-sm);
+  line-height: var(--bbb-line-height-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

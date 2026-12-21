@@ -1,0 +1,306 @@
+/*
+ * Field styles. One surface, four treatments, one set of states.
+ *
+ *   outlined (default) · forms, dialogs, settings: white, soft edge
+ *   filled             · short prominent forms (sign-in, checkout): floating inset label
+ *   subtle             · filters, toolbars, side panels: muted fill, no edge
+ *   plain              · inline editing (titles, cells): no chrome until hover/focus
+ *
+ * Shared states: hover darkens the edge, focus = focus-colored edge + soft halo,
+ * invalid = danger edge + halo (label stays neutral), disabled = muted, read-only = faint fill.
+ */
+.bbb-field {
+  position: relative;
+  display: grid;
+  /* Never let a stretched grid cell grow the input itself (e.g. beside a field with a hint). */
+  align-content: start;
+  gap: calc(var(--bbb-space-1) + var(--bbb-space-half));
+  min-width: 0;
+}
+.bbb-field > .bbb-visually-hidden {
+  inset-inline-start: 0;
+  top: 0;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- surface */
+
+.bbb-field__surface {
+  --bbb-field-current-radius: var(--bbb-radius-sm);
+  --bbb-field-stroke: var(--bbb-color-field-outline);
+  --bbb-field-fill: var(--bbb-color-surface);
+  --bbb-field-ring: var(--bbb-shadow-field);
+  position: relative;
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-width: 0;
+  min-height: var(--bbb-control-height);
+  padding: var(--bbb-space-1) var(--bbb-space-3);
+  border: var(--bbb-border-width) solid var(--bbb-field-stroke);
+  border-radius: var(--bbb-field-current-radius);
+  background: var(--bbb-field-fill);
+  box-shadow: var(--bbb-field-ring);
+  outline: none;
+  cursor: text;
+  transition:
+    border-color var(--bbb-duration-fast) var(--bbb-easing-standard),
+    box-shadow var(--bbb-duration-fast) var(--bbb-easing-standard),
+    background-color var(--bbb-duration-fast) var(--bbb-easing-standard);
+}
+
+/* Outlined (default): white surface, soft edge, darker on hover. */
+.bbb-field__surface[data-variant='outlined']:where(:hover:not(:has(:disabled))) {
+  --bbb-field-stroke: var(--bbb-color-field-outline-hover);
+}
+
+/* Filled: floating inset label on a very light fill; lifts to white on focus. */
+.bbb-field__surface[data-variant='filled'] {
+  --bbb-field-current-radius: var(--bbb-radius-md);
+  --bbb-field-stroke: var(--bbb-color-border);
+  --bbb-field-fill: color-mix(in srgb, var(--bbb-color-field-surface) 55%, var(--bbb-color-surface));
+  --bbb-field-ring: none;
+  min-height: var(--bbb-field-height);
+  padding: var(--bbb-space-2) var(--bbb-space-3);
+}
+.bbb-field__surface[data-variant='filled']:where(:hover:not(:has(:disabled))) {
+  --bbb-field-stroke: var(--bbb-color-field-outline);
+}
+
+/* Subtle: muted fill, no edge; turns white on focus. */
+.bbb-field__surface[data-variant='subtle'] {
+  --bbb-field-stroke: var(--bbb-color-transparent);
+  --bbb-field-fill: var(--bbb-color-field-surface);
+  --bbb-field-ring: none;
+}
+.bbb-field__surface[data-variant='subtle']:where(:hover:not(:has(:disabled))) {
+  --bbb-field-fill: var(--bbb-color-field-hover-surface);
+}
+
+/* Plain: no chrome at rest, a hover fill so it is discoverable. */
+.bbb-field__surface[data-variant='plain'] {
+  --bbb-field-stroke: var(--bbb-color-transparent);
+  --bbb-field-fill: var(--bbb-color-transparent);
+  --bbb-field-ring: none;
+  padding-inline: var(--bbb-space-2);
+}
+.bbb-field__surface[data-variant='plain']:where(:hover:not(:has(:disabled))) {
+  --bbb-field-fill: color-mix(in srgb, var(--bbb-color-text) 4%, transparent);
+}
+
+/* Focus (all styles): focus-colored edge + soft halo, white surface. */
+.bbb-field__surface:focus-within,
+.bbb-field__surface:has([aria-expanded='true']) {
+  --bbb-field-stroke: var(--bbb-color-focus);
+  --bbb-field-fill: var(--bbb-color-surface);
+  --bbb-field-ring: var(--bbb-shadow-focus);
+}
+.bbb-field__surface[data-variant='filled']:focus-within,
+.bbb-field__surface[data-variant='filled']:has([aria-expanded='true']) {
+  --bbb-field-ring: var(--bbb-shadow-focus), var(--bbb-shadow-sm);
+}
+
+/* Invalid: danger edge (+ halo while focused). The label stays neutral. */
+.bbb-field__surface[data-invalid='true'],
+.bbb-field__surface:has(:is(input, textarea, select)[aria-invalid='true'], :user-invalid),
+.bbb-select[data-invalid] .bbb-field__surface,
+.bbb-combobox[data-invalid] .bbb-field__surface {
+  --bbb-field-stroke: var(--bbb-color-danger);
+}
+.bbb-field__surface:is([data-invalid='true'], :has(:is(input, textarea, select)[aria-invalid='true'], :user-invalid)):focus-within,
+.bbb-select[data-invalid] .bbb-field__surface:focus-within,
+.bbb-combobox[data-invalid] .bbb-field__surface:focus-within {
+  --bbb-field-ring: var(--bbb-shadow-danger);
+}
+/* Plain fields mark errors with an underline rather than a sudden box. */
+.bbb-field__surface[data-variant='plain']:is([data-invalid='true'], :has(:is(input, textarea, select)[aria-invalid='true'], :user-invalid)):not(:focus-within) {
+  --bbb-field-stroke: var(--bbb-color-transparent);
+  --bbb-field-ring: inset 0 -2px 0 var(--bbb-color-danger);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* Disabled: muted fill, dimmed text, no edge or halo. */
+.bbb-field__surface:has(input:disabled, textarea:disabled, select:disabled, .bbb-select__trigger:disabled) {
+  --bbb-field-stroke: var(--bbb-color-transparent);
+  --bbb-field-fill: var(--bbb-color-surface-muted);
+  --bbb-field-ring: none;
+  color: var(--bbb-color-text-muted);
+  cursor: not-allowed;
+}
+.bbb-field__surface[data-variant='plain']:has(input:disabled, textarea:disabled, select:disabled) {
+  --bbb-field-fill: var(--bbb-color-transparent);
+}
+.bbb-field__surface:has(input:disabled, textarea:disabled, select:disabled, .bbb-select__trigger:disabled) :is(.bbb-input, .bbb-field__control) {
+  color: var(--bbb-color-text-muted);
+}
+
+/* Read-only: readable text on a faint fill, clearly not editable. It stays focusable
+   (keyboard and screen-reader users can reach, read and copy the value, unlike disabled)
+   but focus shows a neutral ring, never the editing treatment. */
+.bbb-field__surface:has(input[readonly], textarea[readonly]) {
+  --bbb-field-stroke: var(--bbb-color-transparent);
+  --bbb-field-fill: var(--bbb-color-surface-inset);
+  --bbb-field-ring: inset 0 0 0 var(--bbb-border-width) var(--bbb-color-border);
+  cursor: default;
+}
+.bbb-field__surface:has(input[readonly], textarea[readonly]) :is(input, textarea) { cursor: default; }
+.bbb-field__surface:has(input[readonly], textarea[readonly]):focus-within {
+  --bbb-field-ring: 0 0 0 var(--bbb-focus-width) var(--bbb-color-border-strong);
+}
+.bbb-field__surface[data-variant='plain']:has(input[readonly], textarea[readonly]):not(:focus-within) {
+  --bbb-field-fill: var(--bbb-color-transparent);
+  --bbb-field-ring: none;
+}
+.bbb-field__surface:has(input[readonly], textarea[readonly]):focus-within > .bbb-field__label {
+  color: var(--bbb-color-text-muted);
+}
+
+/* Hidden labels: single-line height whatever the style. */
+.bbb-field__surface:has(> .bbb-visually-hidden) {
+  min-height: var(--bbb-control-height);
+  padding-block: var(--bbb-space-1);
+}
+
+/* ----------------------------------------------------------------- labels */
+
+/* Labels above the surface (outlined, subtle, plain, and standalone groups). */
+.bbb-field__label {
+  font-size: var(--bbb-font-size-sm);
+  font-weight: var(--bbb-font-weight-medium);
+  line-height: var(--bbb-line-height-label);
+  color: var(--bbb-color-text);
+  overflow-wrap: anywhere;
+}
+/* Filled: the label floats inside, small and quiet. */
+.bbb-field__surface > .bbb-field__label {
+  color: var(--bbb-color-text-muted);
+  font-size: var(--bbb-font-size-xs);
+  font-weight: var(--bbb-font-weight-medium);
+  cursor: inherit;
+}
+.bbb-field__surface:focus-within > .bbb-field__label {
+  color: var(--bbb-color-text-secondary);
+}
+
+/* --------------------------------------------------------------- messages */
+
+.bbb-field__message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bbb-space-1);
+  margin: 0;
+  color: var(--bbb-color-text-muted);
+  font-size: var(--bbb-font-size-xs);
+  line-height: var(--bbb-line-height-label);
+}
+.bbb-field:has(> .bbb-field__surface[data-variant='filled']) > .bbb-field__message {
+  padding-inline: var(--bbb-space-3);
+}
+.bbb-field__message--error {
+  color: var(--bbb-color-danger);
+}
+/* A small alert mark: errors never rely on colour alone. */
+.bbb-field__message--error::before {
+  content: '';
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-top: 0.0625rem;
+  background: currentColor;
+  -webkit-mask: var(--bbb-field-error-icon) center / contain no-repeat;
+  mask: var(--bbb-field-error-icon) center / contain no-repeat;
+}
+.bbb-field__message--error:empty::before { content: none; }
+.bbb-field {
+  --bbb-field-error-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------- controls */
+
+.bbb-field .bbb-input,
+.bbb-field__control {
+  min-width: 0;
+  min-height: var(--bbb-field-value-height);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  color: var(--bbb-color-text);
+  background: var(--bbb-color-transparent);
+  box-shadow: none;
+  outline: none;
+}
+/* Triggers that are Buttons (Select) keep the field's look, not the button's hover. */
+.bbb-field .bbb-input.bbb-button:is(:hover, [data-hovered], [data-pressed]):not(:disabled) {
+  background: var(--bbb-color-transparent);
+  box-shadow: none;
+}
+.bbb-field .bbb-input {
+  width: 100%;
+  font: inherit;
+  font-size: var(--bbb-font-size-md);
+  line-height: var(--bbb-line-height-body);
+}
+.bbb-field__surface[data-variant='filled'] .bbb-input {
+  font-size: var(--bbb-font-size-base);
+}
+.bbb-field .bbb-input:is(:focus, [data-focus-visible]) {
+  outline: none;
+}
+.bbb-field .bbb-input:disabled {
+  opacity: var(--bbb-opacity-visible);
+  cursor: not-allowed;
+}
+.bbb-field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--bbb-space-2);
+}
+.bbb-input::placeholder {
+  color: var(--bbb-color-text-muted);
+}
+
+/* Inline buttons (steppers, reveal, calendar) sit inside the field's height. */
+.bbb-field__surface:has(> .bbb-field__control > .bbb-button) {
+  padding-block: var(--bbb-space-half);
+  padding-inline-end: var(--bbb-space-1);
+}
+.bbb-field__surface .bbb-field__control > .bbb-button {
+  min-height: calc(var(--bbb-control-height) - var(--bbb-space-2) - var(--bbb-border-width) * 2);
+  padding-block: 0;
+}
+.bbb-field__surface[data-variant='filled']:has(> .bbb-field__control > .bbb-button) {
+  padding-block: var(--bbb-space-2);
+}
+.bbb-field__surface[data-variant='filled'] .bbb-field__control > .bbb-button {
+  min-height: var(--bbb-field-value-height);
+}
+.bbb-field__surface:has(> .bbb-visually-hidden) .bbb-field__control > .bbb-button {
+  min-height: var(--bbb-field-value-height);
+  padding-block: 0;
+}
+.bbb-field__surface .bbb-field__control > .bbb-button[data-focus-visible] {
+  background: var(--bbb-color-accent-subtle);
+  outline: none;
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  /* Must outrank every field style (filled, subtle and plain set their own stroke). */
+  .bbb-field__surface,
+  .bbb-field__surface[data-variant] {
+    --bbb-field-stroke: var(--bbb-color-border-strong);
+  }
+  .bbb-field__surface:focus-within,
+  .bbb-field__surface:has([aria-expanded='true']) {
+    --bbb-field-stroke: var(--bbb-color-focus);
+    outline: var(--bbb-focus-width) solid var(--bbb-field-stroke);
+    outline-offset: calc(-1 * var(--bbb-focus-width));
+  }
+  .bbb-field__surface[data-invalid='true'],
+  .bbb-field__surface:has(:is(input, textarea, select)[aria-invalid='true'], :user-invalid),
+  .bbb-select[data-invalid] .bbb-field__surface,
+  .bbb-combobox[data-invalid] .bbb-field__surface {
+    --bbb-field-stroke: var(--bbb-color-danger);
+  }
+}

@@ -26,9 +26,10 @@ or platform scope. Documentation standard: 0.1.0.
 | MCP Manager | Definitions, preparation, resolution and connectors | [MCP Manager](../mcp-manager/docs/README.md) |
 | Prompt Manager | Owned prompts, composition, snapshots and reconciliation | [Prompt Manager](../prompt-manager/docs/README.md) |
 | Skill Manager | Accepted skill files, exports and project connections | [Skill Manager](../skill-manager/docs/README.md) |
+| Work Manager | Work items, dependencies, decisions, outcomes and history | [Work Manager](../work-manager/docs/README.md) |
 
-The [project site](https://projects.aixand.org/manager-suite/docs/) offers the same
-product categories through its documentation selector.
+The [project site](https://projects.aixand.org/manager-suite/docs/) lists published
+products in its documentation selector.
 
 ## Maintainer and evidence references
 

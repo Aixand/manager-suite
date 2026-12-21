@@ -109,6 +109,17 @@ jobs:
           args=(validate --product "$PRODUCT" --release)
           if [ "$MODE" = installer ]; then args+=(--installer); fi
           python -B scripts/ci_release.py "${args[@]}"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: inputs.product == 'work-manager' || inputs.product == 'manager-suite'
+        with:
+          node-version: '24.21.0'
+          cache: npm
+          cache-dependency-path: manager-suites/work-manager/web/package-lock.json
+      - name: Check the Work Manager browser build
+        if: inputs.mode == 'check' && inputs.product == 'work-manager' && inputs.python == '3.11'
+        run: |
+          npm --prefix work-manager/web ci --no-audit --no-fund
+          npm --prefix work-manager/web run build
       - name: Check, test, build, and consume one package
         if: inputs.mode == 'check'
         run: |
@@ -124,6 +135,12 @@ jobs:
             ${{ runner.temp }}/product-wheels/*.tar.gz
           if-no-files-found: error
           retention-days: 14
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && inputs.mode == 'check' && inputs.product == 'work-manager'
+        with:
+          name: work-manager-evidence-python-${{ inputs.python }}
+          path: ${{ runner.temp }}/work-manager-evidence
+          if-no-files-found: warn
       - name: Validate the release tag
         if: inputs.mode == 'installer' && github.event_name == 'push' && github.ref_type == 'tag'
         run: |

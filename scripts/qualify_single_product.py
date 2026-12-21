@@ -48,6 +48,7 @@ def qualify(artifact, report=None):
                     "SKILL_",
                     "UC_",
                     "UNDERCURRENT_",
+                    "WORK_MANAGER_",
                 )
             )
         }
@@ -151,6 +152,20 @@ def qualify(artifact, report=None):
                 )
             )
             prompt("release", pack, "--version", "1")
+        if selection == "manager-suite/work-manager":
+            consumer(
+                "exec",
+                "--prefix",
+                prefix,
+                "--command",
+                "work-manager",
+                "--",
+                "--database",
+                data / "work.db",
+                "--json",
+                "init",
+            )
+            assert (data / "work.db").is_file()
         retained = {
             p.relative_to(data): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in data.rglob("*")

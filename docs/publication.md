@@ -16,6 +16,7 @@ relationships or recovery.
 | MCP Manager | `mcp-manager/docs/publication.json` |
 | Prompt Manager | `prompt-manager/docs/publication.json` |
 | Skill Manager | `skill-manager/docs/publication.json` |
+| Work Manager | `work-manager/docs/publication.json` |
 
 Keep product docs and examples inside their product route namespace. Preserve
 useful old URLs through reviewed redirects when pages move. Normative references,
@@ -50,6 +51,37 @@ inside prose; link to the executable source or generate a checked excerpt.
 For review before committing, use `--working-tree --output /tmp/manager-doc-preview`.
 That preview has no committed provenance and must not be deployed. Push the
 source revision before public deployment so GitHub source links resolve.
+
+## Publish Work Manager
+
+For the first import, register Work Manager in the site’s
+`src/data/manager-doc-components.ts` alongside the imported pages. The site uses
+this list for both content validation and the documentation selector.
+
+```ts
+{
+  id: 'work-manager',
+  label: 'Work Manager',
+  group: 'Execution',
+  description: 'Manage work, dependencies, decisions and outcomes.',
+  href: '/manager-suite/docs/work-manager/',
+},
+```
+
+From `project-site/`, use the full Manager Suite commit containing the
+[Work Manager manifest](../work-manager/docs/publication.json).
+
+```sh
+npm run docs:sync -- --source ../manager-suites \
+  --repository https://github.com/Aixand/manager-suite \
+  --manifest work-manager/docs/publication.json --revision SOURCE_SHA --output .
+npm run build
+```
+
+Check the selector, search results and the Python download on the
+[release dependency example](../work-manager/docs/examples/release-check.md).
+Keep the site’s selector count and redirect tests aligned with the
+registered components. Work Manager has no previous guide URL to redirect.
 
 ## Connected integration examples
 

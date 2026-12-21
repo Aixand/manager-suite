@@ -1,8 +1,8 @@
 # Product installation
 
 Manager Suite uses revision 2 of the sibling installation-template. Each CLI
-product installs into its own Python environment. The aggregate selects all five;
-it preserves individually installed products when the aggregate is removed.
+product installs into its own Python environment. The aggregate selects all six.
+It preserves individually installed products when the aggregate is removed.
 
 | Product ID | Public commands | Bundled Python API dependencies |
 | --- | --- | --- |
@@ -11,6 +11,7 @@ it preserves individually installed products when the aggregate is removed.
 | manager-suite/skill-manager | skill-manager | Prompt Manager, aixand-lib-filesystem, PyYAML |
 | manager-suite/conversation-manager | conversation-manager | aixand-lib-filesystem, aixand-lib-local-runtime, Agent Manager and native Codex transport dependencies |
 | manager-suite/agent-manager | agent, agent-manager-mcp | aixand-lib-filesystem, aixand-lib-local-runtime, Undercurrent SDK, management MCP dependencies |
+| manager-suite/work-manager | work-manager | CLI, client, server and MCP extras, plus the built browser app |
 
 These are internal library copies in the selected product's environment.
 Installing Agent Manager alone publishes only `agent` and `agent-manager-mcp`.
@@ -32,10 +33,14 @@ Release archives include an `INSTALL.md` guide from their release source revisio
 
 ## Build from source
 
-The five manager sources are included in this repository. No external MCP source
+The six manager sources are included in this repository. No external MCP source
 checkout is required.
 
-Build tools are uv 0.12.7 and Python 3.12.14; Windows also needs Rust 1.98.0 for
+Work Manager and collection builds use Node.js and npm to compile the browser
+app from `work-manager/web/package-lock.json`. CI uses Node.js 24.21.0.
+See [the Work Manager build](../work-manager/docs/development.md#build-a-native-installer).
+
+Build tools are uv 0.12.7 and Python 3.12.14. Windows also needs Rust 1.98.0 for
 the native command shim. The consuming machine needs none of these build tools.
 The shared libraries and `aixand-undercurrent-sdk` come from PyPI as published
 wheels. Installer assembly checks their locked hashes before use.
@@ -47,10 +52,9 @@ uv python install 3.12.14
 python3 -B scripts/build_installers.py --output dist/installers
 ```
 
-Use a fresh output directory. This builds the aggregate, all five individual
-artifacts; verifies installed APIs; exercises
-offline lifecycle and a Python-free bootstrap; then exports checksum-bound
-handoffs. It does not publish or deploy.
+Use a fresh output directory. The build creates the aggregate and six individual
+artifacts, verifies installed APIs, tests the offline installation lifecycle and
+bootstrap, and exports the artifacts with checksums. Publication is separate.
 
 For one product:
 
@@ -77,7 +81,7 @@ export PATH="$HOME/.local/share/aixand/products/bin:$PATH"
 ```
 
 Artifact installation is offline and includes CPython 3.12.14 and all selected
-wheels. The aggregate has five environments and one shared, checksummed runtime
+wheels. The aggregate has six environments and one shared, checksummed runtime
 within its installation store. A different store owns a separate runtime copy.
 No shell profile or user PATH is changed automatically by these developer calls.
 
@@ -98,8 +102,7 @@ The independent hosted routes are live at
 PowerShell counterparts. They deliver verified `0.1.0-beta` archives through
 the same bootstrap and shared ownership model. See
 [the hosted installer guide](release-installation.md#hosted-installer-alternative).
-The all-five `/manager` route remains disabled until a collection is published
-and qualified; it does not run the five individual installers implicitly.
+The `/manager` route remains disabled until a collection is published and qualified.
 
 ## Private application bundles and data
 
@@ -119,6 +122,7 @@ Applications must explicitly pass separate, absolute state/config paths:
 | MCP | `--home`, `MCP_MANAGER_HOME`, or `Manager(home=...)` |
 | Conversation | `--home`, `CONVERSATION_MANAGER_HOME`, or `Client(home=...)` |
 | Agent | `AGENT_MANAGER_HOME`/explicit manager root and provider config |
+| Work | `--database` or `WORK_MANAGER_DATABASE` in the CLI, or `open_work_manager(path)` in Python |
 
 Configure the Undercurrent service home and bridge path explicitly when enabling
 that runtime integration. Bundling the SDK does not start a daemon or select a

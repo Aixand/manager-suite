@@ -55,6 +55,7 @@ FILE_PATTERNS = (
     "opencode.local.jsonc",
 )
 DIRECTORY_NAMES = {
+    ".work",
     ".agent",
     ".agents",
     ".claude",

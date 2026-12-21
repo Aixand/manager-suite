@@ -1,9 +1,9 @@
 # Manager Suite
 
-Five managers for local agent environments, retained
-conversations, and reusable resources. Maintained by Artificial Intelligence
-Advancement Initiative Inc. Each product can be installed independently; the
-collection installs all five.
+Manager Suite brings together six managers for agent environments, retained
+conversations, reusable resources and work tracking. Each product has an
+independent installer. The collection builds all six from this checkout.
+Maintained by Artificial Intelligence Advancement Initiative Inc.
 
 ## Try the beta candidate
 
@@ -12,7 +12,7 @@ Start with the [candidate notes](docs/beta-release-notes.md),
 [hosted and archive installation guide](docs/release-installation.md).
 
 Native releases target Linux x64/ARM64 with glibc, macOS ARM64, and Windows x64.
-Prompt, Skill, and MCP Manager also target Intel Macs. Agent, Conversation, and
+Prompt, Skill, and MCP Manager also target Intel Macs. Agent, Conversation, Work and
 the collection defer Intel Mac installers for this beta. Attached qualification
 reports describe each archive's tested platform and minimum operating system.
 Provider executables, authentication, and runtime services are separate
@@ -26,8 +26,11 @@ integrations. POSIX bootstraps use `sh`, `curl`, `tar`, and `sha256sum` or
 | [MCP Manager](mcp-manager/README.md) | `aixand-mcp-manager` | `mcp-manager` | MCP definitions, preparation jobs, and connector operations |
 | [Prompt Manager](prompt-manager/README.md) | `aixand-prompt-manager` | `prompt-manager` | Owned prompts, composition, publisher reconciliation, and snapshots |
 | [Skill Manager](skill-manager/README.md) | `aixand-skill-manager` | `skill-manager` | Owned skills, publisher reconciliation, validation, and export |
+| [Work Manager](work-manager/README.md) | `aixand-work-manager` | `work-manager` | SQLite workspaces, tasks, decisions, evidence and a browser interface |
 
-All five managers default to `${XDG_DATA_HOME:-~/.local/share}/aixand/manager/<product>`.
+Work Manager uses an explicit SQLite path or `work-manager.db` in the current
+directory. See [Work Manager setup](work-manager/docs/getting-started.md).
+The other five managers default to `${XDG_DATA_HOME:-~/.local/share}/aixand/manager/<product>`.
 `AIXAND_MANAGER_ROOT` relocates the default config and data directories together;
 explicit product and instance paths take precedence. Software installation does
 not move or adopt existing data stores automatically.
@@ -39,7 +42,8 @@ their public APIs without a separate host application.
 
 ## Install a manager
 
-As an alternative to downloading release archives, install one manager on
+For [Work Manager](work-manager/docs/development.md#build-a-native-installer), use the source build or a qualified release archive.
+The hosted beta covers the other five managers. Install one on
 Linux/macOS with the hosted beta installer:
 
 ```sh
@@ -49,7 +53,7 @@ curl -fsSL https://installer.aixand.org/manager/agent | sh
 Replace `agent` with `conversation`, `mcp`, `prompt`, or `skill` for another
 manager. The installer bundles Python and dependencies, asks for confirmation,
 and preserves existing manager data. Provider installation, authentication, and
-runtime services remain separate. The all-five `/manager` collection route is
+runtime services remain separate. The `/manager` collection route is
 reserved and unavailable until a qualified collection release is registered.
 See [installation options](docs/release-installation.md#hosted-installer-alternative)
 for Windows PowerShell, script review, exact versions, and custom software stores.
@@ -80,7 +84,7 @@ Python 3.11; set `UV_PYTHON=3.14` before `develop` to choose that tested minor.
 ./dev.sh test
 ```
 
-Development installs the five managers with
+Development installs the six managers with
 published libraries, Carrier, and the Undercurrent SDK. The checked-in locks and
 [dependency pins](.github/ci/dependencies.json) select exact versions and hashes.
 
@@ -108,8 +112,9 @@ local application features, separate from software publishing.
 [General documentation](docs/README.md) covers shared setup and integration.
 Choose [Agent](agent-manager/docs/README.md),
 [Conversation](conversation-manager/docs/README.md),
-[MCP](mcp-manager/docs/README.md), [Prompt](prompt-manager/docs/README.md), or
-[Skill](skill-manager/docs/README.md) for its architecture, lifecycles and examples.
+[MCP](mcp-manager/docs/README.md), [Prompt](prompt-manager/docs/README.md),
+[Skill](skill-manager/docs/README.md), or [Work](work-manager/docs/README.md)
+for architecture, lifecycles and examples.
 The [project site](https://projects.aixand.org/manager-suite/docs/) has a product
 selector. Source guides own the content; [publication](docs/publication.md)
 explains how to refresh the site from a committed revision.

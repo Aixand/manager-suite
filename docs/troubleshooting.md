@@ -6,7 +6,7 @@ Diagnose setup, stale revisions and uncertain work while preserving existing ide
 
 Activate the environment that installed the selected manager. The root environment and each package-local environment are separate. Verify with `python -c "import sys; print(sys.executable)"`, then run that manager's `--help`.
 
-For package-local setup, pass `--local` only when the declared sibling sources are available. Root development uses the five manager sources with published external dependencies. Check the exact path and package manifest before rerunning [installation](getting-started/installation.md).
+For package-local setup, pass `--local` only when the declared sibling sources are available. Root development uses the six manager sources with published external dependencies. Check the exact path and package manifest before rerunning [installation](getting-started/installation.md).
 
 ## Old resource or server commands fail
 

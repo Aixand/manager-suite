@@ -11,6 +11,7 @@ Find each manager command and the parser that owns its installed options.
 | `mcp-manager` | `mcp-manager --help` | [MCP CLI](../../mcp-manager/src/mcp_manager/interfaces/cli/application.py) |
 | `prompt-manager` | `prompt-manager --help` | [Prompt CLI](../../prompt-manager/src/prompt_manager/interfaces/cli/dispatch.py) |
 | `skill-manager` | `skill-manager --help` | [Skill CLI](../../skill-manager/src/skill_manager/cli.py) |
+| `work-manager` | `work-manager --help`, `work-manager --database work-manager.db --json init` | [Work Manager CLI](../../work-manager/src/work_manager/interfaces/cli.py) |
 
 Use the installed command's help for exact options. `manager-suite` is an aggregate product ID, not a general-purpose manager command.
 

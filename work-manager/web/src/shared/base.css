@@ -1,0 +1,104 @@
+@import "../bbb/foundations/styles.css";
+
+/* Application layer. Components are styled by their copied BBB stylesheets; this
+   file lays out the Work Manager screens with the same design tokens. */
+
+:root {
+  color-scheme: light dark;
+  font-family: var(--bbb-font-sans);
+  font-size: var(--bbb-font-size-base);
+  line-height: var(--bbb-line-height-body);
+  color: var(--bbb-color-text);
+  background: var(--bbb-color-canvas);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bbb-color-canvas);
+  color: var(--bbb-color-text);
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.muted {
+  color: var(--bbb-color-text-muted);
+}
+
+.small {
+  font-size: var(--bbb-font-size-sm);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bbb-space-4);
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bbb-space-3);
+}
+
+.inline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--bbb-space-3);
+}
+
+.inline-row > * {
+  flex: 1 1 14rem;
+}
+
+.inline-row > .bbb-button {
+  flex: 0 0 auto;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bbb-space-2);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--bbb-space-4);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--bbb-space-2);
+}
+
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bbb-space-2);
+}
+
+.skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bbb-space-3);
+  padding: var(--bbb-space-4) 0;
+}

@@ -4,6 +4,7 @@ version = "0.1.0b0"
 requires-python = ">=3.12,<3.13"
 
 [dependency-groups]
+work-manager = ["aixand-work-manager[cli,client,mcp,server]==0.1.0a1"]
 build-inputs = ["aixand-lib-local-runtime==0.1.0b0", "aixand-lib-filesystem==0.1.0b0", "aixand-lib-github-source==0.1.0b0", "aixand-undercurrent-sdk==0.1.0b0"]
 mcp-manager = ["aixand-mcp-manager==0.1.0b1"]
 prompt-manager = ["aixand-prompt-manager==0.1.0b1"]
@@ -21,6 +22,7 @@ constraint-dependencies = [
 ]
 
 [tool.uv.sources]
+aixand-work-manager = { path = "../work-manager" }
 aixand-mcp-manager = { path = "../mcp-manager" }
 aixand-prompt-manager = { path = "../prompt-manager" }
 aixand-skill-manager = { path = "../skill-manager" }

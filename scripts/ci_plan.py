@@ -42,6 +42,7 @@ def affected(paths):
             in {".md", ".png", ".svg", ".jpg", ".webp", ".gif", ".mp4"}
             or Path(path).suffix == ".md"
             and len(parts) <= 2
+            or path == "work-manager/web/README.md"
             or path.startswith(".github/ISSUE_TEMPLATE/")
         ):
             continue

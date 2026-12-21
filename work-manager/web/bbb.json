@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "registry": "https://ui.beepboopbit.com/r/",
+  "directory": "src/bbb",
+  "stylesheet": "src/styles.css",
+  "baseline": false
+}

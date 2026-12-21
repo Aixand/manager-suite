@@ -1,0 +1,50 @@
+.bbb-checkbox__box {
+  border-radius: var(--bbb-choice-radius);
+}
+.bbb-checkbox__box .bbb-icon {
+  opacity: var(--bbb-opacity-hidden);
+  transform: scale(var(--bbb-choice-mark-scale));
+  transition:
+    opacity var(--bbb-duration-fast) var(--bbb-easing-standard),
+    transform var(--bbb-duration-medium) var(--bbb-easing-standard);
+}
+.bbb-checkbox:is([data-selected], [data-indeterminate]) .bbb-icon {
+  opacity: var(--bbb-opacity-visible);
+  transform: scale(1);
+}
+.bbb-checkbox__copy {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  gap: var(--bbb-space-half);
+  font-weight: var(--bbb-font-weight-medium);
+}
+.bbb-checkbox__description {
+  font-size: var(--bbb-font-size-xs);
+  font-weight: var(--bbb-font-weight-regular);
+  color: var(--bbb-color-text-secondary);
+}
+
+/* Colored checkbox (e.g. task priority): ring and fill follow --bbb-checkbox-color. */
+.bbb-checkbox[data-colored] .bbb-checkbox__box {
+  border-width: 1.5px;
+  border-color: var(--bbb-checkbox-color);
+  background: color-mix(in srgb, var(--bbb-checkbox-color) 9%, var(--bbb-color-surface));
+}
+.bbb-checkbox[data-colored][data-hovered]:not([data-disabled]) .bbb-checkbox__box {
+  background: color-mix(in srgb, var(--bbb-checkbox-color) 18%, var(--bbb-color-surface));
+}
+/* Hover previews the check in the row's color before committing. */
+.bbb-checkbox[data-colored][data-hovered]:not([data-disabled], [data-selected]) .bbb-icon {
+  opacity: 0.6;
+  transform: scale(1);
+  color: var(--bbb-checkbox-color);
+}
+.bbb-checkbox[data-colored]:is([data-selected], [data-indeterminate]) .bbb-checkbox__box {
+  border-color: var(--bbb-checkbox-color);
+  background: var(--bbb-checkbox-color);
+  box-shadow: none;
+}
+.bbb-checkbox[data-colored]:is([data-selected], [data-indeterminate]) .bbb-icon {
+  color: var(--bbb-color-on-accent);
+}

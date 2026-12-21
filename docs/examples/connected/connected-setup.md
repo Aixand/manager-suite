@@ -7,13 +7,13 @@ check the returned work before acknowledging it.
 ## Prepare the application environment
 
 Run from the current Manager Suite source checkout. Its root development
-environment includes all five managers, Carrier, the Undercurrent Python SDK and
+environment includes all six managers, Carrier, the Undercurrent Python SDK and
 the MCP SDK:
 
 ```sh
 ./dev.sh develop
 source .venv/bin/activate
-python -c 'import agent_manager, conversation_manager, prompt_manager, skill_manager, mcp_manager, carrier, undercurrent'
+python -c 'import agent_manager, conversation_manager, prompt_manager, skill_manager, mcp_manager, work_manager, carrier, undercurrent'
 ```
 
 Use [package development](../../DEVELOPMENT.md) for Python, uv, PowerShell and

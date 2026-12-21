@@ -41,7 +41,7 @@ class DevelopmentEntrypoints(unittest.TestCase):
             (root / "example/current.py").write_text("current = True")
             (root / "example/.settings").write_text("asset")
             (root / ".env").write_text("private")
-            for name in (".workflow-tests", ".workflow-recovery", ".prompt-manager"):
+            for name in (".workflow-tests", ".workflow-recovery", ".prompt-manager", ".work", "node_modules"):
                 (root / name).mkdir()
                 (root / name / "local-state").write_text("private local fixture state")
             output = Path(temporary) / "output"
@@ -54,6 +54,8 @@ class DevelopmentEntrypoints(unittest.TestCase):
                     ".workflow-tests",
                     ".workflow-recovery",
                     ".prompt-manager",
+                    ".work",
+                    "node_modules",
                 ):
                     self.assertFalse((snapshot / name).exists())
                 self.assertTrue((snapshot / "example/current.py").is_file())

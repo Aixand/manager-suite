@@ -176,6 +176,7 @@ def qualify(artifact, individuals, report, bootstrap=None):
                     "skill-manager",
                     "mcp-manager",
                     "conversation-manager",
+                    "work-manager",
                 ):
                     assert not command(shared, other).exists(), other
         before = entries(shared)

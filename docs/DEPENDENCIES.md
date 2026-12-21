@@ -1,12 +1,13 @@
 # Dependency and notice inventory
 
-All five manager distributions ship their own unchanged Apache-2.0 LICENSE and
+All six manager distributions ship their own unchanged Apache-2.0 LICENSE and
 declare Apache-2.0 in package metadata. No project NOTICE is introduced without an
 actual attribution requirement. Existing source/resource attribution is retained.
 
 | Material | Source | Use and notice handling |
 | --- | --- | --- |
-| Manager source and resources | This repository's five component directories | Packaged by each component's setuptools rules; Apache LICENSE included |
+| Manager source and resources | This repository's six component directories | Packaged by each component's setuptools rules; Apache LICENSE included |
+| Work Manager web app | [npm lock](../work-manager/web/package-lock.json) and [BBB components](../work-manager/web/src/bbb/) | Native builds include Vite dependency notices, font licenses and BBB and Lucide notices in `web_dist/` |
 | Developer helper | Aixand installation-template, helper revision 2 | Vendored source in `scripts/dev`; workspace product configuration |
 | aixand-lib-local-runtime 0.1.0b0 | PyPI wheel | Apache LICENSE retained; local IPC, WebSockets, process identity and shutdown signals |
 | aixand-lib-filesystem 0.1.0b0 | PyPI wheel | File locks, permissions and pinned Windows paths; Apache LICENSE retained |

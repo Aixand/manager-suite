@@ -51,6 +51,8 @@ NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
 VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]*\Z")
 IGNORED = {
     ".git",
+    ".work",
+    ".hypothesis",
     ".venv",
     "target",
     "dist",

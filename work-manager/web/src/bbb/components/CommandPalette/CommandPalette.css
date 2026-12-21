@@ -1,0 +1,69 @@
+.bbb-command-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bbb-space-3);
+  min-width: 0;
+  width: 100%;
+}
+.bbb-command-search__results { max-height: var(--bbb-search-results-height); overflow-y: auto; }
+.bbb-command-search__results:focus-visible { outline: var(--bbb-focus-width) solid var(--bbb-color-focus); outline-offset: calc(-1 * var(--bbb-focus-width)); border-radius: var(--bbb-radius-sm); }
+.bbb-command-search__group {
+  padding: var(--bbb-space-3);
+  color: var(--bbb-color-text-secondary);
+  font-size: var(--bbb-font-size-xs);
+  font-weight: var(--bbb-font-weight-semibold);
+}
+.bbb-command-search__item { justify-content: flex-start; overflow-wrap: anywhere; }
+.bbb-command-search__copy { display: grid; gap: var(--bbb-space-1); flex: 1; min-width: 0; }
+.bbb-command-search__empty { padding: var(--bbb-space-5); text-align: center; font-size: var(--bbb-font-size-md); }
+.bbb-command-search__empty p { color: var(--bbb-color-text-secondary); font-size: var(--bbb-font-size-sm); }
+.bbb-command-search__status { margin: 0; font-size: var(--bbb-font-size-xs); color: var(--bbb-color-text-secondary); }
+
+/* ------------------------------------------------------------ palette dialog */
+/* Wider and anchored to the upper part of the screen, like Spotlight or Linear. */
+.bbb-modal-overlay:has(.bbb-command-palette) {
+  align-items: flex-start;
+  padding-top: min(14vh, var(--bbb-space-20) * 2);
+}
+.bbb-modal:has(.bbb-command-palette) {
+  width: min(100%, var(--bbb-command-palette-width));
+}
+.bbb-dialog.bbb-command-palette {
+  display: grid;
+  padding: var(--bbb-space-5) var(--bbb-space-5) 0;
+}
+.bbb-command-palette .bbb-dialog__heading h2 {
+  font-size: var(--bbb-font-size-lg);
+}
+/* A larger, quieter search field: the main thing in this dialog. */
+.bbb-command-palette .bbb-field__surface {
+  min-height: var(--bbb-command-palette-search-height);
+  padding-inline: var(--bbb-space-4);
+  border-radius: var(--bbb-radius-md);
+}
+.bbb-command-palette .bbb-field__control { gap: var(--bbb-space-3); }
+.bbb-command-palette .bbb-field__control > .bbb-icon { width: 1.25rem; height: 1.25rem; }
+.bbb-command-palette .bbb-field .bbb-input,
+.bbb-command-palette .bbb-field__control input { font-size: var(--bbb-font-size-base); }
+.bbb-command-palette .bbb-command-search { gap: var(--bbb-space-2); }
+.bbb-command-palette .bbb-command-search__results {
+  min-height: var(--bbb-command-palette-results-min);
+  max-height: var(--bbb-command-palette-results-max);
+  margin-inline: calc(-1 * var(--bbb-space-2));
+  padding-inline: var(--bbb-space-2);
+}
+.bbb-command-palette .bbb-option {
+  min-height: var(--bbb-command-palette-row-height);
+  padding-inline: var(--bbb-space-3);
+}
+.bbb-command-palette .bbb-command-search__group { padding: var(--bbb-space-4) var(--bbb-space-3) var(--bbb-space-1); }
+/* Keyboard hints sit in a quiet bar along the bottom edge. */
+.bbb-command-palette .bbb-dialog__footer {
+  justify-content: flex-start;
+  margin: var(--bbb-space-3) calc(-1 * var(--bbb-space-5)) 0;
+  padding: var(--bbb-space-3) var(--bbb-space-5);
+  border-top: var(--bbb-border-width) solid var(--bbb-color-border);
+  background: var(--bbb-color-surface-inset);
+}
+.bbb-command-palette__hints { display: flex; flex-wrap: wrap; gap: var(--bbb-space-5); font-size: var(--bbb-font-size-xs); color: var(--bbb-color-text-muted); }
+.bbb-command-palette__hints > span { display: inline-flex; align-items: center; gap: var(--bbb-space-2); }

@@ -4,8 +4,9 @@ Use the hosted installer below, or choose the product and version from its relea
 and download the archive for your operating system and processor, along with its
 `-SHA256SUMS.txt` file.
 Linux and macOS use `.tar.gz`; Windows uses `.zip`. Linux targets require glibc.
-Individual published archives install one product. A collection artifact selects
-all five; its hosted route remains unavailable until a qualified collection is published.
+Individual published archives install one product. A collection artifact installs
+the products listed in its manifest. Its hosted route remains unavailable until
+a qualified collection is published.
 The [candidate notes](beta-release-notes.md) list the qualified native targets and
 the minimum OS/libc baselines of the current candidates. Choose an archive whose
 `artifacts/release-manifest.json` baseline is compatible with your system.
@@ -14,6 +15,14 @@ No Python, uv, Rust, or source checkout is required. The bootstrap needs network
 access on first use to obtain its checksum-verified helper interpreter. Product
 payloads and their runtime are included in the archive. Provider executables,
 authentication, and a running Undercurrent service are separate integrations.
+
+## Work Manager archives
+
+After installing a Work Manager archive, run `work-manager --database work-manager.db --json init`
+in a private data directory. Register a principal and grant it workspace access
+before starting `work-manager --database work-manager.db serve`. The bundled
+web app opens at `http://127.0.0.1:8000/app/`. Keep the database outside the
+software prefix and pass the same path to each command.
 
 ## Hosted installer alternative
 
@@ -32,7 +41,7 @@ curl -fsSL https://installer.aixand.org/manager/skill | sh
 Each command installs only the selected manager's public commands. Agent exposes
 `agent` and `agent-manager-mcp`; the others expose their matching `*-manager`
 command. Bundled API dependencies remain inside that manager's environment.
-Run more than one command to install several independent managers. The all-five
+Run more than one command to install several independent managers. The
 `/manager` collection route is reserved and currently returns HTTP 503 because
 no collection release is registered.
 

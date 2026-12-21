@@ -44,6 +44,7 @@ class SourceDependencyBoundaryTests(unittest.TestCase):
             "mcp-manager/src",
             "prompt-manager/src",
             "skill-manager/src",
+            "work-manager/src",
             "agent-manager/agent_manager",
             "conversation-manager/src",
         ):
