@@ -98,8 +98,9 @@ sh dist/installers/bootstrap/bootstrap.sh install \
 
 The independent hosted routes are live at
 `https://installer.aixand.org/manager/agent`, `/manager/conversation`,
-`/manager/mcp`, `/manager/prompt`, and `/manager/skill`, with `/install.ps1`
-PowerShell counterparts. They deliver verified `0.1.0-beta` archives through
+`/manager/mcp`, `/manager/prompt`, `/manager/skill`, and `/manager/work`, with
+`/install.ps1` PowerShell counterparts. Work Manager ships as `0.1.0-alpha.1`.
+All six routes deliver verified archives through
 the same bootstrap and shared ownership model. See
 [the hosted installer guide](release-installation.md#hosted-installer-alternative).
 The `/manager` route remains disabled until a collection is published and qualified.

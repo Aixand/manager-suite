@@ -12,9 +12,10 @@ curl -fsSL https://installer.aixand.org/manager/conversation | sh
 curl -fsSL https://installer.aixand.org/manager/mcp | sh
 curl -fsSL https://installer.aixand.org/manager/prompt | sh
 curl -fsSL https://installer.aixand.org/manager/skill | sh
+curl -fsSL 'https://installer.aixand.org/manager/work?version=0.1.0-alpha.1' | sh
 ```
 
-Each command installs one manager. The `/manager` collection route is reserved and unavailable. The beta supports Linux x64/ARM64 with glibc, macOS Apple Silicon, and Windows x64. Prompt, Skill, and MCP also support Intel Macs; Agent and Conversation do not yet provide Intel Mac archives. Check the release qualification reports for minimum OS versions.
+Each command installs one manager. The `/manager` collection route is reserved and unavailable. The beta supports Linux x64/ARM64 with glibc, macOS Apple Silicon, and Windows x64. Prompt, Skill, and MCP also support Intel Macs; Agent, Conversation and Work Manager exclude Intel Macs. Check the release qualification reports for minimum OS versions.
 
 On Windows, choose the manager in the URL, review the script, and run it:
 
@@ -28,8 +29,8 @@ The bootstrap asks for confirmation and obtains its checksum-verified helper int
 
 See the [release installation guide](../release-installation.md) for script review, pinned versions, archive downloads, custom stores, updates, and removal. Python API consumers install their dependencies into their own application environment; hosted commands do not expose a shared Python environment.
 
-For Work Manager, follow the [source or native build instructions](../../work-manager/docs/development.md).
-Its SQLite database is independent of the hosted beta managers.
+The Work Manager route installs [0.1.0-alpha.1](https://github.com/Aixand/manager-suite/releases/tag/aixand-work-manager/v0.1.0-alpha.1).
+Keep its SQLite database outside the product store. See [Work Manager setup](../release-installation.md#work-manager-archives).
 
 ## Set up the complete suite
 

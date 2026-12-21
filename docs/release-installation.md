@@ -26,7 +26,7 @@ software prefix and pass the same path to each command.
 
 ## Hosted installer alternative
 
-The five independent beta releases can also be installed from
+The six independent managers can also be installed from
 [the Aixand Installer](https://installer.aixand.org). On Linux or macOS, choose
 one manager:
 
@@ -36,6 +36,7 @@ curl -fsSL https://installer.aixand.org/manager/conversation | sh
 curl -fsSL https://installer.aixand.org/manager/mcp | sh
 curl -fsSL https://installer.aixand.org/manager/prompt | sh
 curl -fsSL https://installer.aixand.org/manager/skill | sh
+curl -fsSL 'https://installer.aixand.org/manager/work?version=0.1.0-alpha.1' | sh
 ```
 
 Each command installs only the selected manager's public commands. Agent exposes
@@ -45,9 +46,9 @@ Run more than one command to install several independent managers. The
 `/manager` collection route is reserved and currently returns HTTP 503 because
 no collection release is registered.
 
-The hosted beta is `0.1.0-beta`. All five support Linux x64/ARM64 with glibc,
+Work Manager uses `0.1.0-alpha.1` on the beta channel. All six support Linux x64/ARM64 with glibc,
 macOS ARM64, and Windows x64. Prompt, Skill, and MCP also support Intel Macs.
-Agent and Conversation have no Intel Mac archive for this beta. The published
+Agent, Conversation and Work Manager exclude Intel Macs. The published
 archives and their qualification reports determine the supported OS baselines.
 
 The script downloads a fixed, checksum-verified release, safely extracts it,
@@ -59,7 +60,7 @@ credentials, or move existing manager data. Python API consumers still install
 the relevant package into their own application's environment.
 
 On Windows, download and run the PowerShell script. This example installs Agent;
-replace `agent` in the URL with `conversation`, `mcp`, `prompt`, or `skill` for
+replace `agent` in the URL with `conversation`, `mcp`, `prompt`, `skill`, or `work` for
 another manager:
 
 ```powershell

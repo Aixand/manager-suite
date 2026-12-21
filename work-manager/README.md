@@ -24,6 +24,21 @@ Ready: Publish release notes
 
 ## Install through Manager Suite
 
+Install [0.1.0-alpha.1](https://github.com/Aixand/manager-suite/releases/tag/aixand-work-manager/v0.1.0-alpha.1)
+on Linux x86-64 or ARM64 with glibc, or Apple silicon macOS.
+
+```sh
+curl -fsSL 'https://installer.aixand.org/manager/work?version=0.1.0-alpha.1' -o install-work.sh
+sh install-work.sh --plan
+sh install-work.sh --install
+work-manager --help
+```
+
+On Windows x64 use the [PowerShell installer](https://installer.aixand.org/manager/work/install.ps1?version=0.1.0-alpha.1).
+See the [installation guide](../docs/release-installation.md) for shared stores
+and command setup. Keep your database outside the software store and
+[grant workspace access](docs/access.md) before starting the server.
+
 Use the [native installer build](docs/development.md#build-a-native-installer)
 to package Work Manager alone or include it in the Manager Suite collection.
 The native build includes the web app. Python packages keep the CLI, client,

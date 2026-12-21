@@ -108,7 +108,8 @@ def wheel(output, source, dependency_wheelhouses=()):
     with source_snapshot(source, output) as snapshot:
         if source == ROOT / "work-manager":
             # Only native installers bundle the UI. Build from the locked snapshot.
-            web = snapshot / "web"
+            # npm treats a symlinked prefix (including macOS /var) as a linked package.
+            web = (snapshot / "web").resolve()
             npm = shutil.which("npm")
             if not npm:
                 raise RuntimeError("Building Work Manager requires Node.js and npm")

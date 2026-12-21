@@ -42,15 +42,14 @@ their public APIs without a separate host application.
 
 ## Install a manager
 
-For [Work Manager](work-manager/docs/development.md#build-a-native-installer), use the source build or a qualified release archive.
-The hosted beta covers the other five managers. Install one on
-Linux/macOS with the hosted beta installer:
+Install one manager on Linux or macOS. The hosted beta channel also carries
+[Work Manager 0.1.0-alpha.1](https://github.com/Aixand/manager-suite/releases/tag/aixand-work-manager/v0.1.0-alpha.1).
 
 ```sh
 curl -fsSL https://installer.aixand.org/manager/agent | sh
 ```
 
-Replace `agent` with `conversation`, `mcp`, `prompt`, or `skill` for another
+Replace `agent` with `conversation`, `mcp`, `prompt`, `skill`, or `work` for another
 manager. The installer bundles Python and dependencies, asks for confirmation,
 and preserves existing manager data. Provider installation, authentication, and
 runtime services remain separate. The `/manager` collection route is
